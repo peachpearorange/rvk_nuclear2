@@ -74,6 +74,7 @@ void main(){
   else if(m==45){vec4 A=texture(tHA,vUV);alpha=A.a;if(alpha<.3)discard;alb*=A.rgb*A.rgb*2.1;rough=.5;sss=.3;}
   if(uO.x>.5&&m!=43)alpha=uO.x>1.5?.55:alpha;
 #endif
+  if(m==29)N=normalize(N*.35+vec3(0,1,0)); // blades catch light like the ground they stand on
   // wetness and snow settle from above on whatever sees the sky
   float open=smoothstep(.55,.95,sky);float wt=WET*open*(.5+.5*max(N.y,0.));alb*=1.-.45*wt;rough=mix(rough,.18,wt*.75);
   float sn=SNOW*open*smoothstep(.35,.8,N.y+vn(vP.xz*2.)*.35-.1);if(m<32){alb=mix(alb,vec3(.82,.86,.92),sn);rough=mix(rough,.7,sn);}

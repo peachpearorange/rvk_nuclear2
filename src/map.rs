@@ -24,7 +24,8 @@ pub const BC: f32 = 64.; pub const NB: usize = 64;
 #[inline] pub fn cell(p: V2) -> Option<usize> { let (i, j) = (((p.x - X0) / BC).floor(), ((p.y - Z0) / BC).floor()); if i < 0. || j < 0. || i >= NB as f32 || j >= NB as f32 { None } else { Some(j as usize * NB + i as usize) } }
 impl Map {
     pub fn load(city: &[u8], ground: &[u8], far: &[u8]) -> Map {
-        let mut r = Rd(city, 0); let n = r.u32() as usize; let st: Vec<String> = std::str::from_utf8(&city[4..4 + n]).unwrap_or("").split('\n').map(|s| s.to_string()).collect(); r.1 = 4 + n;
+        let isl: std::collections::HashMap<&str, &str> = include_str!("../text/skilti_kort.tsv").lines().filter_map(|l| l.split_once('\t')).collect(); // foreign names on the map get Icelandic signs
+        let mut r = Rd(city, 0); let n = r.u32() as usize; let st: Vec<String> = std::str::from_utf8(&city[4..4 + n]).unwrap_or("").split('\n').map(|s| isl.get(s).unwrap_or(&s).to_string()).collect(); r.1 = 4 + n;
         let kinds = [Kind::House, Kind::Apart, Kind::Garage, Kind::Commercial, Kind::Retail, Kind::Service, Kind::Office, Kind::School, Kind::Uni, Kind::Roof, Kind::Hangar, Kind::Hotel, Kind::Church, Kind::Hospital, Kind::Public, Kind::Industrial, Kind::Shed, Kind::Construction, Kind::Kinder, Kind::Museum, Kind::Theatre, Kind::Sports];
         let b = (0..r.u32()).map(|_| { let kind = kinds[r.u8() as usize]; let lev = r.u8(); let h = r.u16() as f32 / 10.; r.u8(); let col = [r.u8(), r.u8(), r.u8()]; let roof = r.u8(); let year = r.u16(); let name = st[r.u16() as usize].clone(); let adr = st[r.u16() as usize].clone(); let id = r.u32() as u64 | (r.u32() as u64) << 32; let p = r.pts();
             let mut a = v2(1e9, 1e9); let mut z = v2(-1e9, -1e9); for q in &p { a = v2(a.x.min(q.x), a.y.min(q.y)); z = v2(z.x.max(q.x), z.y.max(q.y)) } let c = (a + z) / 2.; let rad = p.iter().map(|q| q.dist(c)).fold(0., f32::max);
@@ -38,6 +39,7 @@ impl Map {
         let k = 1024 * 1024; let h = planes(ground, 1024, 1024).iter().map(|v| *v as f32 / 50. - 20.).collect();
         let fh = planes(far, 1024, 1024).iter().map(|v| *v as f32 / 8. - 20.).collect(); let eh = planes(&far[2 * k..], 1024, 512).iter().map(|v| *v as f32 / 16. - 20.).collect();
         let mut m = Map { lands: vec![], b, roads, areas, bars, pts, far: fars, h, shore: ground[2 * k..3 * k].to_vec(), canopy: ground[3 * k..4 * k].to_vec(), rub: vec![0; 2048 * 2048], g: vec![0; SZ * SZ * 4], bi: vec![0xffff; 2048 * 2048], fh, eh, ponds: vec![], gz: ll(64.128661, -21.937447), power: vec![], bgrid: vec![vec![]; NB * NB], ptg: vec![vec![]; NB * NB], rgrid: vec![vec![]; NB * NB] };
+        for (h, s) in m.h.iter_mut().zip(&m.shore) { let d = (*s as f32 - 128.) / 4.; if d > 0.2 { *h = h.max(((d - 0.2) * 0.8).min(1.5)) } } // piers and quays stand clear of the water
         m.surfaces(); m.crater(); m.pts.push(Pt { k: 8, p: v2(-71., -265.), name: "Leifur Eiríksson".into() }); m.explode(); crate::land::mark(&mut m); m.rubble(); m.index(); m
     }
     fn bil(&self, x: f32, z: f32) -> f32 { let (u, v) = (((x - X0) / 4. - 0.5).clamp(0., 1022.99), ((z - Z0) / 4. - 0.5).clamp(0., 1022.99)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let h = &self.h; let k = j * 1024 + i; lerp(lerp(h[k], h[k + 1], a), lerp(h[k + 1024], h[k + 1025], a), b) }

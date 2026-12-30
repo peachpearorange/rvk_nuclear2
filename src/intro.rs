@@ -5,12 +5,12 @@ pub struct Intro { pub shots: Vec<Shot>, pub i: usize, pub t: f32, pub hold: f32
 pub fn film() -> Intro { let mut shots = vec![]; let mut end = vec![]; for l in include_str!("../text/opnun.txt").lines() { let a: Vec<&'static str> = l.split(" | ").collect(); match a[0].trim() { "shot" if a.len() >= 5 => shots.push(Shot { place: a[1], dur: a[2].parse().unwrap_or(10.), text: a[4] }), "lok" => end.push(a[1]), _ => {} } } Intro { shots, i: 0, t: 0., hold: 0., end, back: false } }
 /// camera path of each shot, relative to the place: from, to, look-from, look-to (metres, y above ground); hour, sky
 fn path(p: &str) -> ([V3; 4], f32, usize) { match p {
-    "gamla_hofnin" => ([v3(6., 9., 6.), v3(-6., 74., 34.), v3(0., 0., 0.), v3(4., 0., -2.)], 8.4, 1),
+    "gamla_hofnin" => ([v3(-250., 34., 120.), v3(150., 58., 190.), v3(80., 10., -20.), v3(420., 14., 60.)], 8.4, 1),
     "kolaportid" => ([v3(-46., 46., 34.), v3(30., 15., 16.), v3(-14., 4., 4.), v3(2., 2., -6.)], 9.5, 1),
     "gigur" => ([v3(-120., 44., 150.), v3(-30., 15., 44.), v3(-10., 0., 0.), v3(6., -9., -14.)], 19.4, 2),
-    "loftleidir" => ([v3(-44., 4., 34.), v3(26., 5., 32.), v3(-8., 5., 0.), v3(6., 5., -4.)], 20.4, 2),
+    "loftleidir" => ([v3(-46., 3., 40.), v3(-10., 2.2, 27.), v3(-6., 3., 0.), v3(4., 2.4, -4.)], 20.7, 1),
     "bsi" => ([v3(-26., 1.7, 26.), v3(-8., 2.4, 20.), v3(6., 2., 0.), v3(8., 1.6, -4.)], 12., 5),
-    "hlemmur" => ([v3(-34., 15., 40.), v3(4., 4.2, 15.), v3(0., 3., 0.), v3(-6., 2., -4.)], 17.8, 0),
+    "hlemmur" => ([v3(-34., 17., -48.), v3(-3., 9.5, -36.), v3(2., 4., 0.), v3(16., 3.5, 4.)], 13.2, 0),
     "klambratun" => ([v3(-26., 1.2, 22.), v3(2., 1.7, 9.), v3(0., 1., 0.), v3(6., 0.8, -6.)], 7.2, 0),
     _ => ([v3(24., 7., 38.), v3(9., 1.0, 19.), v3(0., 3., 0.), v3(4., 0.7, 12.)], 6.4, 1) } }
 impl Game {
