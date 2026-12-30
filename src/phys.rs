@@ -28,12 +28,12 @@ impl Phys {
     pub fn put(&mut self, id: u64, c: ColSet) { self.del(id); self.sets.push((id, c)) }
     pub fn del(&mut self, id: u64) { self.sets.retain(|s| s.0 != id) }
     pub fn each(&self, p: V3, r: f32, mut f: impl FnMut(&Obb)) { for (_, s) in &self.sets { s.cells(p, r, &mut f) } for b in &self.dynb { if (b.t.o - p).len2() < (r + b.h.len()).powi(2) { f(b) } } }
-    /// ground under a point, ignoring anything higher than `top`; returns height, material and slope normal
+    /// ground under a point (the terrain counts until a building's own floors are there), ignoring anything higher than `top`; returns height, material and slope normal
     pub fn floor(&self, map: &Map, x: f32, z: f32, top: f32, depth: f32) -> Option<(f32, u8, V3)> {
         let mut best: Option<(f32, u8, V3)> = None; let o = v3(x, top, z); let d = v3(0., -1., 0.); let mut f = |b: &Obb| { if b.k == 3 { return } if let Some((t, n)) = b.ray(o, d, depth) { let y = top - t; if n.y > 0.35 && best.is_none_or(|q| y > q.0) { best = Some((y, b.m, n)) } } };
         for (_, s) in &self.sets { if x < s.lo.x || x > s.hi.x || z < s.lo.z || z > s.hi.z || s.lo.y > top || s.hi.y < top - depth { continue } s.cells(v3(x, s.lo.y.max(top - depth), z), 0.01, &mut f) } for b in &self.dynb { f(b) }
         if !self.hole(map, x, z, top) { let y = map.height(x, z); if y <= top && y > top - depth && best.is_none_or(|q| y > q.0) { let m = if map.road(x, z) < 0. { 3 } else if map.rubble_at(x, z) > 0.15 { 22 } else if map.path(x, z) < 0. { 0 } else { 4 }; best = Some((y, m, map.normal(x, z))) } } best }
-    pub fn hole(&self, map: &Map, x: f32, z: f32, _y: f32) -> bool { map.g[map.gi(x, z) + 3] == 255 || map.bld_at(v2(x, z)).is_some_and(|b| !map.b[b].flat && map.b[b].kind != crate::map::Kind::Roof && map.b[b].land == 0 && poly_dist(&map.b[b].r, v2(x, z)) > 0.25) }
+    pub fn hole(&self, map: &Map, x: f32, z: f32, _y: f32) -> bool { map.g[map.gi(x, z) + 3] == 255 || map.bld_at(v2(x, z)).is_some_and(|b| !map.b[b].flat && map.b[b].kind != crate::map::Kind::Roof && map.b[b].land == 0 && poly_dist(&map.b[b].r, v2(x, z)) > 0.25 && self.sets.iter().any(|s| s.0 == b as u64)) }
     pub fn ray(&self, map: Option<&Map>, o: V3, d: V3, max: f32, sight: bool) -> Option<Hit> {
         let mut h = None; let mut m = max; for (_, s) in &self.sets { m = s.ray(o, d, m, sight, &mut h) } for b in &self.dynb { if sight && b.k != 0 { continue } if let Some((t, n)) = b.ray(o, d, m) { m = t; h = Some(Hit { t, n, m: b.m, p: o + d * t, glass: b.k == 2 }) } }
         if let Some(map) = map { let mut t = 0.; let mut pt = 0.; while t < m { let p = o + d * t; let g = map.height(p.x, p.z); if p.y < g && !self.hole(map, p.x, p.z, p.y) { let (mut a, mut b) = (pt, t); for _ in 0..7 { let c = (a + b) / 2.; let q = o + d * c; if q.y < map.height(q.x, q.z) { b = c } else { a = c } } let p = o + d * b; let mt = if map.road(p.x, p.z) < 0. { 3 } else { 5 }; return Some(Hit { t: b, n: map.normal(p.x, p.z), m: mt, p, glass: false }) } pt = t; t += (0.4 + (p.y - g).max(0.) * 0.35).min(6.) } } h }
@@ -45,6 +45,8 @@ impl Phys {
         *vy -= 17. * dt; let mut y = q.y + *vy * dt; let mut on = false; let mut mat = 0; let mut nn = UP; let top = q.y + if grounded { step } else { 0.12 }.max(0.05); let dep = top - y + if grounded && *vy <= 0. { 0.35 } else { 0.02 };
         let mut fl: Option<(f32, u8, V3)> = None; for (i, (a, b)) in [(0., 0.), (0.7, 0.), (-0.7, 0.), (0., 0.7), (0., -0.7)].iter().enumerate() { if let Some(f) = self.floor(map, q.x + a * r, q.z + b * r, top, dep.max(0.1)) { if fl.is_none_or(|g| f.0 > g.0 + if i == 0 { 0. } else { 0.02 }) { fl = Some(f) } } }
         if let Some((fy, m, n)) = fl { if *vy <= 0. && y <= fy + if grounded { 0.35 } else { 0.0 } { y = fy; on = true; mat = m; nn = n } }
+        // a building that has just been put up round someone: stand on its floor rather than fall under it
+        if !on && *vy < 0. && self.hole(map, q.x, q.z, y) && self.floor(map, q.x, q.z, top, 9.).is_none() { if let Some((fy, m, n)) = self.floor(map, q.x, q.z, q.y + 14., 16.) { let mut lo = fy; let mut t = fy - 0.4; while let Some(g) = self.floor(map, q.x, q.z, t, (t - q.y).max(0.1)) { lo = g.0; t = lo - 0.4 } y = lo; on = true; mat = m; nn = n } }
         if *vy > 0. { for b in &near { if b.k == 3 { continue } if let Some((t, _)) = b.ray(v3(q.x, q.y + h * 0.6, q.z), UP, h * 0.4 + *vy * dt + 0.05) { let c = q.y + h * 0.6 + t - h - 0.02; if y > c { y = c.max(q.y); *vy = 0. } } } }
         let hit = if on { -*vy } else { 0. }; if on { *vy = 0. } q.y = y; Moved { p: q, on, mat, n: nn, wall, land: hit }
     }
