@@ -116,7 +116,7 @@ impl Face {
             if female {
                 [3, 4, 5, 5, 6, 6, 7, 8, 9, 13, 14,
                             15][(d.u() * 12.) as usize % 12]
-            } else if d.u() < age * 0.52 {
+            } else if d.u() < age * 0.27 {
                 if d.r() > 0. { 0 } else { 12 }
             } else {
                 [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 9, 10, 11, 13,
@@ -1329,7 +1329,7 @@ fn scalp(p: &mut Part, f: &Face, lod: u8, d: &mut Dice) {
 
 /// sRGB root tint before modulation by the monochrome strand atlas.
 pub fn hair_color(f: &Face) -> V {
-    lerp(lerp(lerp([0.83, 0.68, 0.48], [0.105, 0.078, 0.065], f.hair_colour.sqrt()), [0.52, 0.20, 0.08], f.red), [0.76, 0.74, 0.71], f.grey)
+    lerp(lerp(lerp([0.56, 0.41, 0.25], [0.105, 0.078, 0.065], f.hair_colour.sqrt()), [0.52, 0.20, 0.08], f.red), [0.60, 0.585, 0.565], f.grey)
 }
 
 pub fn hair_texture(size: usize) -> Vec<u8> {
