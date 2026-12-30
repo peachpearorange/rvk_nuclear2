@@ -130,5 +130,5 @@ impl Game {
         }
     }
     /// how much sky there is above a point, for lighting; cached on a coarse grid
-    pub fn skyat(&mut self, p: V3) -> f32 { let k = ((p.x * 0.7) as i32, (p.y * 0.4) as i32, (p.z * 0.7) as i32); if let Some(v) = self.skyc.get(&k) { return *v } if self.skyc.len() > 6000 { self.skyc.clear() } let mut s = 0.; for d in [v3(0., 1., 0.), v3(0.6, 0.8, 0.), v3(-0.6, 0.8, 0.), v3(0., 0.8, 0.6), v3(0., 0.8, -0.6), v3(0.8, 0.45, 0.4), v3(-0.8, 0.45, -0.4), v3(0.4, 0.45, -0.8)] { if self.w.phys.ray(None, p + UP * 1.2, d.norm(), 14., false).is_none() { s += 0.125 } } let v = 0.06 + 0.94 * s; self.skyc.insert(k, v); v }
+    pub fn skyat(&mut self, p: V3) -> f32 { let k = ((p.x * 0.7) as i32, (p.y * 0.4) as i32, (p.z * 0.7) as i32); if let Some(v) = self.skyc.get(&k) { return *v } if self.skyc.len() > 6000 { self.skyc.clear() } let mut s = 0.; for d in [v3(0., 1., 0.), v3(0.6, 0.8, 0.), v3(-0.6, 0.8, 0.), v3(0., 0.8, 0.6), v3(0., 0.8, -0.6), v3(0.8, 0.45, 0.4), v3(-0.8, 0.45, -0.4), v3(0.4, 0.45, -0.8)] { if self.w.phys.ray(None, p + UP * 1.2, d.norm(), 14., false).is_none() { s += 0.125 } } let v = 0.18 + 0.82 * s; self.skyc.insert(k, v); v }
 }

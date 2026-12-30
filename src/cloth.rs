@@ -109,7 +109,7 @@ fn chin(b: &mut Mb) { b.m(0x2a2624, LEATHER); b.tube(&[(v3(0.085, 0.09, 0.01), 0
 pub fn hairline(u: &str) -> Option<f32> { match u { "" | "h_gler" | "h_rad" => Some(9.), "h_suda" => Some(0.03), "h_gas" => Some(9.), "h_pottur" | "h_vinna" | "h_der" => Some(0.108), _ => Some(0.095) } }
 /// Burðarás: the mafia's power armour; `white`: the rescue suits of Landakot
 pub fn armour(b: &mut Mb, white: bool) {
-    let (c, d, red) = if white { (0xb0b2ac, 0xb86a28, 0xb86a28) } else { (0x5c6670, 0x2c3034, 0xa02820) }; let m = METAL; let plate = |b: &mut Mb, k: usize, o: V3, s: V3, r: f32, col: u32| { b.m(col, m); bone(b, k as u8, 0, 0.); b.rbox(REST[k] + o, s, r); b.b = [0; 4] };
+    let (c, d, red) = if white { (0xb0b2ac, 0xb86a28, 0xb86a28) } else { (0x8a96a2, 0x50575e, 0xb8362a) }; let m = METAL; let plate = |b: &mut Mb, k: usize, o: V3, s: V3, r: f32, col: u32| { b.m(col, m); bone(b, k as u8, 0, 0.); b.rbox(REST[k] + o, s, r); b.b = [0; 4] };
     // frame underneath
     b.m(d, if white { CLOTH } else { PLASTIC }); let to = torso(0.); loft(b, &cut(&to, 0.80, 1.46, 14, 0.035), 16, 0.004, 1., 3); for s in [1., -1.] { let a = arm(s, 0.); let mut v = cut(&a, 0.88, 1.43, 18, 0.02); for (i, q) in v.iter_mut().enumerate() { if i % 2 == 1 { *q = q.grow(0.010) } } loft(b, &v, 14, 0., 0., 2); let l = leg(s, 0.); let mut v = cut(&l, 0.10, 0.93, 26, 0.022); for (i, q) in v.iter_mut().enumerate() { if i % 2 == 1 { *q = q.grow(0.010) } } loft(b, &v, 14, 0., 0., 0) }
     // chest: barrel with a keel, reactor on the back
