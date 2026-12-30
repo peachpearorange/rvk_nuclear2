@@ -1,0 +1,12 @@
+// node tools/play.js OUT_DIR — opens the page the way a player does (its own frame loop, no test mode): click, film, skip, walk, menu.
+// Writes r1..r6.png and fails if the picture stops moving on.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+(async()=>{ const root=path.join(__dirname,'../site'), types={'.html':'text/html','.js':'text/javascript','.wasm':'application/wasm'};
+ const srv=http.createServer((q,r)=>{const f=path.join(root,q.url.split('?')[0].replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const p=await b.newPage({viewport:{width:400,height:225}});
+ await p.addInitScript(()=>{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){return g.call(this,t,{...o,preserveDrawingBuffer:true})}});p.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver/.test(t))console.log(t)});p.on('pageerror',e=>console.log('ERR',e.message)); p.on('requestfailed',r=>console.log('FAILED',r.url()));
+ await p.goto(`http://localhost:${srv.address().port}/?q=0`); await p.waitForFunction('window.step',null,{timeout:60000}); const O=process.argv[2]+'/'; const w=ms=>p.waitForTimeout(ms);
+ const shot=async n=>{const d=await p.evaluate("new Promise(r=>requestAnimationFrame(()=>{const q=document.getElementById('c').toDataURL('image/png');cmd('mode');cmd('prof');r(q)}))");fs.writeFileSync(O+n+'.png',Buffer.from(d.split(',')[1],'base64'))};
+ await w(1500); await shot('r1'); await w(12000); await shot('r2'); await p.mouse.click(200,110); await w(1500); console.log('fullscreen',await p.evaluate('!!document.fullscreenElement')); await p.mouse.click(200,110); await w(1500); await p.keyboard.press('KeyE'); await w(9000); await shot('r3');
+ await p.keyboard.press('Space'); await w(9000); await shot('r4'); await p.keyboard.down('KeyW'); await w(7000); await p.keyboard.up('KeyW'); await shot('r5'); await p.keyboard.press('Tab'); await w(5000); await shot('r6'); const n0=await p.evaluate('window.frames_=0;(function f(){frames_++;requestAnimationFrame(f)})();1');await w(4000);const n=await p.evaluate('frames_');console.log('frames in 4 s',n);await b.close();srv.close();process.exit(n>1?0:1);
+ })();

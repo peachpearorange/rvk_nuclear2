@@ -60,7 +60,7 @@ const env = {
   a_bus: (b, g, lp) => { if (AC && bus[b]) { const t = AC.currentTime; bus[b].g.gain.setTargetAtTime(g, t, .1); bus[b].f.frequency.setTargetAtTime(lp, t, .1) } }, a_verb: w => { if (AC) verb.wet.gain.setTargetAtTime(w, AC.currentTime, .3) },
 };
 // ---- input
-const lock = () => { if (!document.fullscreenElement && !Q.has('win')) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => navigator.keyboard?.lock?.().catch(() => { })).catch(() => { }); if (document.pointerLockElement != cv) { const p = cv.requestPointerLock?.({ unadjustedMovement: true }); p?.catch?.(() => cv.requestPointerLock()) } };
+const lock = () => { if (!document.fullscreenElement && !Q.has('win')) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => navigator.keyboard?.lock?.().catch(() => { })).catch(() => { }); if (document.pointerLockElement != cv) { const p = cv.requestPointerLock?.({ unadjustedMovement: true }); p?.catch?.(() => cv.requestPointerLock()?.catch?.(() => { })) } };
 const go = () => {
   addEventListener('mousedown', e => { audio(); AC.resume(); lock(); X.mouse(e.button, 1) }); addEventListener('mouseup', e => X.mouse(e.button, 0)); addEventListener('mousemove', e => { if (document.pointerLockElement == cv) X.motion(e.movementX, e.movementY) });
   addEventListener('wheel', e => { X.wheel(Math.sign(e.deltaY)); e.preventDefault() }, { passive: false }); addEventListener('contextmenu', e => e.preventDefault());
