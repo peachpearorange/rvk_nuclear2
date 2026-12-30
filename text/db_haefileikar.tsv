@@ -1,0 +1,41 @@
+# id	stig(max levels)	krefst (level:N and/or other perk ids)	what it does in the game (English, for the writer)
+handlagni	3		picks locks: tougher locks open, pins break less
+tolvuvit	3		opens harder computers, turns off turrets and wakes sleeping robots as friends
+byssusmidur	4		builds and fits weapon upgrades; level 1 rifles, 2 automatic, 3 scopes and barrels, 4 heavy
+leysismidur	2	tolvuvit	builds laser weapons and their upgrades
+brynsmidur	4		builds better armour; level 2 metal, 3 ballistic vest, 4 repairs power armour
+sprengjugerd	2		makes grenades, mines and rockets; level 2 bigger blast
+brynjuprof	1	level:6 brynsmidur	allowed to drive power armour well (without it: slow, noisy, eats cores)
+velasmidur	3	tolvuvit	builds and upgrades robot companions
+kokkur	2		better food from campfires, food heals more and gives a bonus
+efnafraedi	2		makes drugs and medicine; longer effects
+laeknir	3		bandages and syringes heal more, limbs heal
+hirdusemi	2		extra components when things are broken down (screws, circuits, crystal)
+sterkt_bak	3		carry more
+jarnmagi	2		less radiation and infection from old food and dirty water
+bly_i_blodinu	2		resists radiation
+geislabarn	1	level:8 bly_i_blodinu	radiation slowly heals the player
+mannat	1		sneak and press E on a body to eat it: heals, infects, people react
+laumupuki	4		harder to notice when sneaking
+hnifur_i_myrkri	3	laumupuki	sneak attacks do more damage
+hljodir_skor	1	laumupuki	never set off floor traps, glass does not crunch
+byssufimi	4		more damage with one-handed guns
+riffilfimi	4		more damage with rifles and shotguns
+sjalfvirkni	3		more damage and less recoil with automatic weapons
+hogg	4		more melee damage; level 3 may knock down
+thykk_hud	4		less damage taken
+lifsthrottur	3		more health
+hlaupari	3		more stamina, faster recovery
+glopp	1	hlaupari	run on ice, glass and slopes without slowing
+heppni	3		more critical hits, more money found
+annad_lif	1	level:10	once a day a deadly hit leaves you standing with a little health
+kortaauga	2		people and creatures show on the compass; level 2 tells friend from foe and shows floor above/below
+forvitni	1		notes and floppy disks give experience, unread ones glow faintly
+malglatt	3		new answers in talk, better prices
+hrossamadur	2		horse runs longer, does not throw you; level 2 calls the horse by whistling
+dyravinur	1		animals do not attack first, sheep follow
+morgunmanneskja	1		being well rested gives more experience and strength, naps count double
+einfari	1		stronger without company
+felagslyndi	2		companions are tougher and never die, only fall
+radagodur	2		more ammunition found and made
+draugagangur	1	level:12 forvitni	something nobody explains: at night, now and then, an unseen hand helps (a mysterious stranger, but in a very Icelandic way: a hidden person / álfur)

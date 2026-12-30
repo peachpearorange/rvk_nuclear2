@@ -1,0 +1,8 @@
+in vec2 uv;layout(location=0) out vec4 oC;uniform sampler2D tD;uniform vec4 uP; // near, far, tan*asp, tan
+float Z(vec2 u){float d=textureLod(tD,u,0.).r*2.-1.;return 2.*uP.x*uP.y/(uP.y+uP.x-d*(uP.y-uP.x));}
+vec3 P(vec2 u,float z){return vec3((u*2.-1.)*uP.zw,-1.)*z;}
+void main(){vec2 px=1./vec2(textureSize(tD,0));float z=Z(uv);if(z>220.){oC=vec4(1);return;}vec3 p=P(uv,z);
+  vec3 a=P(uv+vec2(px.x,0),Z(uv+vec2(px.x,0)))-p,b=p-P(uv-vec2(px.x,0),Z(uv-vec2(px.x,0)));vec3 dx=abs(a.z)<abs(b.z)?a:b;a=P(uv+vec2(0,px.y),Z(uv+vec2(0,px.y)))-p;b=p-P(uv-vec2(0,px.y),Z(uv-vec2(0,px.y)));vec3 dy=abs(a.z)<abs(b.z)?a:b;vec3 n=normalize(cross(dx,dy));
+  float r=clamp(.75/z*.5/uP.w,.004,.14);float an=h12(gl_FragCoord.xy)*6.283;float o=0.;
+  for(int i=0;i<10;i++){float t=(float(i)+.5)/10.;float g=an+float(i)*2.4;vec2 q=uv+vec2(cos(g)*uP.w/uP.z,sin(g))*r*t*t*1.3+vec2(cos(g),sin(g))*px*1.5;vec3 s=P(q,Z(q))-p;float l2=dot(s,s);o+=max(dot(s,n)-.012*z*.15-.01,0.)/(l2+.02)*smoothstep(1.6,.3,sqrt(l2));}
+  float ao=clamp(1.-o*.34,0.,1.);oC=vec4(ao*ao,z/220.,0,1);}

@@ -1,0 +1,48 @@
+id	name_is	latitude	longitude	radius_m	status	discovery_is
+gamla_hofnin	Gamla höfnin	64.151520	-21.944152	58	friendly	Tvær konur á Ægisgarði eru að rífast um hvort maður megi kalla þetta ýsu.
+kolaportid	Kolaportið	64.148838	-21.938609	35	friendly	Hér má fá vinstri skó fyrir hálfvirði ef maður er með þann hægri á fætinum.
+harpa	Harpa	64.150360	-21.932734	57	abandoned	Úr glerhrúgunni stendur heil hurð og hún opnast þegar þú kemur nær.
+arnarholl	Arnarhóll	64.147800	-21.933052	33	abandoned	Ingólfur er kominn með vindhana á höfuðið og snýr enn í sömu átt.
+laekjartorg	Lækjartorg	64.147607	-21.936274	26	abandoned	Í biðskýlinu stendur nýkrítað að Hafnarfjarðarvagninum seinki.
+austurvollur	Austurvöllur	64.147213	-21.939746	31	abandoned	Í grasinu sést hvar fangarnir höfðu kartöflurnar sínar.
+althingi	Alþingishúsið	64.146670	-21.940252	19	abandoned	Í neðstu gluggunum eru nú gler úr myndarömmum og á öllum myndunum var sami maðurinn.
+domkirkjan	Dómkirkjan	64.146647	-21.939316	17	abandoned	Einhver hefur raðað sálmanúmerunum upp á töfluna eins og símanúmeri.
+radhusid	Ráðhús Reykjavíkur	64.146128	-21.942355	36	abandoned	Það er hægt að ganga þurrum fótum yfir hálendið á leiðinni upp úr vatninu.
+tjornin	Tjörnin	64.144137	-21.939578	35	abandoned	Við bakkann flýtur brauðsneið og á henni stendur mávur.
+hljomskalagardur	Hljómskálagarðurinn	64.142517	-21.940467	52	abandoned	Úr hljómskálanum berst reglulegt bank þegar vindurinn stendur af tjörninni.
+landakot	Landakot	64.148479	-21.948998	38	friendly	Á spítalatröppunum standa tvær mannlausar brynjur í sokkaleistunum.
+thjodarbokhladan	Þjóðarbókhlaðan	64.142792	-21.950823	37	abandoned	Úti í rigningunni standa átján bindi af Veðrinu í skókassa.
+thjodminjasafnid	Þjóðminjasafn Íslands	64.141998	-21.948134	28	abandoned	Í dyrakörmunum á safninu hangir útskorin kirkjuhurð sem nær þér í bringu.
+hi	Háskóli Íslands	64.140514	-21.949437	39	abandoned	Af tröppum Aðalbyggingar má telja tjaldbotnana á grasflötinni.
+saga	Hótel Saga	64.141187	-21.953105	42	abandoned	Samanbundin lök hanga fram af svölunum og neðst á þeim dinglar ístað.
+norraena_husid	Norræna húsið	64.138129	-21.946740	26	abandoned	Í opnum glugga stendur plastpoki fullur af dönskum blöðum sem enginn hefur komið að sækja.
+thjodleikhusid	Þjóðleikhúsið	64.147287	-21.930999	28	friendly	Í miðasölunni er auglýst eftir manni sem hneggjar sæmilega.
+laugavegur	Laugavegur	64.144895	-21.925211	34	abandoned	Verðmiðarnir snúa út í götu og núllin á þeim hafa verið skorin úr.
+grettisgata	Lokið á Grettisgötu	64.144380	-21.925846	31	friendly	Í gegnum bréfalúgu á hvolfi sést inn í kvöldmat hjá heilli götu.
+skolavordustigur	Skólavörðustígur	64.144100	-21.929888	34	abandoned	Það er ljós í einum kjallaraglugga og lítil járnhönd þurrkar af honum móðuna.
+kjallari_vestur	Kjallarinn á Skólavörðustíg	64.143909	-21.929937	9	abandoned	Á hurðinni stendur að allar viðgerðir séu á ábyrgð pabba.
+hallgrimskirkja	Hallgrímskirkja	64.141767	-21.926673	43	abandoned	Það er búið að leggja orgelpípur alla leið niður að ræsinu.
+sundhollin	Sundhöllin	64.141681	-21.920300	32	friendly	Karl í ullarbrók hendir til þín númeraspjaldi af háa brettinu.
+hlemmur	Hlemmur	64.143203	-21.914204	46	friendly	Ofan á þremur strætisvögnum stendur fjórði vagninn með reykháf.
+skuggahverfi	Skuggahverfi	64.145078	-21.919566	48	hostile	Þvotturinn kippist til á milli blokkanna þó að hér sé logn.
+solfarid	Sólfarið	64.147607	-21.922262	14	abandoned	Á aftasta teininum hefur einhver beitt fyrir steinbít.
+saebraut	Sæbraut	64.145804	-21.914763	37	hostile	Blautar iljarnar hafa skilið eftir för alveg að niðurfallinu.
+hofdi	Höfði	64.146525	-21.906365	22	abandoned	Borðið er dekkað fyrir fjóra og skorðað uppi á orðabók.
+hofdatorg	Turninn á Höfðatorgi	64.144943	-21.907529	32	hostile	Það er verið að hífa skellinöðru upp utan á turninum.
+landspitali	Landspítalinn við Hringbraut	64.137727	-21.929653	58	abandoned	Á fánastönginni blaktir hvítt lak með brúnu fari eftir straujárn.
+bsi	BSÍ	64.137543	-21.934570	35	abandoned	Við norðurvegginn liggja tvær rútur á hliðinni með undirvagnana upp að húsinu.
+gigur	Gígurinn í Vatnsmýri	64.128661	-21.937447	112	abandoned	Hvít rönd liggur eftir malbikinu fram af bakkanum og tekur aftur við langt úti í vatninu.
+loftleidir	Hótel Loftleiðir	64.130657	-21.932771	40	abandoned	Gluggar hótelsins snúa flestir beint upp í loft.
+oskjuhlid	Öskjuhlíð	64.127836	-21.918952	61	abandoned	Einhver hefur tálgað handföng á tvö birkitré við stíginn.
+perlan	Perlan	64.129246	-21.918976	44	hostile	Við hvern snúning á gólfinu birtist sama andlitið í opinu á hvelfingunni.
+hr	Háskólinn í Reykjavík	64.124414	-21.927736	56	abandoned	Lítil vél fer hring eftir hring með kaffibolla yfir skörðóttum flísunum.
+nautholsvik	Nauthólsvík	64.122183	-21.930473	51	abandoned	Í fjörunni er volg laut með förum eftir tvær rasskinnar.
+hlidar	Hlíðar	64.133023	-21.909783	53	abandoned	Á svölunum hérna megin götunnar hefur allt verið málað upp að sama flóðfarinu.
+kjallari_austur	Kjallarinn í Mávahlíð	64.134126	-21.913561	9	abandoned	Úr kjallaratröppunum leggur lykt af brenndum vöfflum.
+klambratun	Klambratún	64.136572	-21.914905	65	friendly	Féð er inni á vellinum og smalinn fyrir utan girðinguna að tína úr sér gler.
+kjarvalsstadir	Kjarvalsstaðir	64.137875	-21.913526	43	friendly	Út um gatið á stafninum réttir grá meri fram hausinn.
+hateigskirkja	Háteigskirkja	64.138767	-21.905714	31	friendly	Grænir vettlingar þorna á snúru milli tveggja turna.
+hus_verslunarinnar	Hús verslunarinnar	64.131353	-21.897149	31	hostile	Í glugga á fyrstu hæð situr bókari bak við hrúgu af skeifum.
+kringlan	Kringlan	64.130240	-21.894813	74	hostile	Út um dyrnar ganga tveir menn í brynjum með rúm á milli sín.
+borgarleikhusid	Borgarleikhúsið	64.129022	-21.896180	36	abandoned	Yfir aðaldyrunum hefur verið málað UPPSELT ofan í ALLIR VELKOMNIR.
+utvarpshusid	Útvarpshúsið í Efstaleiti	64.125358	-21.891366	40	friendly	Á múrnum má lesa veðurspána með sex ólíkum rithöndum.

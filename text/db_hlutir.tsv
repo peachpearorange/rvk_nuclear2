@@ -1,0 +1,200 @@
+# id	flokkur	thyngd_g	verd	gildi (space separated key:value)	hlutar (what it breaks down into)
+stal	efni	100	2		
+al	efni	60	3		
+kopar	efni	60	4		
+skrufur	efni	30	4		
+gormur	efni	30	4		
+rafras	efni	30	9		
+leidsla	efni	40	4		
+gler	efni	80	2		
+plast	efni	50	2		
+gummi	efni	60	2		
+tau	efni	40	1		
+ledur	efni	60	3		
+vidur	efni	120	1		
+lim	efni	50	7		
+olia	efni	80	5		
+syra	efni	80	6		
+aburdur	efni	100	5		
+pudur	efni	40	5		
+keramik	efni	60	3		
+kristall	efni	30	9		
+kjarnaefni	efni	50	22		
+bein	efni	80	2		
+bly	efni	120	3		
+pappir	efni	20	1		
+straujarn	drasl	900	9	m:straujarn	stal:2 leidsla:1 plast:1
+braudrist	drasl	1100	9	m:braudrist	stal:2 gormur:1 leidsla:1
+kaffikanna	drasl	400	5	m:kanna	al:2 plast:1
+ritvel	drasl	3500	16	m:ritvel	stal:3 skrufur:2 gormur:2
+simi	drasl	700	11	m:simi	plast:1 kopar:1 leidsla:1
+utvarp	drasl	900	18	m:utvarp	rafras:1 kopar:1 plast:1
+bordlampi	drasl	900	8	m:lampi	stal:1 kopar:1 gler:1
+vekjari	drasl	300	9	m:klukka	gormur:1 skrufur:1 stal:1
+fatahengi	drasl	120	1	m:hengi	stal:1
+limband	drasl	60	10	m:band	lim:1 tau:1
+sapa	drasl	100	3	m:sapa	olia:1
+diskur	drasl	250	1	m:diskur	keramik:1
+kaffibolli	drasl	200	1	m:bolli	keramik:1
+hnifapor	drasl	120	2	m:gaffall	al:1
+kertastjaki	drasl	500	7	m:stjaki	kopar:2
+hjolakedja	drasl	400	6	m:kedja	stal:2 olia:1
+hamar	drasl	800	6	m:hamar	stal:1 vidur:1
+skiptilykill	drasl	500	6	m:lykill	stal:2
+tong	drasl	250	5	m:tong	stal:1 gummi:1
+myndavel	drasl	500	22	m:myndavel	gler:1 gormur:1 kristall:1
+reiknivel	drasl	200	14	m:reiknivel	rafras:1 plast:1
+lyklabord	drasl	900	12	m:lyklabord	plast:2 gormur:1 rafras:1
+vifta	drasl	1200	15	m:vifta	stal:1 skrufur:1 kopar:1
+ljosapera	drasl	50	3	m:pera	gler:1 kopar:1
+rafhlada	drasl	200	10	m:rafhlada	bly:1 syra:1
+dukka	drasl	250	4	m:dukka	plast:1 tau:1
+bangsi	drasl	250	3	m:bangsi	tau:2
+leikfangabill	drasl	120	5	m:bill	al:1 skrufur:1
+spilastokkur	drasl	90	3	m:spil	pappir:1
+golfkula	drasl	45	2	m:kula	gummi:1
+skautar	drasl	1200	9	m:skautar	stal:1 ledur:1
+ryksugubarki	drasl	600	6	m:barki	plast:1 gormur:1
+pottur	drasl	1300	8	m:pottur	stal:2
+panna	drasl	1500	8	m:panna	stal:3
+bjordos	drasl	20	1	m:dos	al:1
+glerflaska	drasl	400	1	m:flaska	gler:1
+kveikjari	drasl	30	6	m:kveikjari	olia:1 stal:1
+fjarstyring	drasl	150	8	m:fjarstyring	rafras:1 plast:1
+hjolkoppur	drasl	900	6	m:koppur	al:2
+smasja	drasl	2200	38	m:smasja	kristall:2 gler:1 skrufur:1
+saumavel	drasl	5000	30	m:saumavel	stal:3 gormur:2 skrufur:2
+bokin	drasl	500	2	m:bok	pappir:2
+rjupa	drasl	700	14	m:fugl	tau:1 bein:1
+rekkjuhnudur	drasl	300	5	m:hnudur	kopar:1
+hornskeid	drasl	60	9	m:skeid	bein:1
+oliubrusi	drasl	900	12	m:brusi	olia:3 plast:1
+efnabrusi	drasl	900	14	m:brusi	syra:2 plast:1
+aburdarpoki	drasl	2000	14	m:poki	aburdur:3 plast:1
+geigerrorid	drasl	300	30	m:ror	kjarnaefni:1 gler:1
+hjartagangradur	drasl	40	40	m:gangradur	kjarnaefni:1 rafras:1
+takki	drasl	10	2	m:takki	plast:1
+hreindyrshorn	drasl	1800	20	m:horn	bein:3
+hardfiskur	matur	80	12	hp:15 m:fiskur svelti:22	
+skyr	matur	200	9	hp:14 rad:4 svelti:20 thorsti:5 m:dolla gamalt:1	
+svidasulta	matur	250	10	hp:18 rad:5 svelti:28 m:dos2 gamalt:1	
+kleina	matur	60	5	hp:8 rad:3 svelti:10 m:kleina gamalt:1	
+rugbraud	matur	300	8	hp:12 rad:3 svelti:22 m:braud gamalt:1	
+flatkaka	matur	90	6	hp:8 svelti:14 m:kaka	
+kaefa	matur	150	9	hp:12 rad:3 svelti:16 m:dos2 gamalt:1	
+baunir	matur	400	8	hp:14 rad:4 svelti:26 m:dos2 gamalt:1	
+kokosbolla	matur	40	6	hp:8 rad:4 svelti:6 m:kula2 gamalt:1	
+lakkris	matur	50	5	hp:5 rad:2 svelti:5 thorsti:-4 m:nammi gamalt:1	
+sukkuladi	matur	50	9	hp:9 rad:3 svelti:9 m:sukkuladi gamalt:1	
+kartafla	matur	120	4	hp:5 svelti:12 m:kartafla	
+rofa	matur	400	5	hp:7 svelti:16 thorsti:4 m:rofa	
+egg	matur	60	6	hp:4 svelti:8 sykt:6 m:egg	
+kindakjot_hratt	matur	600	18	hp:4 svelti:18 sykt:12 m:kjot	
+kindakjot	matur	500	34	hp:45 svelti:45 m:steik	
+mavakjot_hratt	matur	400	8	hp:2 rad:8 svelti:14 sykt:15 m:kjot	
+mavakjot	matur	350	20	hp:28 svelti:32 m:steik	
+krabbakjot_hratt	matur	500	14	hp:3 rad:10 svelti:16 sykt:10 m:kjot	
+krabbakjot	matur	450	32	hp:40 rad:2 svelti:38 m:steik	
+minkakjot_hratt	matur	300	8	hp:2 rad:5 svelti:12 sykt:16 m:kjot	
+minkakjot	matur	250	18	hp:24 svelti:26 m:steik	
+mannakjot	matur	600	2	hp:10 svelti:40 sykt:25 m:kjot	
+fiskur_hrar	matur	500	12	hp:5 rad:3 svelti:16 sykt:6 m:fiskur	
+plokkfiskur	matur	400	28	hp:42 svelti:48 thorsti:6 m:skal	
+kjotsupa	matur	500	42	hp:60 svelti:60 thorsti:18 m:skal	
+skitugt_vatn	drykkur	500	3	hp:5 rad:9 thorsti:30 sykt:6 m:flaska2	
+vatn	drykkur	500	12	hp:12 thorsti:45 m:flaska2	
+malt	drykkur	330	10	hp:12 rad:3 thorsti:28 svelti:6 m:dosm gamalt:1	
+appelsin	drykkur	330	10	hp:10 rad:3 thorsti:28 m:dosa gamalt:1	
+bjor	drykkur	500	9	hp:5 thorsti:15 olvun:14 m:dosb	
+brennivin	drykkur	700	22	hp:8 thorsti:-6 olvun:35 m:flaskab	
+kaffi	drykkur	250	14	hp:6 thorsti:14 svefn:14 m:bolli	
+plastur	lyf	40	14	hp:25 m:plastur	
+sarabindi	lyf	80	24	hp:40 limur:35 m:bindi	
+sprauta	lyf	60	60	hp:110 limur:60 m:sprauta	
+spelka	lyf	500	20	limur:100 m:spelka	
+jodtoflur	lyf	30	28	radvorn:50 timi:300 m:pillur	
+geislaskol	lyf	300	55	rad:-250 m:poki2	
+syklalyf	lyf	30	40	sykt:-100 m:pillur	
+kokain	vimuefni	10	70	timi:90 hradi:25 skadi:15 fikn:22 thol:100 m:umslag	
+hass	vimuefni	10	24	timi:150 vorn:12 hp:20 svelti:-12 fikn:6 m:umslag	
+spitt	vimuefni	20	38	timi:60 haegt:40 fikn:20 m:pillur	
+morfin	vimuefni	30	48	timi:120 vorn:35 limur:30 fikn:18 m:sprauta	
+svefntoflur	vimuefni	20	22	svefn:40 fikn:5 m:pillur	
+bruggid	vimuefni	500	26	olvun:40 timi:120 skadi:10 rad:3 fikn:8 m:flaskab	
+sk9	skot	8	2	m:skot	
+sk44	skot	14	4	m:skot	
+hagl	skot	30	4	m:hagl	
+sk308	skot	20	6	m:skot	
+sk556	skot	10	3	m:skot	
+naglar	skot	5	1	m:naglar	
+sella	skot	40	3	m:sella	
+kjarnasella	skot	900	160	m:kjarnasella	
+skutull	skot	500	12	m:skutull	
+flugeldur	skot	300	14	m:flugeldur	
+bukhnifur	vopn	200	12	teg:hogg skadi:11 hradi:1.7 krit:2 m:v_hnifur	stal:1 vidur:1
+brauds	vopn	250	10	teg:hogg skadi:9 hradi:1.6 krit:2 m:v_braudh	stal:1 plast:1
+flensari	vopn	1800	70	teg:hogg skadi:30 hradi:1.0 krit:2 m:v_flensa	stal:3 vidur:1
+jarnror	vopn	1600	8	teg:hogg skadi:15 hradi:1.1 m:v_ror	stal:2
+golfkylfa	vopn	900	14	teg:hogg skadi:14 hradi:1.2 m:v_golf	stal:1 gummi:1
+sleggja	vopn	5000	36	teg:hogg skadi:38 hradi:.6 tvi:1 m:v_sleggja	stal:4 vidur:2
+oxi	vopn	1500	24	teg:hogg skadi:24 hradi:.95 m:v_oxi	stal:2 vidur:1
+skofla	vopn	1700	12	teg:hogg skadi:17 hradi:.9 tvi:1 m:v_skofla	stal:1 vidur:1
+hnuajarn	vopn	300	20	teg:hogg skadi:13 hradi:1.9 m:v_hnuar	kopar:2
+vetlingar	vopn	2500	90	teg:hogg skadi:27 hradi:1.5 raf:1 m:v_vettlingar	stal:2 rafras:1 ledur:1
+heimabyssa	vopn	1100	26	teg:byssa skot:sk9 skadi:17 mag:6 hradi:3 dreif:1.6 hopp:1.5 m:v_heima	stal:2 vidur:1 gormur:1
+skammbyssa	vopn	900	75	teg:byssa skot:sk9 skadi:21 mag:13 hradi:5 dreif:.9 hopp:1.2 m:v_skamm	stal:2 gormur:1 plast:1
+sexhleypa	vopn	1300	130	teg:byssa skot:sk44 skadi:48 mag:6 hradi:2.4 dreif:.7 hopp:2.8 krit:2 m:v_sex	stal:3 skrufur:1 vidur:1
+naglabyssa	vopn	2400	85	teg:byssa skot:naglar skadi:10 mag:40 hradi:9 sjalf:1 dreif:2.2 hopp:.5 m:v_nagla	stal:2 plast:2 gormur:1
+hridskota	vopn	2900	160	teg:byssa skot:sk9 skadi:15 mag:30 hradi:12 sjalf:1 dreif:1.7 hopp:.9 m:v_hrid	stal:4 gormur:2 skrufur:1
+tvihleypa	vopn	3100	95	teg:byssa skot:hagl skadi:13 kulur:9 mag:2 hradi:3 dreif:4.5 hopp:4 tvi:1 m:v_tvi	stal:3 vidur:2
+pumpa	vopn	3400	180	teg:byssa skot:hagl skadi:12 kulur:8 mag:6 hradi:1.3 dreif:3.6 hopp:3.4 tvi:1 m:v_pumpa	stal:4 vidur:1 gormur:1
+kindabyssa	vopn	3300	110	teg:byssa skot:sk308 skadi:55 mag:5 hradi:1 dreif:.35 hopp:3 tvi:1 m:v_kinda	stal:3 vidur:2 skrufur:1
+arasarriffill	vopn	3600	240	teg:byssa skot:sk556 skadi:24 mag:25 hradi:9 sjalf:1 dreif:1 hopp:1.1 tvi:1 m:v_aras	stal:4 plast:2 gormur:2 skrufur:2
+skutulbyssa	vopn	5200	190	teg:byssa skot:skutull skadi:105 mag:1 hradi:1 dreif:.5 hopp:3 tvi:1 hlutur:1 m:v_skutul	stal:5 gummi:2 vidur:1
+leysibyssa	vopn	1200	210	teg:leysir skot:sella skadi:25 mag:20 hradi:4.5 dreif:.4 hopp:.5 m:v_leysi	kristall:1 rafras:2 plast:1
+leysiriffill	vopn	3300	380	teg:leysir skot:sella skadi:38 mag:24 hradi:3.6 dreif:.2 hopp:.7 tvi:1 m:v_leysir	kristall:2 rafras:3 stal:2
+glerskeri	vopn	9000	620	teg:leysir skot:sella skadi:12 mag:90 hradi:15 sjalf:1 dreif:.15 hopp:.15 tvi:1 m:v_gler	kristall:4 rafras:3 stal:4
+rakettuvarpa	vopn	7000	340	teg:byssa skot:flugeldur skadi:120 mag:1 hradi:.8 dreif:1 hopp:4 tvi:1 sprengja:1 m:v_rakettu	stal:3 plast:3 leidsla:2
+handsprengja	vopn	400	30	teg:kast skadi:130 m:v_hand	stal:1 pudur:2 gormur:1
+bensinsprengja	vopn	500	16	teg:kast skadi:45 eldur:1 m:v_bensin	gler:1 olia:1 tau:1
+rorasprengja	vopn	600	20	teg:kast skadi:85 m:v_rora	stal:1 pudur:1 leidsla:1
+gjoskusprengja	vopn	500	48	teg:kast skadi:60 raf:1 m:v_puls	rafras:1 kopar:2 pudur:1
+lopapeysa	fot	700	18	stadur:bolur v:3 kuldi:2 u:lopi	tau:3
+ulpa	fot	1200	24	stadur:bolur v:4 u:ulpa	tau:2 plast:1
+jakkafot	fot	1100	30	stadur:bolur v:1 verd:8 u:jakkafot	tau:3
+vinnugalli	fot	1000	16	stadur:bolur v:4 u:galli	tau:3
+sloppur	fot	600	12	stadur:bolur v:1 u:sloppur	tau:2
+sundskyla	fot	80	4	stadur:bolur v:0 u:sund	tau:1
+regnkapa	fot	800	20	stadur:bolur v:3 radv:4 u:regn	plast:3
+sjogalli	fot	1500	30	stadur:bolur v:5 radv:6 u:sjo	gummi:3
+reidbuxur	fot	900	22	stadur:bolur v:4 u:hross	tau:2 ledur:1
+stodvarulpa	fot	1400	32	stadur:bolur v:7 u:stod	tau:2 gummi:2
+gardinuulpa	fot	1300	30	stadur:bolur v:7 u:svalir	tau:3 gummi:1
+borupeysa	fot	900	24	stadur:bolur v:4 u:borur	tau:3
+vaktpeysa	fot	800	24	stadur:bolur v:4 u:vakt	tau:3
+kjoll	fot	500	18	stadur:bolur v:1 verd:5 u:kjoll	tau:2
+ledurbrynja	fot	3000	60	stadur:bolur v:13 u:ledur	ledur:4 skrufur:1
+dekkjabrynja	fot	5200	70	stadur:bolur v:19 u:dekk	gummi:5 stal:1
+jarnbrynja	fot	9000	120	stadur:bolur v:27 u:jarn	stal:7 ledur:2
+skotvesti	fot	4500	190	stadur:bolur v:33 u:vesti	tau:3 keramik:4
+geislagalli	fot	3500	160	stadur:bolur v:4 radv:70 u:geisli hylur:1	gummi:4 bly:2 plast:2
+burdaras	fot	0	2400	stadur:bolur v:85 radv:40 burdur:80 bryn:1 u:burdaras hylur:1	stal:20 rafras:6 kjarnaefni:3
+sjukrabrynja	fot	0	2200	stadur:bolur v:70 radv:60 burdur:60 bryn:1 u:sjukra hylur:1	stal:16 rafras:6 kjarnaefni:3
+derhufa	fot	100	6	stadur:hofud v:1 u:h_der	tau:1
+lopahufa	fot	100	6	stadur:hofud v:1 u:h_lopi	tau:1
+sjohattur	fot	200	9	stadur:hofud v:2 radv:3 u:h_sjo	gummi:1
+reidhjalmur	fot	500	18	stadur:hofud v:5 u:h_reid	plast:2
+vinnuhjalmur	fot	450	16	stadur:hofud v:6 u:h_vinna	plast:2
+stalhjalmur	fot	1300	45	stadur:hofud v:11 u:h_stal	stal:3
+sudugrima	fot	1200	30	stadur:hofud v:9 u:h_suda hylur:1	stal:2 gler:1
+gasgrima	fot	700	50	stadur:hofud v:4 radv:18 u:h_gas hylur:1	gummi:2 gler:1
+hlifdargleraugu	fot	120	12	stadur:hofud v:1 u:h_gler	plast:1 gler:1
+vikingahjalmur	fot	600	25	stadur:hofud v:4 u:h_viking	plast:2 bein:1
+pottlok	fot	500	5	stadur:hofud v:4 u:h_pottur	al:2
+harnal	ymislegt	5	4	m:nal	stal:1
+fata	ymislegt	600	6	m:fata	stal:1
+timi	ymislegt	0	0		
+klyfjataska	ymislegt	2000	40	m:taska	ledur:3
+hnakkur	ymislegt	6000	120	m:hnakkur	ledur:4 stal:1
+disklingur	ymislegt	20	6	m:disk	plast:1
+burdarrod	ymislegt	400	50	m:rod	rafras:1 kjarnaefni:1

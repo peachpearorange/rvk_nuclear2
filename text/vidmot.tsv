@@ -1,0 +1,211 @@
+nytt_spil	Nýr leikur
+halda_afram	Halda áfram
+stillingar	Stillingar
+haetta	Hætta
+alveg	Alveg?
+vasar	Vasar
+likami	Hvar er vont?
+kort	Leið
+minnisblod	Minnisblöð
+smida	Smíðar
+thyngd	Þyngd
+verd	Verð
+skadi	Skaði
+vorn	Vörn
+geislun	Geislun
+lif	Líf
+thol	Þol
+svelti	Hungur
+thorsti	Þorsti
+svefn	Svefn
+sykt	Sýking
+olvun	Ölvun
+stig	Stig
+reynsla	Reynsla
+haefileikastig	Hæfileikastig
+taka	Taka
+taka_allt	Taka allt
+opna	Opna
+laest	Læst
+laest_haefni	Læst. Þig vantar hæfileika.
+loka	Loka
+tala	Tala
+lesa	Lesa
+sofa	Sofa
+setjast	Setjast
+nota	Nota
+borda	Borða
+drekka	Drekka
+klaedast	Klæðast
+fara_ur	Fara úr
+brjota_nidur	Taka í sundur
+smida_verb	Smíða
+vantar	Vantar
+elda	Elda
+sjoda	Sjóða
+bida	Bíða
+hve_lengi	Hve lengi?
+klst	klst.
+vista	Vista
+vistad	Vistað
+dauda	Þú lést.
+aftur	Til baka
+tomt	Tómt
+ovinir_naerri	Óvinir nærri. Þú getur hvorki sofið né beðið hér.
+svafst	Þú svafst
+saddur	Þú hefur fengið nóg að borða.
+uppfaersla	Endurbót
+sjonauki	Sjónauki
+hlaup	Hlaup
+skefti	Skefti
+magasin	Magasín
+hljoddeyfir	Hljóðdeyfir
+setja_a_bak	Stíga á bak
+af_baki	Fara af baki
+taka_kjot	Taka kjöt
+leita	Leita
+stela	Stela
+brotist_inn	Brotist inn
+nal_brotnadi	Nálin brotnaði.
+of_thungt	Þetta er of þungt.
+of_skotinn	Þú hefur fengið í þig of mörg skot.
+nytt_verkefni	Nýtt erindi
+verkefni_lokid	Erindi lokið
+stadur_fundinn	Staður fundinn
+faersla	Færsla
+haekkad_stig	Þú hækkar um stig.
+veldu_haefileika	Veldu hæfileika
+versla	Versla
+kaupa	Kaupa
+selja	Selja
+kronur	kr.
+tilbod	Tilboð
+vopn	Vopn
+fot	Föt
+matur	Matur
+lyf	Lyf
+drasl	Drasl
+efni	Efni
+skot	Skot
+ymislegt	Ýmislegt
+disklingar	Disklingar
+vinnubekkur	Vinnubekkur
+eldur	Eldur
+velmennabekkur	Vélmennabekkur
+brynjustandur	Brynjustandur
+efnabekkur	Efnabekkur
+undirvagn	Undirvagn
+verkfaeri	Verkfæri
+malspjald	Málspjald
+haus	Haus
+orvunarefni_buid	Örvandi áhrifin eru horfin.
+frahvarf	Fráhvarfseinkenni
+beinbrot	Beinbrot
+hofud	Höfuð
+bolur	Bolur
+hendi_v	Vinstri hönd
+hendi_h	Hægri hönd
+fotur_v	Vinstri fótur
+fotur_h	Hægri fótur
+hljod	Hljóð
+mus_naemni	Næmi músar
+gaedi	Myndgæði
+staekka_letur	Stækka letur
+tonlist	Tónlist
+lyklar	Lyklar
+hledur	Hleð inn…
+bod1	Kubbur til þjónustu. Takið í bæði handföng.
+bod2	Það má styðja undir mig með hnénu.
+bod3	Grænt ljós. Aðrir litir seldir sér.
+bod4	Raufin snýr upp. Taktu brauðið úr henni.
+bod5	Geislarafall í lagi. Hvernig er líðanin hjá þér?
+bod6	Hér var ekkert síðast heldur.
+bod7	Ég leitaði líka undir fóðrinu.
+bod8	Auð síða. Ekki skrifa á glerið.
+bod9	Það sem þú lánaðir telst enn þá horfið.
+bod10	Prentara vantar. Leggðu þetta á minnið.
+bod11	Suðið er hjá mér. Hitt veit ég ekki.
+bod12	Hægri hönd laus? Þá hallar mér.
+bod13	Ekki sitja á mér meðan ég reikna.
+bod14	Loksins. Ég var að telja rifin í ofninum.
+bod15	Engar færslur. Raðað í stafrófsröð.
+bod16	Eigandi óskráður. Gott hjá þér.
+bod17	Síðasta viðgerð fór fram með hnífapörum.
+bod18	Handtölva ársins í flokki yfir tíu kíló.
+bod19	Ég er enn að ganga á fyrstu hleðslunni. En þú?
+bod20	Farið með rafalinn á næstu stöð árið 2118.
+bod21	Ábyrgð fellur úr gildi sjáist í rafalinn.
+bod22	Ekki þurrka á mér fisk. Aftur.
+bod23	Það fór eitthvað ofan í raufina. Það er farið út.
+bod24	Vinstri takki fastur. Nú, þetta var putti.
+bod25	Kortið snýr rétt. Snúðu þér.
+bod26	Staðsetning staðfest. Þú ert hjá mér.
+bod27	Klukkan gengur. Við hin bíðum.
+bod28	Hér gæti staðið nafnið þitt gegn vægu gjaldi.
+bod29	Öryggisafrit geymt við hliðina á frumriti.
+bod30	Það er laust hjá mér eftir hádegi. Og núna.
+bod31	Þetta er neðst. Það heyrist á takkanum.
+bod32	Ef ekkert sést skal lesa næstu línu.
+bod33	Disklingur á hvolfi. Hin hliðin líka.
+bod34	Þú mátt depla augunum. Ég bíð.
+bod35	Græni bletturinn tilheyrir fyrri eiganda.
+bod36	Við höfum áður skoðað þessa síðu saman.
+bod37	Hér endar listinn ef von var á lista.
+bod38	Ekki lyfta undir skjáinn. Mér verður flökurt.
+bod39	Hljóðprófun fór fram í kyrrþey.
+bod40	Þú mátt alveg leggja mig frá þér. Helst á bakið.
+radd1	Fyrsti geislaskammtur skráður. Þetta var ekki úrið.
+radd2	Fyrsta ölvun skráð. Þið megið bæði setjast.
+radd3	Þú dattst í vatnið. Nú er jafndjúpt í báðum stígvélum.
+radd4	Sólarhringur án svefns. Þú last þessa línu áðan.
+radd5	Tólf straujárn í fórum þínum. Er von á miklum þvotti?
+radd6	Þú finnur fyrir hungrinu í öxlunum. Burðargetan minnkar.
+radd7	Þig þyrstir. Það tekur lengri tíma að ná miði.
+radd8	Gangverðið er horfið af skjánum. Þú þarft að sofa.
+radd9	Svefnleysið er farið að sjást á myndinni. Haltu mér kyrrum.
+radd10	Sárið blotnaði. Gáðu að því í fyrramálið.
+radd11	Sýking í sári. Það grær ekki í svefni meðan svona er ástatt.
+radd12	Handarbrot. Þú getur ekki beitt tvíhentu vopni.
+radd13	Fóturinn gefur sig á spretti. Ganga verður að duga.
+radd14	Spelkan heldur. Þú kemst í hnakkinn.
+radd15	Þolið minnkar af geislun. Mælirinn hefur haft orð á þessu.
+radd16	Fyrsta nóttin í rúmi. Þú leitaðir að steini undir bakinu.
+radd17	Fyrsti lásinn opinn. Þú heldur enn niðri í þér andanum.
+radd18	Nálin brotnaði. Einhver rumskaði í næsta herbergi.
+radd19	Þú steigst á bak í fyrsta sinn. Nú eruð þið tvö um stefnuna.
+radd20	Hesturinn fældist. Prófaðu að gá við síðasta hestastein.
+radd21	Fyrsta kindin fylgir þér. Hún býst við einhverju.
+radd22	Fyrsta vélin þín er komin í gang. Hún veit hvar Finnur býr.
+radd23	Þú fórst í vélbrynju. Nú heyrirðu hvernig þú kemur heim.
+radd24	Þú tókst kjöt í fyrsta sinn. Ég færði það undir mat.
+radd25	Þú stóðst af þér banahögg. Dánartími strikaður út.
+hledsla1	W, A, S og D færa þig áfram, til vinstri, aftur á bak og til hægri, í þeirri röð.
+hledsla2	Haltu Shift niðri til að spretta úr spori. Slasaður fótur setur strik í reikninginn.
+hledsla3	„Ef þú ert að flýta þér niður á Hlemm skaltu ekki segja það fyrr en hún er búin að vigta.“ Dís
+hledsla4	Ýttu á C til að læðast. Hárnál sem brotnar getur samt vakið fólkið í næsta herbergi.
+hledsla5	Ýttu á Space til að klifra. Stundum er styttra upp á næstu hæð að utan.
+hledsla6	„Ef þér er annt um skóna þína skaltu reima þá saman. Það er óþarfi að týna öðrum.“ Hrafnhildur
+hledsla7	Horfðu á það sem þú ætlar að nota og ýttu á E. Þetta á líka við um stóla.
+hledsla8	Haltu R niðri til að ganga frá vopninu. Þú getur þá heilsað með þeirri hendi sem þér sýnist.
+hledsla9	„Ef þér sýnist hann vera að fara að skjóta skaltu færa þig. Mig vantar ekki lýsingu á honum.“ Steina
+hledsla10	Með F kveikirðu og slekkur á vasaljósinu.
+hledsla11	Ýttu á T til að bíða og veldu hve lengi. Þú getur ekki beðið eða sofið með óvini á næstu grösum.
+hledsla12	„Ef þig vantar að vita hvað klukkan er skaltu spyrja áður en þú réttir mér úrið.“ Ari
+hledsla13	Tab opnar Kubb. Undir Leið finnurðu kortið og geislamælingarnar.
+hledsla14	Ýttu á G til að kasta handsprengju. Gakktu úr skugga um að glugginn sé opinn.
+hledsla15	Þegar þú leitar í skúffu eða vösum flettirðu listanum með músarhjólinu.
+hledsla16	„Gáðu í hinn vasann fyrst. Það er miklu algengara að fólk gleymi að gá í hann.“ Kiddi
+hledsla17	Hungur dregur úr burðargetu. Áður en þú skilur straujárnið eftir skaltu gá hvort þú eigir flatköku.
+hledsla18	Þorsti tefur þig við að miða. Svefnleysi kostar þig fyrst gangverðið á viðskiptaskjánum.
+hledsla19	„Ég smakka alltaf á súpunni áður en ég spyr hvað sé í henni. Þá er búið að bjóða mér.“ Bjössi
+hledsla20	Suða vinnur ekki á geislun í vatni. Ef það tifar við pollinn tifar líka við pottinn.
+hledsla21	Blautt sár getur sýkst um nóttina. Þá þarf að gera að því aftur áður en svefn græðir.
+hledsla22	„Við skulum sofa með fæturna út að ganginum. Þá get ég talið án þess að vekja okkur.“ Vala
+hledsla23	Þú sérð á vinnubekknum hvað fæst úr hverjum hlut. Kubbur afritar sönnunargögn áður en þú tekur hlutinn í sundur.
+hledsla24	Vél á hjólum ber tvöfalt en kemst ekki upp stiga. Stuttir fætur komast í ræsi.
+hledsla25	„Ef hún spyr í annað sinn hvort þú sért pabbi hennar skaltu vísa henni á mig.“ Finnur
+hledsla26	Hrætt hross með lausan taum leitar að síðasta hestasteini. Þar fær það þolið aftur á heyi og vatni.
+hledsla27	„Gráu? Já, taktu þá brúnu. Þú verður fljótari að finna hana í myrkri ef þú veist hvar hún er.“ Jórunn
+hledsla28	Týra finnur fólk á lykt af fatnaði. Þegar leiðir skilja bíður hún við heystæðuna.
+hledsla29	Glermávur sækir í glampa. Skeið á jörðinni getur orðið honum áhugaverðari en þú.
+hledsla30	„Þegar þú lesur dánartilkynningu skaltu renna yfir hana alla áður en þú býður fólkinu góða skemmtun.“ Lárus
