@@ -40,6 +40,7 @@ impl Map {
         let fh = planes(far, 1024, 1024).iter().map(|v| *v as f32 / 8. - 20.).collect(); let eh = planes(&far[2 * k..], 1024, 512).iter().map(|v| *v as f32 / 16. - 20.).collect();
         let mut m = Map { lands: vec![], b, roads, areas, bars, pts, far: fars, h, shore: ground[2 * k..3 * k].to_vec(), canopy: ground[3 * k..4 * k].to_vec(), rub: vec![0; 2048 * 2048], g: vec![0; SZ * SZ * 4], bi: vec![0xffff; 2048 * 2048], fh, eh, ponds: vec![], gz: ll(64.128661, -21.937447), power: vec![], bgrid: vec![vec![]; NB * NB], ptg: vec![vec![]; NB * NB], rgrid: vec![vec![]; NB * NB] };
         for (h, s) in m.h.iter_mut().zip(&m.shore) { let d = (*s as f32 - 128.) / 4.; if d > 0.2 { *h = h.max(((d - 0.2) * 0.8).min(1.5)) } } // piers and quays stand clear of the water
+        for b in &mut m.b { if let Some(k) = match b.name.as_str() { "BSÍ" => Some(Kind::Public), "Kjarvalsstaðir" => Some(Kind::Museum), _ => None } { b.kind = k } if b.c.dist(v2(658., 238.)) < 12. { b.kind = Kind::Museum; b.name = "Kjarvalsstaðir".into() } }
         m.surfaces(); m.crater(); m.pts.push(Pt { k: 8, p: v2(-71., -265.), name: "Leifur Eiríksson".into() }); m.explode(); crate::land::mark(&mut m); m.rubble(); m.index(); m
     }
     fn bil(&self, x: f32, z: f32) -> f32 { let (u, v) = (((x - X0) / 4. - 0.5).clamp(0., 1022.99), ((z - Z0) / 4. - 0.5).clamp(0., 1022.99)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let h = &self.h; let k = j * 1024 + i; lerp(lerp(h[k], h[k + 1], a), lerp(h[k + 1024], h[k + 1025], a), b) }
