@@ -1,5 +1,5 @@
 //! Sparks, smoke, blood, shells, rain, and the marks that stay.
-use crate::{game::*, gfx::*, m::*, mesh::mat::*, mesh::*};
+use crate::{game::*, gfx::*, m::*, mesh::mat::*};
 #[derive(Clone, Copy)] pub struct Pt { pub p: V3, pub v: V3, pub life: f32, pub t: f32, pub k: u8, pub s0: f32, pub s1: f32, pub c: V3, pub a: f32, pub g: f32, pub drag: f32, pub rot: f32, pub len: f32 }
 impl Pt { pub fn new(k: u8, p: V3, v: V3, life: f32, s0: f32, s1: f32, c: V3, a: f32) -> Pt { Pt { p, v, life, t: 0., k, s0, s1, c, a, g: 0., drag: 1., rot: p.x * 7.3 + p.z * 3.1, len: 0. } } pub fn g(mut self, g: f32, drag: f32) -> Pt { self.g = g; self.drag = drag; self } pub fn len(mut self, l: f32) -> Pt { self.len = l; self } }
 #[derive(Clone, Copy)] pub struct Mark { pub p: V3, pub n: V3, pub r: f32, pub k: u8, pub c: V3, pub a: f32, pub s: f32, pub grow: f32 }

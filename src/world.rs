@@ -1,5 +1,5 @@
 //! Keeps the right level of detail around the camera, a few milliseconds of work at a time.
-use crate::{bld::*, fit::*, gfx::*, gl, item, itemmod, m::*, map::*, mesh::*, phys::*, props::{self, P}, street};
+use crate::{bld::*, fit::*, gfx::*, gl, item, itemmod, m::*, map::*, mesh::*, phys::*, props::{self}, street};
 use std::collections::HashMap;
 /// things that belong together: the contents of a house, a street block, a settlement
 #[derive(Default)] pub struct Grp { pub f: Fit, pub m: Mesh, pub c: V3, pub r: f32, pub far: f32 }

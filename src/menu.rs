@@ -1,5 +1,5 @@
 //! Kubbur: the oversized handheld with its own reactor. Everything on its screen, and the thing itself.
-use crate::{audio::Snd, beast, craft::*, game::*, gfx::*, gl, item::*, m::*, mesh::{mat::{CHROME, CLOTH, CORR, EMIT, METAL, PAPER, PLASTIC, RUST, SCREEN}, *}, mob::*, player::*, props::P};
+use crate::{audio::Snd, beast, craft::*, game::*, gfx::*, gl, item::*, m::*, mesh::{mat::{CLOTH, EMIT, METAL, PAPER, PLASTIC, RUST, SCREEN}, *}, mob::*, player::*, props::P};
 #[derive(Clone, Copy, PartialEq, Debug)] pub enum Pg { Items, Body, Perks, Map, Notes, Craft, Set, Shop }
 const TABS: [(Pg, &str); 7] = [(Pg::Items, "vasar"), (Pg::Body, "likami"), (Pg::Perks, "haefileikar"), (Pg::Map, "kort"), (Pg::Notes, "minnisblod"), (Pg::Craft, "smida"), (Pg::Set, "stillingar")];
 const G0: u32 = 0x7dffb0; const G1: u32 = 0x3fae74; const G2: u32 = 0x1d5a3c; const RED: u32 = 0xff6a4a; const YEL: u32 = 0xffd070;

@@ -95,7 +95,7 @@ impl Mb {
     }
     /// flat-shaded broken lump (concrete chunk, stone)
     pub fn chunk(&mut self, c: V3, s: V3, seed: u32, jag: f32) {
-        let mut r = Rng::new(seed); let mut p = [O; 8]; for (i, q) in p.iter_mut().enumerate() { *q = c + v3(if i & 1 == 0 { -1. } else { 1. } * (1. - r.f() * jag), if i & 2 == 0 { -1. } else { 1. } * (1. - r.f() * jag), if i & 4 == 0 { -1. } else { 1. } * (1. - r.f() * jag)).mul(s) / 2. }
+        let r = Rng::new(seed); let mut p = [O; 8]; for (i, q) in p.iter_mut().enumerate() { *q = c + v3(if i & 1 == 0 { -1. } else { 1. } * (1. - r.f() * jag), if i & 2 == 0 { -1. } else { 1. } * (1. - r.f() * jag), if i & 4 == 0 { -1. } else { 1. } * (1. - r.f() * jag)).mul(s) / 2. }
         for f in [[0, 4, 6, 2], [5, 1, 3, 7], [0, 1, 5, 4], [6, 7, 3, 2], [1, 0, 2, 3], [4, 5, 7, 6]] { let [a, b, c, d] = f.map(|i| p[i]); self.tri3(a, b, c); self.tri3(a, c, d) }
     }
     /// extruded polygon (counter-clockwise from above in x,-z sense is handled), y0..y1

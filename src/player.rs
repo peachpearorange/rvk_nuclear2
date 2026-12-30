@@ -1,5 +1,5 @@
 //! The player: body, needs, belongings, walking, climbing, and the hands you see.
-use crate::{audio::Snd, chara::*, cloth, game::*, gfx::*, item::*, itemmod, m::*, map::*, mesh::*, phys::*};
+use crate::{audio::Snd, chara::*, cloth, game::*, gfx::*, item::*, itemmod, m::*, map::*, mesh::*};
 use std::collections::HashMap;
 #[derive(Clone, Copy, PartialEq, Debug)] pub struct Slot { pub i: u16, pub n: u32, pub k: u8, pub a: u16 } // item, count, fitted upgrades, rounds loaded
 pub const HEAD: usize = 0; pub const TORSO: usize = 1; pub const LARM: usize = 2; pub const RARM: usize = 3; pub const LLEG: usize = 4; pub const RLEG: usize = 5;
