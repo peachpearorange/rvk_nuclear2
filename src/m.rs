@@ -105,18 +105,19 @@ pub fn ang(mut a: f32) -> f32 { a %= TAU; if a > PI { a - TAU } else if a < -PI 
 #[inline] pub fn hash2(a: i32, b: i32) -> u32 { hash((a as u32).wrapping_mul(0x9e3779b1) ^ hash(b as u32)) }
 #[inline] pub fn hash3(a: i32, b: i32, c: i32) -> u32 { hash2(hash2(a, b) as i32, c) }
 #[inline] pub fn h01(h: u32) -> f32 { (h >> 8) as f32 / 16777216. }
-#[derive(Clone, Copy, Debug)]
-pub struct Rng(pub u32);
+/// random numbers; the state sits in a cell so that several draws fit in one expression
+#[derive(Clone, Debug)]
+pub struct Rng(pub std::cell::Cell<u32>);
 impl Rng {
-    pub fn new(s: u32) -> Rng { Rng(hash(s ^ 0x5bd1e995) | 1) }
-    #[inline] pub fn u(&mut self) -> u32 { self.0 = self.0.wrapping_add(0x9e3779b9); hash(self.0) }
-    #[inline] pub fn f(&mut self) -> f32 { h01(self.u()) }
-    #[inline] pub fn r(&mut self, a: f32, b: f32) -> f32 { a + (b - a) * self.f() }
-    #[inline] pub fn s(&mut self, a: f32) -> f32 { self.r(-a, a) }
-    #[inline] pub fn n(&mut self, n: usize) -> usize { if n == 0 { 0 } else { self.u() as usize % n } }
-    #[inline] pub fn p(&mut self, p: f32) -> bool { self.f() < p }
-    pub fn pick<'a, X>(&mut self, a: &'a [X]) -> &'a X { &a[self.n(a.len())] }
-    pub fn dir(&mut self) -> V3 { let z = self.s(1.); let a = self.f() * TAU; let r = (1. - z * z).sqrt(); v3(r * a.cos(), z, r * a.sin()) }
+    pub fn new(s: u32) -> Rng { Rng(std::cell::Cell::new(hash(s ^ 0x5bd1e995) | 1)) }
+    #[inline] pub fn u(&self) -> u32 { let v = self.0.get().wrapping_add(0x9e3779b9); self.0.set(v); hash(v) }
+    #[inline] pub fn f(&self) -> f32 { h01(self.u()) }
+    #[inline] pub fn r(&self, a: f32, b: f32) -> f32 { a + (b - a) * self.f() }
+    #[inline] pub fn s(&self, a: f32) -> f32 { self.r(-a, a) }
+    #[inline] pub fn n(&self, n: usize) -> usize { if n == 0 { 0 } else { self.u() as usize % n } }
+    #[inline] pub fn p(&self, p: f32) -> bool { self.f() < p }
+    pub fn pick<'a, X>(&self, a: &'a [X]) -> &'a X { &a[self.n(a.len())] }
+    pub fn dir(&self) -> V3 { let z = self.s(1.); let a = self.f() * TAU; let r = (1. - z * z).sqrt(); v3(r * a.cos(), z, r * a.sin()) }
 }
 /// smooth value noise in -1..1
 pub fn noise3(p: V3) -> f32 {

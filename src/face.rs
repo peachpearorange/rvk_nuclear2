@@ -90,6 +90,7 @@ pub struct Face {
     pub hair_style: u8,
     pub hair_colour: f32,
     pub grey: f32,
+    pub red: f32,
     pub beard_style: u8,
     pub brow_thickness: f32,
     pub eye_colour: f32,
@@ -176,6 +177,7 @@ impl Face {
             makeup: sex * sq(d.u()),
             hair_style,
             hair_colour: sat(d.u() * 0.95 + tone * 0.48),
+            red: if d.u() < 0.09 { 0.5 + 0.5 * d.u() } else { 0. },
             grey: sat((age - 0.44) * 2. + d.n() * 0.36),
             brow_thickness: d.n() + m * 0.32,
             eye_colour: sat(d.u() + tone * 0.44 - 0.12),
@@ -1327,8 +1329,7 @@ fn scalp(p: &mut Part, f: &Face, lod: u8, d: &mut Dice) {
 
 /// sRGB root tint before modulation by the monochrome strand atlas.
 pub fn hair_color(f: &Face) -> V {
-    lerp(lerp([0.83, 0.68, 0.48], [0.105, 0.078, 0.065],
-            f.hair_colour.sqrt()), [0.76, 0.74, 0.71], f.grey)
+    lerp(lerp(lerp([0.83, 0.68, 0.48], [0.105, 0.078, 0.065], f.hair_colour.sqrt()), [0.52, 0.20, 0.08], f.red), [0.76, 0.74, 0.71], f.grey)
 }
 
 pub fn hair_texture(size: usize) -> Vec<u8> {

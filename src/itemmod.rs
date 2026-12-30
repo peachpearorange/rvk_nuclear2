@@ -8,6 +8,8 @@ fn sights(b: &mut Mb, y: f32, z0: f32, z1: f32) { b.m(DARK, METAL); b.cb(v3(0., 
 fn scope(b: &mut Mb, y: f32, z: f32) { b.m(DARK, METAL); b.lathe_z(v3(0., y + 0.045, z), &[(0.024, -0.12), (0.024, -0.07), (0.015, -0.05), (0.015, 0.05), (0.026, 0.075), (0.026, 0.14)], 14); for s in [-0.035, 0.035] { b.rbox(v3(0., y + 0.018, z + s), v3(0.016, 0.03, 0.014), 0.004) } b.m(0x3a5a6a, CHROME); b.lathe_z(v3(0., y + 0.045, z), &[(0.024, 0.135), (0., 0.13)], 14); b.lathe_z(v3(0., y + 0.045, z), &[(0., -0.112), (0.022, -0.116)], 14); b.m(BRASS, CHROME); b.cyl(v3(0., y + 0.06, z), v3(0., y + 0.072, z), 0.009, 0.009, 8) }
 fn silencer(b: &mut Mb, y: f32, z: f32, r: f32) { b.m(DARK, METAL); b.cyl(v3(0., y, z - 0.01), v3(0., y, z + 0.16), r, r, 12); b.m(0x101112, PLAIN); b.cyl(v3(0., y, z + 0.157), v3(0., y, z + 0.1605), r * 0.45, r * 0.45, 8) }
 fn stock(b: &mut Mb, up: bool, c: u32) { b.m(c, WOOD); if up { b.with(T::ypr(v3(0., 0.0, -0.03), 0., 0.12, 0.), |b| { b.rbox(v3(0., -0.02, -0.16), v3(0.036, 0.1, 0.3), 0.014); b.rbox(v3(0., 0.035, -0.17), v3(0.042, 0.04, 0.15), 0.016); b.m(0x2c2c2e, PLASTIC); b.rbox(v3(0., -0.02, -0.315), v3(0.04, 0.12, 0.022), 0.008) }) } else { b.with(T::ypr(v3(0., 0.01, 0.), 0., 0.2, 0.), |b| { b.rbox(v3(0., -0.028, -0.08), v3(0.034, 0.045, 0.16), 0.014); b.rbox(v3(0., -0.03, -0.24), v3(0.036, 0.1, 0.22), 0.016); b.m(0x3a3230, PLASTIC); b.rbox(v3(0., -0.03, -0.355), v3(0.038, 0.115, 0.015), 0.006) }) } }
+/// where a weapon fires from, is held and is sighted
+#[derive(Clone, Copy, Debug)] pub struct Wp { pub muzzle: V3, pub fore: Option<V3>, pub sight: f32 }
 pub struct Wm { pub b: Mb, pub muzzle: V3, pub fore: Option<V3>, pub sight: f32 }
 /// builds a weapon with its fitted upgrades
 pub fn weapon(m: &str, k: u8) -> Wm {

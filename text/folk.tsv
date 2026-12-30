@@ -1,0 +1,46 @@
+# id	name	sex	age	faction	outfit	hat	hair	colour	grey	beard	red	day: hour place act
+solla	Solla	k	62	stod	stod		14	.6	.9	0	0	6 hlemmur Cook;8 hlemmur Weigh;19 hlemmur Sit;22 hlemmur Lie
+kiddi	Kiddi	m	31	stod	galli	h_der	1	.3	0	1	.9	5 hlemmur Cook;8 hlemmur Hammer;15 bsi Work;19 hlemmur Play;23 hlemmur Lie
+vala	Vala	k	24	stod	vesti		8	1	0	0	0	11 sundhollin Work;14 hlemmur Work;18 hlemmur Lean;3 hlemmur Lie
+ari	Ari	m	56	ohad	lopi		12	.9	.1	0	0	7 grettisgata Work;10 grettisgata Work;14 sundhollin Sit;16 grettisgata Work;1 grettisgata Lie
+runa	Rúna	k	48	stod	kjoll		4	0	.1	0	0	5 grettisgata Cook;7 grettisgata Lean;13 grettisgata Type;20 grettisgata Cook;22 grettisgata Lie
+vignir	Vignir	m	39	ohad	sloppur		4	.05	0	0	0	12 hlemmur Eat;14 sundhollin Lean;20 sundhollin Sit;23 sundhollin Weigh;4 sundhollin Lie
+asta	Ásta	k	33	krokur	jakkafot		2	.3	0	0	.8	8 kolaportid Weigh;11 kolaportid Lean;17 thjodleikhusid Talk;21 gamla_hofnin Eat;0 kolaportid Lie
+ebba	Ebba	k	21	ohad	galli		1	.95	0	0	0	9 sundhollin Sweep;12 grettisgata Talk;15 hlemmur Lean;21 sundhollin Sit;2 sundhollin Lie
+gunni	Gunnar Leví	m	59	umbod	umbod		12	.05	.3	0	0	7 kringlan Stand;9 kringlan Sit;14 hus_verslunarinnar Talk;18 kringlan Eat;21 kringlan Lie
+fjola	Fjóla	k	35	umbod	jakkafot		15	.05	0	0	0	6 hus_verslunarinnar Read;12 hus_verslunarinnar Talk;14 hus_verslunarinnar Sit;17 hus_verslunarinnar Stand;22 hus_verslunarinnar Lie
+binni	Binni	m	44	umbod	galli	h_gler	1	.8	.5	4	0	4 kringlan Hammer;11 kringlan Eat;13 kringlan Work;19 kringlan Lie
+halli	Halli	m	27	umbod	burdaras		1	1	0	4	0	10 kringlan Stand;12 kringlan Stand;17 klambratun Stand;19 hus_verslunarinnar Stand;3 kringlan Lie
+heida	Heiða	k	30	umbod	galli		5	.5	.8	0	0	16 hus_verslunarinnar Stand;18 hus_verslunarinnar Lean;23 perlan Play;2 hus_verslunarinnar Stand;8 hus_verslunarinnar Lie
+nokkvi	Nökkvi	m	42	ohad	ledur		5	.6	0	1	0	13 perlan Eat;15 perlan Stand;20 perlan Stand;23 perlan Play;6 perlan Lie
+edda	Edda	k	57	borur	borur		5	.5	.9	0	0	7 hus_verslunarinnar Sit;12 hus_verslunarinnar Talk;18 hus_verslunarinnar Stand;22 hus_verslunarinnar Lie
+adda	Adda	k	46	borur	borur		7	.55	0	0	.3	6 landakot Work;9 landakot Work;16 domkirkjan Pray;19 landakot Work;23 landakot Lie
+steina	Steina	k	51	borur	borur		2	1	0	0	0	5 landakot Work;8 landakot Stand;13 landakot Eat;15 landakot Talk;20 landakot Lie
+jon	Jón Steinar	m	29	borur	sjukra		2	.6	0	3	0	7 landakot Stand;9 landakot Stand;13 landspitali Stand;17 landakot Stand;0 landakot Lie
+bjossi	Bjössi	m	73	borur	lopi		3	.4	1	0	0	9 landakot Eat;11 landakot Sit;15 landakot Sit;19 landakot Lie
+irma	Irma	k	36	borur	kjoll		9	.35	0	0	.5	4 landakot Work;10 landakot Work;13 sundhollin Work;17 landakot Sit;20 landakot Lie
+jorunn	Jórunn	k	54	hross	hross		8	.3	0	0	.8	5 kjarvalsstadir Work;8 kjarvalsstadir Talk;14 klambratun Stand;18 kjarvalsstadir Weigh;22 kjarvalsstadir Lie
+palli	Palli	m	26	hross	hross		6	.05	0	1	0	6 kjarvalsstadir Hammer;12 hateigskirkja Eat;14 klambratun Stand;18 kjarvalsstadir Hammer;23 kjarvalsstadir Lie
+eydis	Eydís	k	19	hross	regn		15	0	0	0	0	5 klambratun Stand;9 klambratun Sit;13 hlidar Stand;17 kjarvalsstadir Work;21 kjarvalsstadir Lie
+raggi	Raggi	m	67	hross	lopi		3	.2	1	0	0	4 hateigskirkja Cook;8 hateigskirkja Stand;15 klambratun Lean;19 hateigskirkja Work;20 hateigskirkja Lie
+bjarni	Bjarni	m	28	hross	hross		4	.7	0	2	0	7 hateigskirkja Work;10 hlemmur Lean;15 hateigskirkja Hammer;20 hateigskirkja Work;1 hateigskirkja Lie
+kristin	Kristín	k	50	vakt	vakt		14	.4	1	0	0	7 utvarpshusid Read;10 utvarpshusid Sit;14 borgarleikhusid Stand;18 utvarpshusid Read;23 utvarpshusid Lie
+gudny	Guðný	k	32	vakt	vakt	h_rad	1	.3	0	0	.9	11 utvarpshusid Work;13 utvarpshusid Work;18 grettisgata Talk;22 utvarpshusid Type;4 utvarpshusid Lie
+larus	Lárus	m	63	vakt	lopi		13	.4	.5	0	0	5 utvarpshusid Eat;8 utvarpshusid Lean;12 utvarpshusid Lie;17 utvarpshusid Read;22 utvarpshusid Read;0 utvarpshusid Lie
+elli	Elli	m	40	vakt	jakkafot		13	1	0	0	0	10 thjodleikhusid Read;13 thjodleikhusid Talk;17 kolaportid Stand;20 domkirkjan Stand;2 thjodleikhusid Lie
+hulda	Hulda	k	71	vakt	kjoll		7	.2	1	0	0	6 thjodleikhusid Type;9 thjodleikhusid Work;14 hallgrimskirkja Play;17 thjodleikhusid Cook;20 thjodleikhusid Lie
+fjolnir	Fjölnir	m	23	vakt	vesti		15	.8	0	0	0	16 utvarpshusid Work;18 borgarleikhusid Work;21 utvarpshusid Type;1 utvarpshusid Read;8 utvarpshusid Lie
+birta	Birta	k	46	krokur	sjo	h_sjo	5	.9	.4	0	0	4 gamla_hofnin Stand;10 gamla_hofnin Work;12 gamla_hofnin Lie;16 kolaportid Talk;20 gamla_hofnin Hammer;22 gamla_hofnin Lie
+joi	Jói	m	55	krokur	sjo		0	1	0	1	0	6 gamla_hofnin Hammer;10 gamla_hofnin Work;15 gamla_hofnin Lie;17 solfarid Lean;21 gamla_hofnin Lie
+magga	Magga	k	68	krokur	sloppur		7	.7	0	0	0	5 kolaportid Stand;9 kolaportid Weigh;13 kolaportid Lie;16 kolaportid Sit;19 kolaportid Weigh;21 kolaportid Lie
+oskar	Óskar	m	37	krokur	jakkafot		4	.5	0	1	0	8 kolaportid Work;11 thjodarbokhladan Read;14 kolaportid Lean;18 utvarpshusid Talk;23 kolaportid Lie
+nanna	Nanna	k	22	krokur	sjo		2	.8	0	0	0	11 gamla_hofnin Work;13 harpa Stand;16 gamla_hofnin Lean;19 kolaportid Talk;3 gamla_hofnin Lie
+toti	Tóti	m	64	krokur	sjo	h_der	12	.6	.8	2	0	5 gamla_hofnin Stand;8 gamla_hofnin Sit;14 laekjartorg Sit;18 gamla_hofnin Read;21 gamla_hofnin Lie
+hrafnhildur	Hrafnhildur	k	34	svalir	svalir		15	.05	0	0	0	6 hofdatorg Work;9 hofdatorg Stand;13 hofdatorg Stand;19 hofdatorg Weigh;23 hofdatorg Lie
+unnur	Unnur	k	61	svalir	lopi	h_gler	8	.7	.5	0	0	10 hofdatorg Eat;12 hofdatorg Hammer;17 hofdatorg Work;20 hofdatorg Sit;1 hofdatorg Lie
+siggi	Siggi	m	25	svalir	svalir	h_gler	4	.3	0	2	.9	5 saebraut Lean;9 skuggahverfi Crouch;16 hofdatorg Stand;19 hofdatorg Play;21 hofdatorg Lie
+lilja	Lilja	k	29	svalir	svalir		7	1	0	0	0	12 hofdatorg Eat;15 hofdatorg Talk;18 skuggahverfi Type;0 saebraut Stand;4 hofdatorg Lie
+dori	Dóri	m	49	svalir	regn		12	1	0	0	0	3 skuggahverfi Work;6 hofdatorg Work;11 hofdatorg Work;17 hofdatorg Lie;22 hofdatorg Stand
+finnur	Finnur	m	75	ohad	lopi		3	.2	1	0	0	8 grettisgata Eat;10 kjallari_vestur Work;15 kjallari_austur Work;19 grettisgata Sit;21 grettisgata Lie
+solvi	Sölvi	m	41	ohad	ledur		13	.1	0	1	0	6 hlemmur Cook;9 hljomskalagardur Cook;14 norraena_husid Work;18 hlemmur Cook;22 hlemmur Lie
+dis	Dís	k	38	ohad	ulpa	h_der	5	.5	0	0	0	4 kjarvalsstadir Stand;8 hlemmur Stand;15 klambratun Lean;18 klambratun Stand;21 hlemmur Lie

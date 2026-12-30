@@ -18,7 +18,7 @@ fn load() -> Db {
         let cat = match a[1] { "vopn" => Cat::Vopn, "fot" => Cat::Fot, "matur" => Cat::Matur, "drykkur" => Cat::Drykkur, "lyf" => Cat::Lyf, "vimuefni" => Cat::Vimu, "skot" => Cat::Skot, "efni" => Cat::Efni, "drasl" => Cat::Drasl, _ => Cat::Ymis }; let (n, d) = q.or_else(|| names.get(a[0]).copied()).unwrap_or((a[0], "")); ix.insert(a[0], it.len() as u16); it.push(Item { id: a[0], name: n, desc: d, cat, w: a[2].parse::<f32>().unwrap_or(0.) / 1000., price: a[3].parse().unwrap_or(1), v, parts: vec![] }); raw.push(a.get(5).copied().unwrap_or("")) };
     for l in include_str!("../text/db_hlutir.tsv").lines() { add(l, None) }
     // quest items: id, name, description
-    for l in extra.lines() { let a: Vec<&'static str> = l.split('\t').collect(); if a.len() >= 3 && !a[0].starts_with('#') && a[0] != "id" { let s: &'static str = Box::leak(format!("{}\tymislegt\t200\t0\tverk:1 m:hlutur", a[0]).into_boxed_str()); add(s, Some((a[1], a[2]))) } }
+    for l in extra.lines() { let a: Vec<&'static str> = l.split('\t').collect(); if a.len() >= 3 && !a[0].starts_with('#') && a[0] != "id" { let s: &'static str = Box::leak(format!("{}\tymislegt\t200\t0\tverk:1 m:hlutur", a[0]).into_boxed_str()); add(s, Some((a[1], a.get(3).copied().unwrap_or("")))) } }
     for (i, r) in raw.iter().enumerate() { it[i].parts = r.split_whitespace().filter_map(|x| { let (a, n) = x.split_once(':')?; Some((*ix.get(a)?, n.parse().ok()?)) }).collect() }
     let ui = include_str!("../text/vidmot.tsv").lines().filter_map(|l| l.split_once('\t')).collect(); Db { it, ix, ui }
 }

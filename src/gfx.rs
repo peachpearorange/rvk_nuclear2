@@ -104,7 +104,7 @@ impl Gfx {
         if !data.is_empty() { g_buf_data(VBO, self.ivb, bytes(&data).as_ptr(), bytes(&data).len(), 1); for (m, s, n) in bt { if m.vao == 0 { continue } g_vao_bind(m.vao); g_buf_bind(VBO, self.ivb); for k in 0..4 { g_attr(5 + k, 4, F32, 0, 64, s as i32 * 64 + k * 16, 1) } g_draw_inst(TRI, m.n, 0, n as i32); self.tris += (m.n * n as i32 / 3) as u32; self.draws += 1 } }
         // people and creatures
         let sk = std::mem::take(&mut self.skins); let p = if let Some(sm) = sm { self.dsk.on(&f, fr, units); let l = self.dsk.l("uSh"); g_um4(l, sm.0.as_ptr()); &mut self.dsk } else { self.skn.on(&f, fr, units); &mut self.skn };
-        for s in &sk { if s.view && shadow || shadow && !s.shadow || !s.view && !sphere_in(ct, s.c, 1.8) { continue } if s.view { continue } skin_draw(p, s, shadow, self.white, &mut self.tris) } self.skins = sk;
+        for s in &sk { if s.view && shadow || shadow && !s.shadow || !s.view && !sphere_in(ct, s.c, 1.8) { continue } if s.view || s.glow < 0. && !shadow { continue } skin_draw(p, s, shadow, self.white, &mut self.tris) } self.skins = sk;
     }
     pub fn render(&mut self, time: f32) { unsafe {
         self.frame += 1; self.tris = 0; self.draws = 0; let e = self.env.clone(); let asp = self.w as f32 / self.h as f32; self.vp = self.vpm(); let cam = self.cam; let tanf = (self.fov / 2.).tan();
