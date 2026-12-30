@@ -163,3 +163,6 @@ pub fn clip_rect(p: &[V2], x0: f32, y0: f32, x1: f32, y1: f32) -> Vec<V2> {
         v = o; if v.len() < 3 { return vec![] }
     } v
 }
+/// the random dots the shaders read (`tVn`), and their smooth noise worked out here, so that code and picture agree
+pub fn dots() -> &'static [u8] { static mut D: Vec<u8> = vec![]; unsafe { let d = &mut *std::ptr::addr_of_mut!(D); if d.is_empty() { let r = Rng::new(77); *d = (0..65536).map(|_| (r.f() * 255.99) as u8).collect() } d } }
+pub fn vt(x: f32, y: f32) -> f32 { let d = dots(); let (i, j) = (x.floor(), y.floor()); let s = |f: f32| f * f * (3. - 2. * f); let (u, v) = (s(x - i), s(y - j)); let g = |a: i32, b: i32| d[((j as i32 + b) & 255) as usize * 256 + ((i as i32 + a) & 255) as usize] as f32 / 255.; lerp(lerp(g(0, 0), g(1, 0), u), lerp(g(0, 1), g(1, 1), u), v) }

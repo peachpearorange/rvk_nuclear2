@@ -1,10 +1,12 @@
 //! The city as data: loading, ground heights, surface raster, and the explosion.
-use crate::{gfx::*, gl::*, m::*, mesh::*};
+use crate::{gfx::*, gl::*, m::*, mesh::{mat::*, *}};
 use std::collections::BinaryHeap;
 pub const X0: f32 = -1900.; pub const Z0: f32 = -1950.; pub const SZ: usize = 4096;
 pub const LA0: f64 = 64.14; pub const LO0: f64 = -21.927;
 /// latitude/longitude to world metres (same projection as tools/bake.py)
 pub fn ll(la: f64, lo: f64) -> V2 { let p = LA0.to_radians(); let mz = 111132.92 - 559.82 * (2. * p).cos() + 1.175 * (4. * p).cos(); let mx = 111412.84 * p.cos() - 93.5 * (3. * p).cos(); v2(((lo - LO0) * mx) as f32, (-(la - LA0) * mz) as f32) }
+/// the north shore, from Harpa eastwards, is a sea wall of boulders
+pub fn armour(x: f32, z: f32) -> bool { x > -190. && z < -640. }
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)] #[repr(u8)]
 pub enum Kind { #[default] House, Apart, Garage, Commercial, Retail, Service, Office, School, Uni, Roof, Hangar, Hotel, Church, Hospital, Public, Industrial, Shed, Construction, Kinder, Museum, Theatre, Sports }
 #[derive(Clone, Debug, Default)]
@@ -39,9 +41,9 @@ impl Map {
         let k = 1024 * 1024; let h = planes(ground, 1024, 1024).iter().map(|v| *v as f32 / 50. - 20.).collect();
         let fh = planes(far, 1024, 1024).iter().map(|v| *v as f32 / 8. - 20.).collect(); let eh = planes(&far[2 * k..], 1024, 512).iter().map(|v| *v as f32 / 16. - 20.).collect();
         let mut m = Map { lands: vec![], b, roads, areas, bars, pts, far: fars, h, shore: ground[2 * k..3 * k].to_vec(), canopy: ground[3 * k..4 * k].to_vec(), rub: vec![0; 2048 * 2048], g: vec![0; SZ * SZ * 4], bi: vec![0xffff; 2048 * 2048], fh, eh, ponds: vec![], gz: ll(64.128661, -21.937447), power: vec![], bgrid: vec![vec![]; NB * NB], ptg: vec![vec![]; NB * NB], rgrid: vec![vec![]; NB * NB] };
-        for (h, s) in m.h.iter_mut().zip(&m.shore) { let d = (*s as f32 - 128.) / 4.; if d > 0.2 { *h = h.max(((d - 0.2) * 0.8).min(1.5)) } } // piers and quays stand clear of the water
+        for (i, (h, s)) in m.h.iter_mut().zip(&m.shore).enumerate() { let d = (*s as f32 - 128.) / 4.; if d > 0.2 { *h = h.max(((d - 0.2) * 0.8).min(1.5)) } if d > 0. && armour(X0 + (i % 1024) as f32 * 4., Z0 + (i / 1024) as f32 * 4.) { *h = h.max((d * 0.44).min(3.1)) } } // piers and quays stand clear of the water
         for b in &mut m.b { if let Some(k) = match b.name.as_str() { "BSÍ" => Some(Kind::Public), "Meðferðarkjarni" => Some(Kind::Hospital), "Kjarvalsstaðir" => Some(Kind::Museum), _ => None } { b.kind = k } if b.c.dist(v2(658., 238.)) < 12. { b.kind = Kind::Museum; b.name = "Kjarvalsstaðir".into() } }
-        m.surfaces(); m.crater(); m.pts.push(Pt { k: 8, p: v2(-71., -265.), name: "Leifur Eiríksson".into() }); m.explode(); crate::land::mark(&mut m); m.rubble(); m.index(); m
+        m.surfaces(); for j in 0..((-640. - Z0) as usize) { for i in ((-190. - X0) as usize)..SZ { let (x, z) = (X0 + i as f32 + 0.5, Z0 + j as f32 + 0.5); let d = m.shore(x, z); if d > -6. && d < 7.6 && m.road(x, z) > 0.6 && m.path(x, z) > 0.2 { m.g[(j * SZ + i) * 4 + 2] = 9 } } } m.crater(); m.pts.push(Pt { k: 8, p: v2(-24.6, -262.7), name: "Leifur Eiríksson".into() }); m.explode(); crate::land::mark(&mut m); m.rubble(); m.index(); m
     }
     fn bil(&self, x: f32, z: f32) -> f32 { let (u, v) = (((x - X0) / 4. - 0.5).clamp(0., 1022.99), ((z - Z0) / 4. - 0.5).clamp(0., 1022.99)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let h = &self.h; let k = j * 1024 + i; lerp(lerp(h[k], h[k + 1], a), lerp(h[k + 1024], h[k + 1025], a), b) }
     /// bare earth without rubble
@@ -57,6 +59,10 @@ impl Map {
     /// signed distance to the nearest carriageway edge (negative on the road), clamped to +-8 m
     pub fn road(&self, x: f32, z: f32) -> f32 { (self.g[self.gi(x, z)] as f32 / 255. - 0.5) * 16. }
     pub fn path(&self, x: f32, z: f32) -> f32 { (self.g[self.gi(x, z) + 1] as f32 / 255. - 0.5) * 16. }
+    /// the material one treads on: the same choice, from the same noise, that the ground shader makes
+    pub fn tread(&self, x: f32, z: f32) -> u8 {
+        let n = |k: f32| vt(x * k, z * k); let (n1, n2, n3) = (n(0.13), n(0.9), n(4.)); let (road, path) = (self.road(x, z), self.path(x, z)); if self.rubble_at(x, z) > 0.15 { return RUBBLE }
+        let (a, b, w) = if road < 0. { (ASPH, GRAVEL, sstep(0.68, 0.82, n2 * 0.55 + n1 * 0.5)) } else if path < 0.12 { (CONC, DIRT, sstep(0.62, 0.78, n2 * 0.6 + n3 * 0.25 + n1 * 0.25)) } else { match self.class(x, z) { 4 | 13 | 16 => (ASPH, GRAVEL, sstep(0.62, 0.8, n2 * 0.7 + n1 * 0.4)), 15 => (CONC, DIRT, sstep(0.62, 0.86, n2 * 0.45 + n1 * 0.35 + n3 * 0.3)), 9 => (ROCK, GRASS, sstep(0.5, 0.7, n1)), 12 | 7 => (DIRT, GRAVEL, n2 * 0.5), 14 | 3 => (GRAVEL, DIRT, sstep(0.45, 0.75, n1 * 0.6 + n2 * 0.5)), 5 | 6 | 11 => (DIRT, GRASS, sstep(0.3, 0.6, n2 * 0.6 + n1 * 0.4)), 17 => (DIRT, DIRT, 0.), _ => (GRASS, DIRT, sstep(0.45, 0.75, n1 * 0.6 + n2 * 0.5)) } }; if w > 0.5 { b } else { a } }
     pub fn class(&self, x: f32, z: f32) -> u8 { self.g[self.gi(x, z) + 2] }
     pub fn canopy(&self, x: f32, z: f32) -> f32 { let i = ((x - X0) / 4.).clamp(0., 1023.) as usize; let j = ((z - Z0) / 4.).clamp(0., 1023.) as usize; self.canopy[j * 1024 + i] as f32 / 10. }
     pub fn shore(&self, x: f32, z: f32) -> f32 { let i = ((x - X0) / 4.).clamp(0., 1023.) as usize; let j = ((z - Z0) / 4.).clamp(0., 1023.) as usize; (self.shore[j * 1024 + i] as f32 - 128.) / 4. }
