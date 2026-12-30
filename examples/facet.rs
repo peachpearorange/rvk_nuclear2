@@ -1,0 +1,4 @@
+use rvk::face::*; use std::time::Instant;
+fn main() { let mut o = [0f64; 7]; for s in 0..12u32 { let f = Face::random(s * 977 + 5, s % 2 == 0, 30.); let mut k = 0; let mut t = |g: &mut dyn FnMut()| { let a = Instant::now(); g(); o[k] += a.elapsed().as_secs_f64() * 1000. / 12.; k += 1 };
+    for i in 0..3 { t(&mut || { std::hint::black_box(build(&f, i)); }) } t(&mut || { std::hint::black_box(paint_skin(&f, 256)); }); t(&mut || { std::hint::black_box(paint_relief(&f, 256)); }); t(&mut || { std::hint::black_box(paint_eye(&f, 128)); }); t(&mut || { std::hint::black_box(paint_skin(&f, 512)); }) } println!("{:.2?}", o) }
+#[test] fn rows() { let f = Face::random(9, true, 40.); let mut a = vec![]; let mut b = vec![]; for r in (0..256).step_by(8) { a.extend(skin_rows(&f, 256, r, r + 8)); b.extend(relief_rows(&f, 256, r, r + 8)) } assert!(a == paint_skin(&f, 256)); assert!(b == paint_relief(&f, 256)) }

@@ -1371,9 +1371,10 @@ fn noise(x: f32, y: f32, seed: u32) -> f32 {
     mix(mix(h(i, j), h(i + 1, j), u), mix(h(i, j + 1), h(i + 1, j + 1), u), v)
 }
 
-fn tex(n: usize, mut f: impl FnMut(f32, f32) -> R) -> Vec<u8> {
-    let mut a = Vec::with_capacity(n * n * 4);
-    for j in 0..n {
+fn tex(n: usize, f: impl FnMut(f32, f32) -> R) -> Vec<u8> { texr(n, 0, n, f) }
+fn texr(n: usize, r0: usize, r1: usize, mut f: impl FnMut(f32, f32) -> R) -> Vec<u8> {
+    let mut a = Vec::with_capacity(n * (r1 - r0) * 4);
+    for j in r0..r1 {
         for i in 0..n {
     let c = f((i as f32 + 0.5) / n as f32, (j as f32 + 0.5) / n as f32);
             a.extend(c.map(|v| (255. * v + 0.5) as u8))
@@ -1488,10 +1489,12 @@ fn whiskers(f: &Face, x: f32, y: f32) -> f32 {
 }
 
 /// sRGB albedo, linear perceptual roughness. The first row is v=0.
-pub fn paint_skin(f: &Face, size: usize) -> Vec<u8> {
+pub fn paint_skin(f: &Face, size: usize) -> Vec<u8> { skin_rows(f, size, 0, size) }
+/// some rows of it, so that the work can be spread over frames
+pub fn skin_rows(f: &Face, size: usize, r0: usize, r1: usize) -> Vec<u8> {
     let field = lattice(f.seed);
     let base = lerp([0.89, 0.683, 0.56], [0.335, 0.182, 0.124], f.skin_tone);
-    tex(size,
+    texr(size, r0, r1,
         |u, v|
             {
                 let xx = (u - 0.5) * 320.;
@@ -1579,12 +1582,14 @@ pub fn paint_skin(f: &Face, size: usize) -> Vec<u8> {
 }
 
 /// Linear RGBA data. Slopes come from centred differences in the unwrapped chart.
-pub fn paint_relief(f: &Face, size: usize) -> Vec<u8> {
+pub fn paint_relief(f: &Face, size: usize) -> Vec<u8> { relief_rows(f, size, 0, size) }
+pub fn relief_rows(f: &Face, size: usize, r0: usize, r1: usize) -> Vec<u8> {
+    let (lo, hi) = (r0.saturating_sub(1), (r1 + 1).min(size));
     let field = lattice(f.seed);
-    let mut heights = vec![0.;size*size];
+    let mut heights = vec![0.; size * (hi - lo)];
     let mut k = 0;
     let mut data =
-        tex(size,
+        texr(size, lo, hi,
             |u, v|
                 {
                     let x = (u - 0.5) * 320.;
@@ -1621,7 +1626,7 @@ pub fn paint_relief(f: &Face, size: usize) -> Vec<u8> {
         data[i * 4] = grad(1);
         data[i * 4 + 1] = grad(size);
     }
-    data
+    data[(r0 - lo) * size * 4..(r1 - lo) * size * 4].to_vec()
 }
 
 /// Polar map. Azimuth in u, angle from the forward axis divided by pi in v.

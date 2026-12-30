@@ -64,14 +64,33 @@ pub fn skin(w: &[T], rest: &[V3], sc: f32) -> Vec<T> { w.iter().zip(rest).map(|(
 pub fn scaled(root: &T, s: f32) -> T { T { x: root.x * s, y: root.y * s, z: root.z * s, o: root.o } }
 // ---- faces
 pub struct HeadG { pub lod: [[Mesh; 4]; 3], pub tex: [i32; 3], pub el: V3, pub er: V3, pub jp: V3, pub skin: u32, pub f: face::Face, pub hi: u8 }
-#[derive(Default)] pub struct Heads { pub h: HashMap<u64, HeadG>, pub b: HashMap<(String, u32, u8, u8), [Mesh; 2]>, pub made: u32 }
+#[derive(Default)] pub struct Heads { pub h: HashMap<u64, HeadG>, pub b: HashMap<(String, u32, u8, u8), [Mesh; 2]>, pub made: u32, want: Option<(f32, u64, f32, face::Face)>, wip: Option<Wip>, pub fast: bool }
+/// a face being made, a little in every frame: the shape in three steps, then the painting row by row
+struct Wip { key: u64, cut: f32, f: face::Face, hi: u8, l: Vec<face::Head>, sk: Vec<u8>, rl: Vec<u8> }
 fn part(p: &face::Part, m: u8, c: u32, cut: f32) -> Mesh { let mut b = Mb::new(); let [r, g, bl] = rgb(c); let s = |v: f32| (v * 255.).clamp(0., 255.) as u8; for v in &p.v { let n = v.n; let q = |x: f32| (x * 127.) as i8; let (mut col, mut ma) = ([r, g, bl], m); if m == 51 { col = if v.uv[0] < 0.25 { [74, 28, 26] } else if v.uv[0] < 0.75 { [196, 184, 156] } else { [150, 70, 66] }; let k = 1. - 0.80 * (v.p[0].abs() / 0.024).min(1.).powi(2); col = col.map(|c| (c as f32 * k * 0.86) as u8); ma = 51 } b.v.push(Vx { p: v.p, n: [q(n[0]), q(n[1]), q(n[2]), 127], c: [col[0], col[1], col[2], ma], uv: [(v.uv[0] * 32767.) as i16, (v.uv[1] * 32767.) as i16], b: [s(v.rig[0]), s(v.rig[1]), s(v.rig[2]), s(v.rig[3])] }) } if cut < 5. { for t in p.i.chunks(3) { if t.iter().all(|i| { let q = p.v[*i as usize].p; q[1] < cut + (0.08 - q[2]).min(0.) * 0.5 || q[2] > 0.075 && q[1] < cut }) { b.i.extend(t) } } } else { b.i = p.i.clone() } upload(&b) }
 fn srgb(c: [f32; 3]) -> u32 { let k = |v: f32| (v.max(0.).powf(0.5) * 255.).min(255.) as u32; k(c[0]) << 16 | k(c[1]) << 8 | k(c[2]) }
 impl Heads {
-    /// a face, made the first time it is needed; `cut` trims the hair under a hat
-    pub fn get(&mut self, f: &face::Face, cut: f32, near: bool) -> u64 { let key = (f.seed as u64) << 8 | (cut * 100.).min(255.) as u64; if let Some(h) = self.h.get_mut(&key) { if near && h.hi < 2 && self.made == 0 { self.made += 1; if h.hi == 0 { let d = face::paint_skin(f, 512); crate::gfx::tex_del(h.tex[0]); h.tex[0] = texture(&d, 512, 512, false) } else { let d = face::paint_relief(f, 512); crate::gfx::tex_del(h.tex[1]); h.tex[1] = texture(&d, 512, 512, false) } h.hi += 1 } return key } if self.made > 0 && !near { return 0 } self.made += 1;
-        let l = [0, 1, 2].map(|i| face::build(f, i)); let hc = srgb(face::hair_color(f).map(|x| x * 0.62)); let sk = face::paint_skin(f, 256); let rl = face::paint_relief(f, 256); let ey = face::paint_eye(f, 128); let mut c = [0f32; 3]; let mut n = 0.; for v in &l[0].skin.v { if v.p[1] < -0.115 { let (x, y) = ((v.uv[0] * 255.) as usize % 256, (v.uv[1] * 255.) as usize % 256); let k = (y * 256 + x) * 4; for q in 0..3 { c[q] += (sk[k + q] as f32 / 255.).powi(2) } n += 1. } } let skin = srgb(c.map(|x| x / n)); let (a, b, j) = (l[0].eye_l, l[0].eye_r, l[0].jaw_pivot);
-        let g = HeadG { lod: [0, 1, 2].map(|i| [part(&l[i].skin, HEAD, 0xffffff, 9.), part(&l[i].eyes, EYE, 0xffffff, 9.), part(&l[i].mouth, 51, 0xffffff, 9.), if cut < 0. { Mesh::default() } else { part(&l[i].hair, HAIR, hc, cut) }]), tex: [texture(&sk, 256, 256, false), texture(&rl, 256, 256, false), texture(&ey, 128, 128, false)], el: a3(a), er: a3(b), jp: a3(j), skin, f: f.clone(), hi: 0 }; self.h.insert(key, g); key }
+    /// a face; 0 until it has been made. `cut` trims the hair under a hat
+    pub fn get(&mut self, f: &face::Face, cut: f32, d: f32) -> u64 {
+        let key = (f.seed as u64) << 8 | (cut * 100.).min(255.) as u64; let have = self.h.get(&key).map(|h| h.hi);
+        let w = match have { None => d, Some(k) if k < 2 && d < 6. => d + 200. * k as f32 + 200., _ => return key };
+        if self.want.as_ref().is_none_or(|q| w < q.0) { self.want = Some((w, key, cut, f.clone())) } if have.is_some() { key } else { 0 }
+    }
+    /// go on with the face that is wanted most, for so many milliseconds
+    pub fn work(&mut self, ms: f64) {
+        let t0 = crate::gl::now(); loop {
+            if self.wip.is_none() { let Some((_, key, cut, f)) = self.want.take() else { return }; let hi = self.h.get(&key).map_or(0, |h| h.hi + 1); self.wip = Some(Wip { key, cut, f, hi, l: vec![], sk: vec![], rl: vec![] }) }
+            let done = { let w = self.wip.as_mut().unwrap(); let n = if w.hi == 0 { 256 } else { 512 }; let row = n * 4; let k = 2048 / n;
+                if w.hi == 0 && w.l.len() < 3 { let i = w.l.len() as u8; w.l.push(face::build(&w.f, i)); false }
+                else if w.hi != 2 && w.sk.len() < n * row { let r = w.sk.len() / row; w.sk.extend(face::skin_rows(&w.f, n, r, r + k)); false }
+                else if w.hi != 1 && w.rl.len() < n * row { let r = w.rl.len() / row; w.rl.extend(face::relief_rows(&w.f, n, r, r + k)); false } else { true } };
+            if done { let w = self.wip.take().unwrap(); if w.hi == 0 { self.put(w) } else if let Some(h) = self.h.get_mut(&w.key) { let i = w.hi as usize - 1; crate::gfx::tex_del(h.tex[i]); h.tex[i] = texture(if i == 0 { &w.sk } else { &w.rl }, 512, 512, false); h.hi = w.hi } }
+            if crate::gl::now() - t0 > ms { return } }
+    }
+    fn put(&mut self, w: Wip) { let Wip { key, cut, f, l, sk, rl, .. } = w; let hc = srgb(face::hair_color(&f).map(|x| x * 0.62)); let ey = face::paint_eye(&f, 128); let mut c = [0f32; 3]; let mut n = 0.; for v in &l[0].skin.v { if v.p[1] < -0.115 { let (x, y) = ((v.uv[0] * 255.) as usize % 256, (v.uv[1] * 255.) as usize % 256); let k = (y * 256 + x) * 4; for q in 0..3 { c[q] += (sk[k + q] as f32 / 255.).powi(2) } n += 1. } } let skin = srgb(c.map(|x| x / n)); let (a, b, j) = (l[0].eye_l, l[0].eye_r, l[0].jaw_pivot);
+        let g = HeadG { lod: [0, 1, 2].map(|i| [part(&l[i].skin, HEAD, 0xffffff, 9.), part(&l[i].eyes, EYE, 0xffffff, 9.), part(&l[i].mouth, 51, 0xffffff, 9.), if cut < 0. { Mesh::default() } else { part(&l[i].hair, HAIR, hc, cut) }]), tex: [texture(&sk, 256, 256, false), texture(&rl, 256, 256, false), texture(&ey, 128, 128, false)], el: a3(a), er: a3(b), jp: a3(j), skin, f, hi: 0 }; self.h.insert(key, g); }
+    /// the body if it is there or may be made in this frame, else the same clothes with ordinary hands
+    pub fn body_soon(&mut self, u: &str, fem: f32, skin: u32, fat: f32) -> Option<[Mesh; 2]> { let k = |s: u32| (u.to_string(), s & 0xf8f8f8, (fem * 4.) as u8, (fat * 4.) as u8); if self.made == 0 && !self.b.contains_key(&k(skin)) { self.made += 1; return Some(self.body(u, fem, skin, fat)) } self.b.get(&k(skin)).or_else(|| self.b.get(&k(0xb08468))).copied() }
     pub fn body(&mut self, u: &str, fem: f32, skin: u32, fat: f32) -> [Mesh; 2] { let k = (u.to_string(), skin & 0xf8f8f8, (fem * 4.) as u8, (fat * 4.) as u8); if let Some(m) = self.b.get(&k) { return *m } let m = [true, false].map(|h| upload(&body(u, fem, skin, fat, h))); self.b.insert(k, m); m }
 }
 /// movement of a face: jaw, blink, smile, and where the eyes look (radians)

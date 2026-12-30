@@ -13,7 +13,7 @@ void main(){
   if(m>=44&&m<=46||m==51){ // head: rig weights in aB, then rides on the head bone
     float jaw=HD[0].x,blink=HD[0].y,smile=HD[0].z;vec3 jp=HD[1].xyz;
     if(m!=46){float a=.255*jaw*aB.x,c=cos(a),n1=sin(a);vec3 q=p-jp;
-      p.y+=(c-1.)*q.y-n1*q.z+blink*(.003*aB.z-.012*aB.y)+.0065*smile*aB.w;p.z+=n1*q.y+(c-1.)*q.z+blink*(.0058-.0019*blink)*aB.y-.003*smile*aB.w;p.x+=.004*smile*aB.w*clamp(p.x*110.,-1.,1.);
+      p.y+=(c-1.)*q.y-n1*q.z+blink*(.003*aB.z-.012*aB.y)+.0065*smile*aB.w;p.z+=n1*q.y+(c-1.)*q.z+blink*(.0058-.0019*blink)*aB.y-.003*smile*aB.w;p.x+=.004*smile*aB.w*clamp(p.x*110.,-1.,1.);if(m==51){p.z-=.009*jaw*aB.x;p.y+=.003*jaw*aB.x;} // the lower teeth stay behind the lip
     }else{ // eyeballs turn about their centres
       vec3 e=p.x>0.?HD[2].xyz:HD[3].xyz;vec2 g=vec2(HD[2].w,HD[3].w);vec3 q=p-e;float cy=cos(g.x),sy=sin(g.x),cx=cos(g.y),sx=sin(g.y);
       q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);q=vec3(cy*q.x+sy*q.z,q.y,-sy*q.x+cy*q.z);p=e+q;vec3 k=n;k=vec3(k.x,cx*k.y-sx*k.z,sx*k.y+cx*k.z);n=vec3(cy*k.x+sy*k.z,k.y,-sy*k.x+cy*k.z);
