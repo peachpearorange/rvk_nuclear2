@@ -1,0 +1,30 @@
+name: Pages
+on:
+  push:
+    branches: [main, claude/sharp-maxwell-vqxqpv]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
+      - uses: actions/cache@v4
+        with: { path: target, key: "wasm-${{ hashFiles('Cargo.toml', 'src/**') }}", restore-keys: wasm- }
+      - run: python3 tools/check_text.py
+      - run: cargo test
+      - run: bash tools/build.sh
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

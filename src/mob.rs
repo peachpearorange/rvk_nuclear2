@@ -32,7 +32,8 @@ fn id_(s: &str) -> u16 { crate::item::id(s) }
 /// who fights whom on sight
 pub fn hostile(a: Fac, b: Fac) -> bool { use Fac::*; if a == b { return false } let bad = |f| matches!(f, Raider | Svalir | Wild | Robot); let mafia = |f| matches!(f, Umbod | Tollur); if bad(a) || bad(b) { return !(a == Tame && b == Robot || b == Tame && a == Robot || matches!((a, b), (Raider, Svalir) | (Svalir, Raider))) } if mafia(a) && b == You || mafia(b) && a == You { return true } false }
 #[derive(PartialEq)] struct N(f32, i32); impl Eq for N {} impl Ord for N { fn cmp(&self, o: &N) -> std::cmp::Ordering { o.0.total_cmp(&self.0) } } impl PartialOrd for N { fn partial_cmp(&self, o: &N) -> Option<std::cmp::Ordering> { Some(self.cmp(o)) } }
-#[derive(Default)] pub struct Rigs { pub r: HashMap<Sp, (Rig, Mesh)> }
+#[derive(Default)]
+pub struct Rigs { pub r: HashMap<Sp, (Rig, Mesh)> }
 impl Rigs { pub fn get(&mut self, k: Sp) -> &(Rig, Mesh) { self.r.entry(k).or_insert_with(|| { let mut r = beast::build(k); let m = upload(&r.b); r.b = Mb::new(); (r, m) }) } }
 impl Game {
     pub fn newid(&mut self) -> u32 { self.nid += 1; self.nid }

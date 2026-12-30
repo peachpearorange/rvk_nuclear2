@@ -70,7 +70,7 @@ const size = () => { const s = +(Q.get('scale') || 1), w = Math.max(320, innerWi
 const get = async (u, gz) => { const r = await fetch(u); if (!r.ok) throw u + ' ' + r.status; return new Uint8Array(await (gz ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : r.arrayBuffer())) };
 (async () => {
   try {
-    say('Sæki borgina …'); const [wasm, ...data] = await Promise.all([get('rvk.wasm'), get('data/city.bin', 1), get('data/ground.bin', 1), get('data/far.bin', 1), ...FONTS.map(f => document.fonts.load(f.replace('$', '32px'), 'Þðæö').catch(() => 0))]);
+    say('Sæki borgina …'); const [wasm, ...data] = await Promise.all([get('rvk.wasm'), get('data/city.bin', 1), get('data/ground.bin', 1), get('data/far.bin', 1), ...FONTS.map(f => document.fonts.load(f.replace('$px', '32px'), 'Þðæö').catch(() => 0))]);
     const { instance } = await WebAssembly.instantiate(wasm, { env }); X = instance.exports; mem8 = new Uint8Array(X.memory.buffer); memf = new Float32Array(X.memory.buffer); window.X = X;
     data.slice(0, 3).forEach((d, i) => { const p = X.alloc(d.length); u8().set(d, p); X.data(i, p, d.length) });
     window.cmd = s => { const b = te.encode(s); const p = X.alloc(b.length); u8().set(b, p); X.cmd(p, b.length) };

@@ -34,6 +34,8 @@ impl World {
     pub fn drop_grp(&mut self, k: u64) { if let Some(mut g) = self.grp.remove(&k) { g.m.free(); if k >= BIG { self.phys.del(k) } } }
     /// give things the state they were left in
     pub fn put_grp(&mut self, k: u64, mut g: Grp) { for t in &mut g.f.th { if let Some(s) = self.sig.get(&t.id) { t.st = *s } } self.grp.insert(k, g); }
+    /// everything the hologram map is drawn from
+    pub fn map_set(&self) -> Vec<(Mesh, i32, i32)> { self.tiles.iter().map(|m| (*m, 0, m.n)).chain(self.far.values().filter(|b| b.m.n > 0).map(|b| (b.m, 1, b.m.n))).collect() }
     fn bgrid(&self, c: usize) -> &Vec<u16> { &self.map.bgrid[c] }
     /// work through the queue until the budget is used up; returns jobs left
     pub fn stream(&mut self, g: &mut Gfx, p: V3, budget: f32) -> usize {

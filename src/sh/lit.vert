@@ -28,7 +28,7 @@ void main(){
 #ifndef SKIN
   if(m==14&&aB.x>.1){float g=sin(TIME*2.1+w.x*.9+w.z*1.3)*.5+.5;w.xz+=WIND.xy*aB.x*(.12+g*.5)*(.2+WIND.z);}
 #endif
-  vP=w;vN=normalize(nn);vC=vec4(aC.rgb*iT.rgb*2.,aN.w*iT.w);vM=m;vUV=aUV/((m>=41&&m!=47&&m!=49&&m!=43)?32767.:128.);
+  vP=w+F[58].xyz;vN=normalize(nn);vC=vec4(aC.rgb*iT.rgb*2.,aN.w*iT.w);vM=m;vUV=aUV/((m>=41&&m!=47&&m!=49&&m!=43)?32767.:128.);
 #ifdef DEPTHONLY
   gl_Position=uSh*vec4(w,1);
 #else
