@@ -1,0 +1,124 @@
+@A1 Röng stærð
+10 | Sækja sogskipti hjá Sollu á Hlemmi. Innan á lokinu stendur að stóri stúturinn passi ekki. | solla
+20 | Litli sogskiptirinn á að vera í óskilamunum undir BSÍ-spjaldinu á Hlemmi. Dís fer með varahlutinn austur. | dis
+30 | Stóri fór austur og stóð út úr. Spyrja Dís um svar klukkan átta. | dis
+40 | „Hún gerði þetta líka síðast.“ Taka tvær skrúfur með til Sollu. | solla
+50 | Dís vill sjá farangursmerkið sem Solla tók af sogskiptinum. | dis
+100 | Litli sogskiptirinn er á leið í sama fjósið og hann var pantaður í fyrir þrjátíu og átta árum.
+@A2 Þessi stóri
+10 | Lesa leiðarbók Gumma og hlusta á símsvarann undir borðinu á BSÍ. Ná í afritið við skiptiborð Landspítalans og fara með hvort tveggja til Bjössa á Landakoti. | bsi
+20 | Bjössi er í einrúmi klukkan þrjú. Snúa sveifinni á nýja rúminu hans og gá undir dýnuna. | bjossi
+100 | Edda vottaði að Bjössi ætti rúmið sem hún faldi sjúkrasamninginn í.
+@A3 Má ég fá að tala við mig?
+10 | Fjóla tekur við afritum á hádegi og Heiða fer að spila klukkan ellefu á kvöldin. Spila símtalið fyrir Eddu í klefanum í Bókinni eða gá við lofttúðuna. | edda
+20 | Fjóla getur fengið báða enda samtalsins. Annars ræður Edda hvort hún notar handfangið eða geymir samninginn inni. | fjola
+100 | Frá klefanum liggur leiðin í Efstaleiti með beiðni um endurflutning.
+@A4 Önnur jóladagskrá
+10 | Biðja Kristínu um jólaþáttinn sem Edda man eftir. | kristin
+20 | Sækja rauða disklinginn í hólf 211 á Sögu. Lesa rúlluna bak við glerið í fréttastofunni í Efstaleiti og nefna dagsetninguna við Kristínu. | saga
+30 | Hlusta á endurflutninginn í skúffunni fyrir blindraletur. Kristín vill fá innganginn en Lárus les hann strax klukkan fimm. | thjodarbokhladan
+100 | Röddin á undan Eddu er komin á sinn stað á bandinu.
+@A5 Talið upp úr
+10 | Magga í Portinu vann í tollinum þegar kassarnir fjórir fóru um höfnina. Hafi hún selt vogina er hún á Landakoti. | magga
+20 | Finna kvittunina í Höfða og glæruna í Aðalbyggingu HÍ. Fá hlíf hjá Steinu eða Möggu, skoða lúguna á austurbarmi gígsins og bera númerin undir Möggu. | hofdi
+100 | Þrjár hleðslur fóru úr landi og sú fjórða fór í síðustu skoðun undir brautamótunum.
+@A6 Lokun
+10 | Fá tvöfaldan lesara hjá Guðnýju í Efstaleiti. Ef hennar nýtur ekki við veit Kristín um kistuna á þakinu. | gudny
+20 | Lesa fyrirmælin hjá þingritaranum og gulu skeytin undir þvottarennunni á Loftleiðum. Bera tímana undir Guðnýju. | althingi
+30 | Hlusta á vaktspólu í sjötta tanki og lesa strimilinn undir litborðanum í stjórnstöðinni á Loftleiðum. Bera klukkuslögin saman í Efstaleiti. | perlan
+100 | Hákon sá leiðréttinguna tveimur mínútum áður en hann lét sprengja.
+@A7 Tilkynningar lesnar eftir veður
+10 | Sækja frumritið ef Edda geymir það og velja milli Gunnars klukkan níu, Steinu og Vaktarinnar. Vaktin þarf nöfn Jórunnar og Birtu á bakhliðina. | utvarpshusid
+20 | Lárus les klukkan fimm síðdegis og Kristín sjö að morgni. Guðný kann á talspjaldið ef rásarlykillinn er kominn úr fréttastofunni. | utvarpshusid
+100 | Uppgjörinu er lokið og búið að ákveða hver borgar næstu ferð.
+@H01 Mínútu á undan
+10 | Sækja tímaliða úr stigaklukkunni, spegil á Þjóðminjasafnið og leshaus í Norræna húsið eða HR. Smíða stýringu hjá Ara eða fá Guðnýju til þess klukkan sex síðdegis. | hallgrimskirkja
+20 | Velja hádegi fyrir flugvöllinn eða tuttugu og fimm mínútur yfir fjögur fyrir litla bróður. Ari vill hafa eitthvað skriflegt með sér. | ari
+100 | Þegar dyrnar opnuðust var nærbolurinn hans Ara eftir á gólfinu.
+@H02 Þurrt að utan
+10 | Sækja sundhettuna í skáp átta og sýna Vigni hana. Hann borgar á stykkið. | sundhollin
+20 | Ella vantar tvö umslög klukkan tíu eða átta í kvöld, Ástu eitt í Portið og Völu eitt um nótt. Rúna les sauminn áður en Vignir fær hettuna og kvittanirnar. | vignir
+100 | Þrjár kvittanir komust til skila og fimmta umslagið var ætlað sendlinum.
+@H03 Um hæl
+10 | Ná tali af Ebbu á háa brettinu eftir níu í kvöld. Tvær konur borguðu henni fyrir sömu ferðina. | ebba
+20 | Fylgja Ebbu á Lækjartorg, koma Umsjón frá töskunni og lesa farmbréfið undir botninum. Taka báða pokana hjá Ebbu. | laekjartorg
+30 | Fara með sitt til hvorrar, færa Vigni allt eða fylgja Ebbu á fund Fjólu með gögnin. | ebba
+100 | Vignir seldi fleiri eintök af stimplinum en hann stimplaði með honum.
+@H04 Pabbi gerir við
+10 | Lesa kortin hjá Finni, sækja hjól af póstvagni eða finna gúmmí og tvær keðjur. Irma lánar hitaplötu klukkan tíu eða fyrir straujárn. | radhusid
+20 | Dúddi er kominn yfir þröskuldinn. Velja kort efst eða neðst úr bunkanum. | finnur
+30 | Fylgja Dúdda í Mávahlíð ellefu og segja Finni hvernig gekk. | kjallari_austur
+100 | Nítján ára gamall póstur komst milli kjallara.
+@H05 Segðu henni að ég sé í baði
+10 | Hlusta á fjölskyldusímann í Mávahlíð og sækja hinn helming spjaldsins í göngugrind Snótar í HR. Fara með hann til Finns. | hr
+20 | Fylgja Snót á Landakot til Öddu eða sækja tvo grasvélarása í Hlíðar. Smíða Slaufu með Finni. | adda
+30 | Ákveða hvort Slaufa má nota raddir heimilisfólksins og spyrja hana hver hafði orðið. | finnur
+100 | Finnur átti allar eyðurnar í upptökunni.
+@H06 Hún gengur undir
+10 | Sækja vettling smalans í Turnana og láta Eydísi bera hann undir Týru. | hateigskirkja
+20 | Fylgja Týru í Hlíðar og hrista fötu hjá Eydísi klukkan fimm. | hlidar
+30 | Það sem sýgur ána bítur frá sér. Velja milli feldsins og göngu til sjávar. | eydis
+40 | Fara um Öskjuhlíð í víkina og fá ána heim með fötu eða sækja fleka og bíða flóðs klukkan sex. | nautholsvik
+50 | Fylgja ánni inn á tún og telja með Eydísi. | klambratun
+100 | Áin er komin í girðinguna og Týra stendur fyrir utan með tauminn í kjaftinum.
+@H07 Annar fóturinn
+10 | Fara með Jóni til Binna klukkan ellefu eða að bekknum klukkan eitt. Sækja úrtakara í mátunarklefann og prófa hann á Jóni. | kringlan
+20 | Fylgja hægri fætinum að Bókinni, taka skeifuna sem hann velur og lesa númerið fyrir Jón. | hus_verslunarinnar
+30 | Binni þarf að sjá skeifuna, Halli kaupir fótinn og Adda á löm í tréfót. Jón þarf að geta gengið á eftir. | binni
+40 | Koma Binna undan innheimtunni á Landakot og sýna honum verkstæðið. | landakot
+50 | Láta Jón reyna nýja lagið á sér. | jon
+100 | Jón sest nú niður án þess að biðja nokkurn mann að halda við sig.
+@H08 Leshringurinn
+10 | Fá lykil hjá Óskari í safninu klukkan ellefu eða nota nögl Kidda. Lesa spássíuna í götuskránni og sýna Kidda. | thjodarbokhladan
+20 | Bera númerið saman við sálmana og hringja með Kidda undan stiganum. | domkirkjan
+30 | Fá tvö hefti hjá Lárusi handa mönnunum eða láta Kidda selja allt safnið. | kiddi
+40 | Á Vala að fá að vita af leshringnum eða á Kiddi að hýsa hann sjálfur? | vala
+100 | Kiddi veit loksins hvað hann fékk í arf.
+@H09 Allir komnir í land
+10 | Hitta Nönnu við Hörpu klukkan eitt. Jói geymir strengspotta undir rúminu. | nanna
+20 | Bíða með Nönnu til hádegis eða miðnættis, komast fram hjá Mola og losa rimil með togara eða leysi. | harpa
+30 | Lesa skýrsluna við neyðarrofann og velja hvort Birta eða Nanna fær hnífinn. | harpa
+100 | Það sést aftur hvað stóð utan á Sædísi.
+@H10 Tveir jafnir
+10 | Sækja lóð undir koddann hjá Sollu, helst með leyfi klukkan átta. Leggja á vogina hjá Möggu klukkan níu. | solla
+20 | Það vantar sjötíu grömm. Reyna aftur klukkan sjö í kvöld. | magga
+30 | Lesa bókina í öðrum frakka frá vinstri í hádeginu. Bjóða Möggu að lyfta gólfinu með röri eða bíða til miðnættis. | kolaportid
+40 | Smíða snaga úr röri og skrúfu, sýna eigendunum frakkann eða gefa Sollu bókina. | magga
+100 | Búið er að skilja að yfirhafnir og fisk í bókhaldi Portins.
+@H11 Útsýni innifalið
+10 | Tala við Unni á sjöttu um hvað hún vilji sjá. | unnur
+20 | Fá Irmu til að slá út síunni klukkan níu og ná stólnum. Færa Dóra mótorinn úr Perlunni eða hjólið af nöðrunni og tvær trissur úr Turnunum. | dori
+30 | Unnur bendir á annan takkann. Beygja sig niður og gá á hvorn. | unnur
+40 | Fara með Hrafnhildi á þakið ef stóllinn fór upp. Annars fylgja Unni fram hjá Sigga á Sæbraut í þvottahúsið í Skuggahverfinu. | hofdatorg
+50 | Skila stólnum til Irmu, helst fyrir fimm. | irma
+100 | Unnur komst af sjöttu hæð.
+@H12 Hér talar Lilja
+10 | Fara að Sólfarinu og finna Lilju í Skuggahverfinu klukkan sjö. Hún vill komast í þulapróf. | solfarid
+20 | Lesa útsendingalistann hjá sendinum og spila endann fyrir Lilju. | lilja
+30 | Færa Kristínu þulaprufu Lilju. | kristin
+100 | Það var slökkt á Fjölni þegar hann var við það að ganga í sjóinn í annað sinn.
+@H13 Fyrir Önnu
+10 | Velja innanhússsamband með Öddu undir stiganum eða fá skrá hjá Finni. Bera hótelsímaskrána á Loftleiðum saman við strimilinn eða spyrja Eddu. | domkirkjan
+20 | Ná í umslag Önnu í geymslu safnsins og færa Öddu. Það má lesa vottorðið ef enginn hefur á móti því að rjúfa límið. | thjodminjasafnid
+100 | Adda fékk að heyra hvað pabbi hennar ætlaði að láta skila.
+@H14 Það sem til var
+10 | Lesa stílabók undan potti á hótelinu og sýna Sölva hvenær einn hættir að borða. | loftleidir
+20 | Opna frystikistuna með beinasög af Landspítalanum eða járni. Lesa miðann í jakkanum og færa Sölva fréttir. | loftleidir
+30 | Leita að síðasta blaðinu hjá vegvaltaranum á barminum og fara með uppskriftina til Sölva. | gigur
+100 | Það átti að sleppa nafninu á hestinum í brúðkaupsgjöfinni.
+@H15 Látið síga
+10 | Sækja sveif úr mjólkurbúinu, með Fjölni klukkan sex eða um bakdyr. Hulda bíður við stólinn. | borgarleikhusid
+20 | Finna fatapoka sextíu og þrjú á loftinu og lesa vaktbókina með Huldu. | thjodleikhusid
+30 | Bjóða Huldu fylgd eða fá Ella bókina. | hulda
+40 | Bera Ásgeir með Huldu til Steinu. | landakot
+50 | Hitta Ella við upplestur í Dómkirkjunni klukkan átta í kvöld. | elli
+100 | Ásgeir er kominn af vakt og stóllinn heldur sínu hlutverki.
+@H16 Engin fyrirstaða
+10 | Bíða hjá Rúnu í austurgámi til átta í kvöld eða gægjast bak við reykhúsið. | runa
+20 | Fylgja Kálfi, lesa pöntunina undir lúgunni og bera afhendingarseðilinn til Rúnu. | hljomskalagardur
+100 | Rúna er komin af skránni yfir þá sem borða í einangrun.
+@H17 Að heiman
+10 | Sækja ökumannsspjald við norðurvegginn og lesa ferðaseðilinn. Reyna prentarann með Dís. | bsi
+20 | Fá Völu til að leita að barnamiða frá desember eða gá í skápinn með Dís um hádegi. | vala
+30 | Fylgja Dís að svefnvagninum og ákveða hvort ýta eigi á bjölluna. | hlemmur
+100 | Dís kann nú skil á fyrstu ferð sinni upp á Hlemm.

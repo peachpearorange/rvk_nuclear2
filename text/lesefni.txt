@@ -1,0 +1,1028 @@
+@g01 | segulband | bsi | Símsvari undir afgreiðsluborði · 4. nóvember 2038
+„Fjórði nóvember. Sextán ellefu. Frá fimm fjórir þrír, eitt núll núll núll.“
+Smellur. Tvær konur segja halló hvor á eftir annarri.
+„Komið þið bara beint inn, þetta er allt klárt hérna. Nei, aftur á bak, Gummi, þú kemst ekki í hring á þessum stóra.“
+Maður hlær. Það pípir þrisvar langt og þrisvar stutt.
+„Þú mátt alveg reyna. Ég ætla þá að fara frá glugganum.“
+{+g01}
+@g02 | miði | landspitali | Gula afritið á króknum
+SKIPTIBORÐ 543 1000
+4/11   Vakt ES   Afleysing í mat GH
+16.11 ES í BSÍ. 4 bílar. Sækja 27 liggjandi.
+16.13 Bakdyr. G. vill fá báðar hurðir opnar. Ekkert súrefni í stóra bílnum.
+Á spássíu stendur Lóa 1, 2, 3. Undir heftinu er sleppiseðill merktur Flugfélaginu, Hótel Sögu, lyklahólf 211.
+{+g02,opna:hof211}
+@g03 | disklingur | saga | 211 · Rauður · Aukaflug 4/11
+AKUREYRI – REYKJAVÍK
+Lóa 1   0 farþegar. Festingar fyrir börur um borð.
+Lóa 2   0 farþegar. Festingar fyrir börur um borð.
+Lóa 3   0 farþegar. Festingar fyrir börur um borð.
+
+REYKJAVÍK – AKUREYRI
+Níu sjúklingar og þrír fylgdarmenn í hverri vél. Nöfn færð eftir númerum rúma. Nafnlaust barn í 6B fylgir móður og telst með henni.
+Afrit til fréttastofu. Móttaka 7716, Efstaleiti.
+{+g03}
+@g04 | miði | utvarpshusid | Rúlla 7716 · Akranes vinstra megin
+16.38  AKR   Lóur þrjár inn yfir Hvalfjörð.
+16.39  AEY   Sjúkraflug staðfest til varna. Endurtakið.
+16.41  AKR   Allar þrjár snúa við. Sést í ljós undir þeim.
+16.44  AEY   Lóa 3 staðfestir viðsnúning allra yfir firði.
+
+Með blýanti á bakhliðinni
+Í Síðustu vaktinni er símtalið frá 16.11 komið hingað á milli 38 og 39. Taka þetta fram aftur við endurflutning 26. desember 2039. Eintak í blindraletur.
+{+g04}
+@g05 | segulband | thjodarbokhladan | Síðasta vaktin · hlustunareintak
+„Kristín mín, hafðu nú hljótt þarna undir. Já. Þorsteinn hér. Til að gefa hugmynd um erilinn leyfðum við okkur að færa símtölin saman í tíma. Fyrst heyrum við í stúlku á skiptiborði spítalans.“
+Það skrjáfar í pappír alveg upp við hljóðnemann.
+Á hulstrinu er kvittun. 16. ágúst 2076. Afrit með inngangi afhent Elísabetu Örnólfsdóttur fyrir Hús verslunarinnar. Greitt úr hendi Gunnars Leví Guðmundssonar.
+{+g05}
+@g06 | miði | hofdi | Blátt afrit undir hnífapörunum
+Afhending 44/24. Fundarslit kl. 12.30.
+Móttakandi kvittar hér fyrir flutningi V1, V2, V3 úr landi. Fyrirliggjandi mat á V4 stendur óbreytt. Ónothæf frá 12. júní 2024.
+V4 verður kyrr þar sem frá var gengið, sbr. uppdrátt HÍ.
+Vinsamlegast skilið tveimur lyklum að matsal. Sá þriðji er kominn.
+{+g06}
+@g07 | disklingur | hi | Glæra 44/24 í skjávarpa hátíðasalar
+Staðhættir í Vatnsmýri. Á myndinni mætast brautir 13/31 og 19/01 undir rauðum hring. Í honum stendur V4. Við hliðina er teiknað lok með átta eyrum og ártalinu 1989.
+Ör liggur frá hringnum að Hótel Loftleiðum. Undir örinni stendur STJÓRN. Varðveisla gagna, annað eintak í hitaveitutanki 6.
+Kennari er beðinn að taka síðustu glæruna úr áður en gestir setjast inn.
+{+g07,kort:gigur}
+@g08 | skilti | gigur | Skoðunarlúga á austurbarminum
+V4   1989   U.S.A.
+SÍÐAST SKOÐAÐ 12.07.24   HG
+ÞESSI HLIÐ UPP
+
+Á hliðinni sem átti að snúa upp sitja tjara og þykk hvít rönd af brautarmálningu. Á hinni hafa sjö af átta eyrum bráðnað saman í einn dropa. Í sprungunni eftir það áttunda situr ull.
+{+g08}
+@g09 | miði | althingi | Milli blaða hjá þingritara
+2. nóvember 2038. Heimild til eyðingar flugvallar við staðfesta herlendingu. Aðeins eftir að sést hefur til vopnaðs liðs á jörðu niðri.
+Móttekið, Hákon Geirsson, yfirmaður flugvallavarna.
+
+Myndskeyti með bókuninni
+Mennirnir sem tóku varðskipið fyrir Reykjanesi gáfu upp rétt kallmerki sjúkraflutninga. Leiðréttið „óþekkt“ í fyrri sendingu.
+{+g09}
+@g10 | miði | loftleidir | Gult símrit í jakkavasanum undir rennunni
+4/11   16.39   7716 B
+Lóur staðfestar frá AEY. Sjúkraflug. EKKI LOKA.
+Vakt óskar staðfestingar á móttöku í síma.
+
+Séð 16.40 HG
+
+Á bakinu hefur verið prófaður penni. Fyrst sex hringir, svo einn sexari. Vaktspóla 6, afrit í tanki.
+{+g10}
+@g11 | segulband | perlan | Vaktspóla sex · dósin innan við dyrnar
+„Sjö sjö einn sex bé. Ég er með það fyrir framan mig. Þeir voru líka með rétt kallmerki í fyrrinótt. Ef ég bíð sé ég þá hérna út um gluggann. Ég loka.“
+Átta slög. Við síðasta slagið heyrist í stól.
+„Getið þið gefið mér fimm fimm einn, þrír núll sex tveir? Ég þarf að ná í hana Öddu. Já. Adda. Ef þér gætuð skilað til hennar að ég sæki hana ekki í dag.“
+Í brakinu svarar kona.
+{+g11}
+@g12 | miði | loftleidir | Undir litborða stjórnstöðvar
+VAKT 6   SAMTÍMI VIÐ SLAG 08
+16.42.08 · V4 · staðbundin handstýring · HÁKON GEIRSSON · framkvæmt.
+16.42.08 · prentun afrits rofin
+Síðasta símtenging 551 3062 um skiptiborð 543 1000.
+
+Þar sem liturinn er þykkastur hafa stafirnir gengið ofan í pappírinn. Þegar Kubbur leggur slögin saman skilst svar konunnar á spólunni. „Já, góðan dag.“
+{+g12}
+@leid | dagbók | bsi | Leiðarbók 17
+4. nóv. Guðmundur. Ég tók stóra því Bjössi verður að ná í sína fyrir hálffimm. Dís sofandi í körfunni aftur í. Edda bað mig að bakka inn. Ég sagði að ég væri búinn að fara í hring þarna áður. Hún spurði hvort hefði verið búið að byggja spítalann þá.
+27. feb. 2046. Fór með reikninginn norður. Fékk fyrir farinu heim og borgað í smáu fyrir allt hitt.
+{+leid}
+@tuda | miði | hus_verslunarinnar | Í lofttúðunni
+Finndu mér þáttinn frá því um jólin. Þeir spiluðu hann tvisvar. Biddu Kristínu að hætta að setja tónlistina yfir strax á eftir nafni pabba síns. ES
+{+tuda}
+@kaffi | miði | kringlan | Beiðni um nýtt frumrit
+Fjóla. Láttu bókbandið vita að það megi alveg sjást til hringjanna eftir bollann ef þau ná nöfnunum í gegn. Ég er búinn að skilja síðurnar að með hnífnum. Það er orðið alveg hvítt þar sem þær voru saman. G.
+{+kaffi}
+@bod | segulband | kringlan | Kassinn við hvítu röndina
+„Við þurfum þá að horfa til þess hvað þú getur borið heim. Í Burðarási kemstu með öll sextán hundruð. Skildu frumritið hérna ef enginn er á skrifstofunni. Tilkynntu vörslu hjá Vaktinni. Ég greiði átta hundruð til viðbótar ef við tölum sjálf saman og ekkert er lesið.“
+{+bodband}
+@ras | miði | utvarpshusid | Rásarlykill í fréttaskáp
+Þegar enginn mætir er nóg að láta spjaldið lesa. Passa að lesa ekki fyrst inn á það „er þá í lagi að fara að pissa“. Það kemur aftur á hálftíma fresti þar til næsti maður mætir.
+{+ras}
+@safn | miði | thjodarbokhladan | Móttaka viðbótargagna
+Afrit úr Kubbi fara hér í skúffu sem merkt er AÐSENT. Guðný nær í hana fyrir sjö. Látið vita hjá Vaktinni ef ætlunin er að láta lesa frekar um flugvöllinn. Annars flokkast allt undir ferðamál.
+{+safn}
+@bylgja | dagbók | gamla_hofnin | Tóti · myndin innan á skúrnum
+4. nóvember. Klukkan á tollinum var 16.36 þegar blysið fór upp af varðskipinu. Klukkan mín 16.33, enn eftir henni í gær. Á myndinni sést rákin og mótar fyrir sterninu ef maður heldur fyrir ljósið úr skúrnum.
+5. nóvember. Búið að lesa í útvarpinu um kafbát. Ég man eftir að hafa sagt að það hefði kafað undan okkur bryggjan.
+{+blys}
+@lyfta | miði | loftleidir | Viðgerð á lyftuhurð
+16.40   RAKI   EL 2
+Lyfta úr eldhúsi í sal. Var verið að skúra þegar hún festist. Búið að taka diskinn út um efri lúgu. Ristað brauð með hangikjöti, borð 8. Ef pilturinn kemur aftur að spyrja er þetta sami prentari og niðri en það er ekki sama lyftan.
+{+lyfta}
+@tankur | dagbók | perlan | Mælt með kústskafli
+Mán. Einn tómur, tveir tómur, þrír tómur, fjórir tómur, fimm leðja, sex upp að svörtu striki.
+Þri. Nökkvi lengdi skaftið. Strikið á sexunni er ofar á blaðinu núna. Hann ætlar að sýna Heiðu.
+{+tankur}
+@stigur | miði | norraena_husid | Leiðarblað mælingamanna
+Úr ganginum beint suður með vegg. Staurinn í leðjunni er norður. Beygja til austurs þar sem malbikið hvítnar. Lúgan er eina járnið sem stendur upp úr á austurbarmi. Ef notað er myndauga skal beina því að litlu stöfunum. Skuggi af vélinni sjálfri hefur þegar verið mældur.
+{+leidgigs}
+@helgi | bréf | grettisgata | Umslag úr nærbol · Sauðárkróki 2061
+Ari minn. Ég skil ekki hvað þú ert alltaf að biðja mig fyrirgefningar á. Ég var úti í sjoppu.
+Það var orðið bið eftir maltinu. Ég hélt að þú hefðir farið yfir í hina og fór þangað þegar kom að mér. Þeir höfðu bókað mig á mömmu og þig á pabba.
+Ég verð hér fram að réttum. Þú getur hringt í kaupfélagið og látið sækja mig.
+Helgi
+{+helgi}
+@kvortun | bréf | sundhollin | Til húsvarðar · óundirritað
+Það er ólíft fyrir hávaða í miðasölu milli tvö og þrjú á nóttunni. Hæfileg bót væri að fela einum mönnum alla sölu þann tíma. Helst þeim sem þegar á slopp.
+
+Neðst hefur bréfið verið lagt á blautt umslag. Í gegn sést Vignir Freyr öfugt.
+{+kvortun}
+@flisar | miði | sundhollin | Pöntun úr mósaíkdeild
+Vignir. Þú mátt fá gráu flísarnar við niðurfallið ef þú hættir að kroppa úr botninum. Það eru bara sjö eftir með nógu stóru horni fyrir fjarkann. Þríhyrninginn þarftu að gera sjálfur.
+{+flisar}
+@leikari | miði | thjodleikhusid | Lítil hlutverk eftir mat
+Elli. Þú ert kaupandi hjá Ástu frá fimm. Muna að telja afganginn með vantrú og taka svo ofan. Í síðustu viku gleymdirðu þér og fórst út án þess að borga. Það er í hinu atriðinu.
+{+leikari}
+@hettan | miði | sundhollin | Áttundi skápur
+Erlendur tvö hvít, kókaín. Ásta brúnt, hass. Vala tvær raðir, svefn. Ómerkt eitt. Ekki rífa upp hettuna til að finna nafnið. Rúna hafði það utan á í fyrra og þá lærði hálf Laugin að lesa.
+@farmur | miði | laekjartorg | Afrit undir töskubotni
+Selt Heiðu Liv, stimpill með einkarétti á merki. Selt Ástu Maríu, stimpill með einkarétti á merki. Framleiðandi Vignir Freyr. Greitt sendli á Hlemmi fyrir tvær ferðir. Skilaboð til sendils um að hafa hvort í sínum vasa svo merkin nuddist ekki saman.
+{+farmur}
+@kortin | bréf | kjallari_vestur | Bunki undir leðurbelti
+Efst. Frá Finni á Skólavörðustíg 24 til Sigríðar Finnsdóttur, Mávahlíð 11, kjallara. Pabbi kemur að sækja þig.
+Neðst. Frá Sigríði Finnsdóttur, Mávahlíð 11, til pabba, kjallara. Ég er flutt upp á efri hæðina, geturðu hætt að láta hann fylgja mér í skólann.
+Á milli er mynd af Gullfossi í átján eintökum.
+{+kortin}
+@rifrildi | segulband | kjallari_austur | Fjölskyldusími
+Bjalla uppi. Stutt bið.
+„Pabbi, viltu nú...“
+Löng bið.
+„Ég bað þig bara að hætta.“
+Löng bið. Einhver tekur lok af járni og það snarkar.
+„Hættu nú. Æ, pabbi.“
+Rödd Samsætu. „Vantar þig hinn viðmælandann? Hann er í gönguþjálfun í Háskólanum í Reykjavík.“
+{+rifrildi}
+@hey | miði | kjarvalsstadir | Band úr heyböggli
+Jórunn. Hættu að segja að við séum hætt. Við sendum þér hey í gær og það er ekki nema vika síðan þú komst hingað og hjálpaðir okkur að snúa. Grána er ekki föl í haust. Hvernig hefur hún það?
+{+hey}
+@bud | miði | hateigskirkja | Undir rammanum
+Par 1. Verð 890. Einn litur, laufgrænt. Vöruskipti innan sjö daga. Ekki fæst skipt hafi flíkin verið notuð til að sjóða á henni lit eða sé nagli rekinn í gegnum hana.
+{+bud}
+@skeifunr | miði | hus_verslunarinnar | Þriðja skeifa frá enda
+108 / 44 / BA. Brynjar Aðalsteinsson. Sækja við gosbrunn klukkan ellefu. Útlagður kostnaður vegna viðgerða á óskráðum sjúkrabúnaði. Ekki senda brynju sem hann hefur sjálfur gert við. Við síðustu tilraun fylgdi hún honum heim með verkfærin.
+{+skeifunr}
+@spassia | miði | thjodarbokhladan | Spássía í götuskrá
+551 3062. Æfa að hringja í þetta númer. Á töflunni í Dómkirkjunni er búið að skipta því í þrennt. Stutti endinn fer í næsta bekk ef stillt er á prufu. Kiddi, það er nóg að segja halló. Þú þarft ekki að segja hver þetta er.
+{+spassia}
+@salmar | skilti | domkirkjan | Sálmar dagsins
+551   30   62
+Sími undir stiga. Prófun milli bekkja ef rauði takkinn er inni. INNANHÚSSSAMBAND ef báðir eru uppi. Látið númerin standa eftir messu. Við syngjum annan sálm á sama lagi á meðan.
+{+salmar}
+@flak | miði | harpa | Skýrsla á byrðingnum
+Fyrst fór vinstri hönd Birtu, þá hægri hönd Jóhanns. Birta stöðvaði landfestaspilið með hníf og skar á línu björgunarbátsins áður en spilið náði að ganga öfugt. Mennirnir hinum megin toguðu enn. Bjarni, faðir Nönnu, var um borð í litla bátnum. Ekki náðist til hans þegar menn voru taldir á bryggju.
+Fyrirsögn leiðrétt. Strikað undir „Allir“ svo fast að gat kom á.
+{+flak}
+@vasar | dagbók | kolaportid | Viðgerðarbók í öðrum frakka frá vinstri
+Lóðrétt á flóði. Hallar inn að klefa um fjöru. Við klukkan níu er Magga komin úr frakkanum. Klukkan sjö er hún komin í hann. Fluttum snagann til að komast að stönginni og festum hann á hana til bráðabirgða.
+Kostnaður. Sjö vasar, einn fyrir hvern eiganda. Greitt Sollu fyrir lán á lóði. Greitt Sollu aftur fyrir að nefna ekki lánið á fundi.
+{+vasar}
+@stoll | miði | sundhollin | Volgt sæti
+Irma hér. Stóllinn má vera í kafi fram til níu. Sían tekur mesta græna slýið. Svo þarf hann að komast upp og til mín fyrir fimm á morgun. Það er brimferð hjá Birni og hann hefur ekki beðið um neitt síðan hann fékk rúmið.
+@listi | segulband | skuggahverfi | Útsendingalisti á snúrunni
+19.00 Fjölnir. „Ég ætla að ganga í sjóinn við Sólfarið.“
+19.03 Ásta í græna húsinu. 19.04 Pétur með brúna blettinn. 19.07 Hjónin í 4. Allir fjórir biðja um að komið sé með skó í lausnargjald. Eftir veður, innheimta fyrir Fjölni.
+Spólan heldur áfram að ganga.
+„Við sömdum um fimmtíu á rödd. Það eru tvær þarna í restina. Þú getur ekki borgað mér eins og hjón séu einn maður.“
+{+listi}
+@hotelsimi | miði | loftleidir | Skrá í þvottahúsi
+Línur sem má lána úr húsi ef aðalsamband dettur út. Hringið gegnum Landspítalann og biðjið um númer.
+551 3062   Anna Hákonardóttir   flutt með númer
+551 3063   Gufupressa   innhringing bönnuð
+Á bakhlið stendur með barnshendi að sú sem er í búðinni á horninu megi taka skilaboð ef hún sé með gleraugun.
+{+hotelsimi}
+@vottord | bréf | thjodminjasafnid | Kirkjubókarvottorð í umslagi Önnu
+Anna Hákonardóttir, fædd 12. janúar 2026, dáin 17. mars 2029. Foreldrar óska eftir að fá afhent skírnarlínið vegna fæðingar dóttur sinnar Aðalheiðar 2030.
+Með vottorðinu liggur kvittun fyrir flutningi síma að heimili foreldranna. Reikningar berist áfram á fyrra nafni. Það kostar annað flutningsgjald að breyta því líka.
+{+vottord}
+@stilabok | dagbók | loftleidir | Undan minnsta pottinum
+Mánudag. Sex á vakt, sex í mat. Taka ýsuna fyrst meðan hún segir til sín.
+Þriðjudag. Sex á vakt, fimm í mat. Einn út að leita. Vetrarkjöt. Þrír biðja um meira.
+Miðvikudag. Fimm á vakt. Vetrarkjöt. Sjóða aftur í sama vatni.
+Fimmtudag. Fimm á vakt. Sá sem fór út tók síðasta blaðið með sér. Hann var ekki búinn að skrifa í það.
+{+stilabok}
+@poki | miði | loftleidir | Í jakka utan um kindarskrokk
+Ég fer út á völl að ná í hina. Ekki borða þetta fyrr en ég kem aftur. Ég setti kindina í minn poka svo þið vissuð hvaða jakka þið mættuð taka ef ykkur yrði kalt. Hringurinn vill detta af mér í vettlingunum. Ég batt hann við sleðann á rennilásnum.
+{+poki}
+@uppskrift | miði | gigur | Vasabrot hjá vegvaltaranum
+Skrifaðu vetrarkjöt. Það er enginn að fara að borða hest ef hann veit hvað hann hét.
+Láta fljóta vel yfir og sjóða þar til losnar af rifjunum þegar lyft er upp úr. Setja þá rófurnar út í. Ekki fyrr, þær hverfa.
+Magga vill fá þær í heilu lagi. Skrifaðu það líka.
+{+uppskrift}
+@vaktbok | dagbók | thjodleikhusid | Fatapoki 63
+3/11. Ásgeir skuldar mér kvöld. Fer í jakkann minn meðan ég skrepp út í hléinu á morgun.
+4/11. Fyrri hluti búinn kl. 16.25. Ásgeir Már Þorvaldsson tekur við. Stóllinn sígur enn ef sveifin er í. Binda mig þar til það er komið í lag. Ég er bæði með ljósin og síma og get ekki haldið mér líka.
+{+vaktbok}
+@reykur | miði | grettisgata | Bak við reykhúsið
+Klaufaför frá austurgámi að brunni. Öll nákvæmlega jafn djúp. Hér er ör í sótinu sem bendir á númerið undir kviðnum á Kálfi. Sá sem skrifaði það á vegginn hefur legið á maganum.
+{+reykur}
+@pontun | disklingur | hljomskalagardur | Pöntun í höfði Kálfs
+SÓTTVARNIR. Sigrún Óladóttir, Grettisgötu 26. Einangrun frá 11. ágúst 2059 til undirritunar. Flytja heitan mat að skilrúmi. Aðeins sá sem tók við má skila diskum.
+Afhendingarvélin hefur farið 6209 ferðir. Skilavélin bíður enn eftir fyrstu heimferð. Í skúffunni með varagöflunum liggja bein úr lærum. Á einu er mótað bitfar þar sem vantar tönn fyrir miðju.
+{+pontun}
+@ferdasedill | miði | bsi | Ferðaseðill 17 · desember 2038
+Frá BSÍ á Hlemm. Einn farþegi. Barn án sætis. Ökumaður ber barnið í síðasta vagni hægra megin að beiðni móður. Hún kemur sjálf á eftir. Ekki loka ferðinni fyrr en það hefur verið hringt.
+Á bakhliðinni stendur að Guðmundur hafi fengið greitt fyrir aukavakt í nóvember. Sjá kvittun 2046.
+{+ferdasedill}
+@m001 | miði | heimili | Fyrir ofan símann
+Ef Rósa hringir af vaktinni skaltu segja að við höfum fengið bláa stólinn inn um gluggann. Ef hún spyr um gluggann skaltu láta mig hafa símann.
+@m002 | miði | verslun | Skil 3. nóvember
+Frú á Njálsgötu vill skila hægindastól á þeirri forsendu að hann komist ekki út. Samkvæmt söluseðli fór hann hingað út um dyr.
+@m003 | miði | gata | Á grind við Njálsgötu
+Rósa. Glugginn datt heill ofan á stólinn. Við settumst á hann tvö í einu til að ná honum niður stigann. Það er óþarfi að kaupa gler.
+@m004 | miði | spítali | Vaktaskipti 4/11
+Rósa fær að fara þegar vélin að norðan er lent. Bíllyklarnir eru inni í skónum hennar. Sá sem kemur að sækja hana þarf að muna að hún er með hárið uppi núna.
+@m005 | miði | skóli | Heimilisfræði
+Fimmtudag. Koma með einn tóman dúnk. Ef það er ennþá í honum er best að mamma eða pabbi komi með. Við ætlum ekki að gera sultu aftur.
+@m006 | miði | kaffihús | Borð sjö
+Maðurinn sem bað um vatn í kaffi fékk vatn í kaffi. Hann átti við vatn með kaffi. Ég hef lofað honum því skriflega að næsti vaktmaður viti muninn.
+@m007 | miði | bar | Gert upp á fimmtudag
+Einn pilsner, þrír snafsar og ein ferð með mann niður á Lækjartorg. Tveir starfsmenn fóru með hann. Þrír komu aftur. Sá sem kom til baka með þeim segist heita Örn.
+@m008 | miði | hótel | Lyklaborð
+Örn í 306 vill skipta yfir í 309. Það stendur 309 innan á hurðinni hjá honum ef maður liggur í rúminu. Mér finnst við geta látið þetta kyrrt liggja.
+@m009 | miði | skrifstofa | Innanhúss
+Það á að vera hægt að lesa öll númer af ganginum. Í 309 á að vera ferkantaður depill. Ef depillinn er kringlóttur eruð þið á hótelinu.
+@m010 | miði | kjallari | Skór
+Við settumst hérna niður til að fara í gúmmístígvélin. Síðan kom heita vatnið. Ef þú sérð stígvél merkt Heiðari þá er hitt hjá okkur og þannig veistu í hvaða átt við fórum.
+@m011 | miði | búðir | Skipt á skóm
+Vantar hægra stígvél merkt Heiðari. Lofa að spyrja ekki hvaða leið það kom. Farið með á sjöttu og biðjið um Unni. Hún man eftir hinum fætinum.
+@m012 | miði | heimili | Brauðbox
+Solla, ef þú ferð fyrst skaltu taka með þér vogina. Ég kem á eftir með fætur undan henni. Það fór eitt stígvél undir þegar við settum hana niður. Láttu það eiga sig. Árni.
+@m013 | miði | verslun | Kassinn hjá Árna
+Við tökum við íslenskri mynt. Hætta að setja saman tvo tíkalla með lími. Vélin borgar tuttugu og maður verður að taka hana sundur á eftir.
+@m014 | miði | skóli | Um útivist
+Eftir hádegi 4. nóvember gengur sjötti bekkur upp í Hallgrímskirkju að mæla hve mörg skref eru í einni mínútu. Þau sem telja í hljóði ganga sér.
+@m015 | miði | gata | Á þriðju tröppu
+Við fórum upp 47. Þá tók Gísli tvær í einu og kom út á 46. Við förum aðra ferð þegar kennarinn finnur Gísla.
+@m016 | miði | bar | Bak við myndina
+Sá sem skilar myndinni af höfninni fær hina sem er alveg eins nema á henni er hann farinn af bryggjunni.
+@m017 | miði | spítali | Þvottamiði
+Fimm hvítir sokkar, tveir gráir, ein ullarskyrta með tölum á baki. Sá sem við leitum að hefur farið heim í sjúkrahússfötum og haldið á einum sokki.
+@m018 | miði | búðir | Við eldinn
+Hann kom sjálfur á sunnudaginn og spurði hvort við gætum lesið á bakið á honum. Þangað til höfðum við kallað hann Prest. Hann heitir Ögmundur og vantar sokk.
+@m019 | miði | hótel | Morgunverður
+Ertu til í að hætta að setja eggin sem fljóta í skálina með vatninu og sítrónunni? Danirnir þvo sér þar og ég er að reyna að fá þá aftur á næsta ári.
+@m020 | miði | kaffihús | Mola vantar
+Hvíti sykurinn fer til hjónanna sem sitja í hornglugganum. Þau röðuðu brúna sykrinum í hús í gær og báðu um að við færðum ekki til á lóðinni.
+@b001 | bréf | heimili | Til pabba í Flóanum
+Ég kem með öðrum bíl á föstudaginn ef þeir hætta að setja allt fólkið í þann fyrsta. Þú getur látið inniskóna bíða í eldhúsinu. Ég ætla að fá að sjá fyrst hvað þú gerðir við vegginn. Rósa.
+@b002 | bréf | skrifstofa | Til húseigenda
+Samkvæmt beiðni yðar sendum við annað eintak af afsalinu að fyrrverandi heimili yðar. Viljið þér gera svo vel að staðfesta að þér hafið ekki getað farið þangað til að sækja það.
+@b003 | bréf | kjallari | Til þeirra uppi
+Vatnið stendur við neðsta þrep. Við komum upp þegar þið takið frá bókaskápinn. Það nægir að færa hann sem nemur breidd á axlartré. Við getum öll snúið okkur á hlið nema hundurinn.
+@b004 | bréf | spítali | Kæri Stebbi
+Pabbi er í rúmi sem hreyfist. Hann sigldi alveg fram á gang í gær og bað um að vera færður um set þegar kom að kvöldmat. Þeir báru þá inn til hans borð. Ég held hann fari aldrei héðan sjálfviljugur.
+@b005 | bréf | búðir | Skilað að vestan
+Stebbi minn. Það kom hundur upp um glugga á Bergstaðastræti. Við tókum skápinn frá. Hann er hjá okkur núna. Ég vildi að ég gæti sagt þér hvað hann heitir en það stendur bara AÐGANGUR BANNAÐUR á ólinni.
+@b006 | bréf | skóli | Foreldrar Gísla
+Gísli er kominn í leitirnar. Hann hafði farið út um aðrar dyr í kirkjunni til að telja tröppurnar niður líka. Hann telur okkur skulda sér þrjú skref og er því best að hann komi með vasareikni á morgun.
+@b007 | bréf | gata | Við Skólavörðustíg
+Gísli. Við höldum niður eftir þeim megin sem skiltin eru. Ég skrifa nafnið þitt á hvern póstkassa svo þú sjáir þegar við beygjum. Það er enginn heima hjá ömmu. Mamma.
+@b008 | bréf | verslun | Pöntun á stimpli
+Góðan dag. Mig vantar stimpil sem á stendur GÍSLI. Ég er komin niður á Laugaveg og er orðin ansi aum í hendinni. Ef lokað er býðst ég til að gera við rúðuna þegar við komum aftur.
+@b009 | bréf | hótel | Geymsla farangurs
+Fröken Davíðsdóttir. Dansskórnir báðir fundnir. Maðurinn sem dansaði við yður á föstudaginn sótti sinn kassa um hádegi og kom hann þá auga á hina undir bekknum. Ég læt fylgja tvo hæla sem kunna að passa.
+@b010 | bréf | bar | Unnur mín
+Ég ætla að biðja þig að taka í mig ef ég fer aftur að telja upphátt. Það kom út hjá mér einn tveir fyrirgefðu í staðinn fyrir þrjá í gærkvöldi. Hákon.
+@b011 | bréf | kaffihús | Til yfirmanns
+Ég bið um að fá borgað fyrir þann tíma sem fór í að hlæja með manninum sem hafði gleymt veskinu. Hann mundi ekki eftir þér þegar þú komst og ég var þá búin að sitja hjá honum í fjörutíu mínútur.
+@b012 | bréf | heimili | Fjórði nóvember
+Hildur, ég fór með barnið í vagninum. Hún svaf svo vel þegar farið var yfir hellurnar að ég tók einn hring um Tjörnina. Nú er lögreglan búin að loka Hringbrautinni. Ef við erum bæði farin þegar þú lest þetta er miðinn á vitlausum dyrum.
+@b013 | bréf | skrifstofa | Umsókn um húsaleigubætur
+Ég get fært ykkur leigusala að máli í eigin persónu. Hann sefur hjá mér síðan húsið féll og ég hef greitt honum leigu fyrir nóvember með því að færa mig nær veggnum.
+@b014 | bréf | búðir | Fyrir Sölva þegar hann stækkar
+Þú stóðst inni hjá mér í gula gallanum og söngst allan tímann sem við biðum. Ég man ekki hvað þú söngst. Ég man hvað ég var leið á því. Vildi óska að ég hefði haft vit á að skrifa það niður líka.
+@b015 | bréf | kjallari | Finnur minn
+Ég bað þig að tengja bjöllu fyrir neðan af því ég heyri ekki þegar bankað er. Nú heyri ég alveg hvað þið fáið ykkur í mat. Viltu taka úr sambandinu það sem síðast kom? Ekki bjölluna. Sigríður.
+@b016 | bréf | spítali | Svar við fyrirspurn
+Þér spyrjið hvort bera megi menn niður í fjöru þegar er brim. Það var leitað álits tveggja sem bornir voru í janúar. Báðir biðja um að fá að fara líka í febrúar. Steinunn.
+@b017 | bréf | verslun | Til kaupanda
+Ég sendi þér gleraugun með næstu ferð. Það er ennþá mynd af mér í hægra glerinu þegar andar á það. Ég var að máta þau þegar varð heitt. Þú þekkir mig þá ef við hittumst.
+@b018 | bréf | skóli | Frá móður Rögnu
+Ragna getur ekki tekið með sér mold að heiman. Við erum flutt upp á sjöttu hæð og allir sem hér búa reyna að bera sem minnst upp með sér. Hún kemur með ánamaðk.
+@b019 | bréf | kaffihús | Magnea mín
+Við höfum enn borðið frá því þið byggðuð sykurhúsið. Ég flutti það upp um hillu þegar fór að flæða inn. Segðu honum að það standi allt nema bílskúrinn. Það rigndi úr ljósakrónunni beint á hann.
+@b020 | bréf | gata | Bréf sem hefur farið gegnum póstkassa
+Mamma. Ég beygi ekki niður Bankastræti. Ég fór sömu leið til baka og fann alla kassana. Það er komin búð á einn sem selur stimpla. Ég bíð í henni. Gísli.
+@db001 | dagbók | skrifstofa | Matartímar
+2/11 Hugmynd um að hafa fimmtudaga fisklausa samþykkt með fimm atkvæðum. 3/11 Kokkurinn leit inn og spurði hverjir ættu að vera fisklausir með honum. 4/11 Ég var ein í mat.
+@db002 | dagbók | heimili | Klukkan á ofninum
+3. nóv. Búin að stilla eftir fréttum. 4. nóv. Hún fór fram úr útvarpinu um sex mínútur í dag. Þegar straumurinn fór teiknaði ég vísana á vegginn. Það var ekki fyrr en um kvöldið að ég sá að ég hafði teiknað hægri og vinstri vitlaust.
+@db003 | dagbók | skóli | Skrá um mætingar
+Fimmtudagur. Bekkurinn allur kominn niður. Ég sendi Gísla á undan niður í bæ eftir móður sinni. Á eftir mér segir Helga að það hafi verið móðir hans sem var að spyrja eftir honum uppi. Hér sitjum við báðar og bíðum eftir að hin komi.
+@db004 | dagbók | hótel | Næturbók
+3/11 Tók á móti tveimur flugmönnum. Þeir báðu um að hringt yrði klukkan fjögur. Ég gerði það og þeir tóku því mjög illa. Þeir áttu við á morgun. 4/11 Hringdi ekki. Þeir sátu báðir niðri hjá mér.
+@db005 | dagbók | bar | Safnað í ferð
+Í vor áttum við fyrir tveimur fargjöldum til Eyja. Í sumar tekið úr fyrir brúðkaupinu. Í október komin upp í eina ferð. Hann vill að ég fari á undan og komi svo aftur og segi honum hvernig var.
+@db006 | dagbók | búðir | Fyrsti vetur
+Við hengdum upp tvennar buxur til merkis um að ekki gæfi. Næst þegar ég ætlaði að fara á sjó var búið að draga þær svo langt upp að það gaf ekki þann daginn heldur.
+@db007 | dagbók | spítali | Aukavakt
+Nítján ára símastúlka kom með brunasár. Bað um laust tæki. Ég hélt hún ætti við öndunartæki og færði henni mitt. Hún hló svo illa að ég varð að setja það á hana.
+@db008 | dagbók | kjallari | Hundurinn
+Fyrsta nótt. Hann elti skugga upp á vegg. Önnur nótt. Við hengdum teppi fyrir. Þriðja nótt. Það var einhver réttu megin við teppið að klóra á móti. Ég svaf með skóna undir haus.
+@db009 | dagbók | gata | Af bekk við Hverfisgötu
+Fimmti morgunn. Stúlkan með hvítu ermina er komin fram hjá í þriðja sinn. Ég reyndi að telja hve lengi hún væri milli húsa. Hún kom alltaf að mér úr sömu átt og ég gleymdi að stöðva úrið.
+@db010 | dagbók | kaffihús | Dagsala
+4. nóv. Eftir höggið sátu þrír eftir með kökur. Ég lét ekki borga. 5. nóv. Einn kom og borgaði fyrir alla þrjá og fékk að klára af diskunum. 6. nóv. Ég setti aftur á borðið hans.
+@db011 | dagbók | heimili | Lykill undir steini
+Ég steypti utan um aukalykilinn til að hann færi ekki á flakk. Síðan fluttum við og steinninn varð eftir. Í dag sá ég hann í ísfötu fyrir utan Kjarvalsstaði. Mig langar að fá að brjóta af honum horn.
+@db012 | dagbók | verslun | Vörutalning hjá ljósmyndara
+Laust fyrir fimmtán myndir. Þrjár teknar af sama manni í brynju. Á einni sést upp í hann. Keyptu hana þrír menn í sameiningu. Hann bauðst til að árita en þeir vildu ekki að hann fengi að sjá andlitin á sér.
+@db013 | dagbók | skrifstofa | Um flutning á skjalasafni
+Mið. Ég merkti kassana eftir stafrófi. Fim. Á tilkynningu stendur að byrja eigi á þeim elstu. Fös. Enginn sótti kassana. Það var verið að tala um okkur.
+@db014 | dagbók | búðir | Tvímenningur
+Jói spurði mig hvort ég vildi róa með sér. Hann getur gert allt stjórnborðsmegin og ég allt hinu megin. Síðan átti að taka bátinn á land og við stóðum hvort okkar með handfang og gátum bara gengið í hring.
+@db015 | dagbók | hótel | Á Sögu
+Á þriðja degi var folaldið farið að stíga upp í rúmið með mér. Ég hef ekki sagt hinum að ég leyfi því það. Það er eini staðurinn í húsinu þar sem ekkert heyrist í loftræstingunni fyrir því hvernig það andar.
+@db016 | dagbók | skóli | Náttúruskoðun
+Þriðjudagur. Fundum eina lirfu í sokk Rósu og settum í krukku. Miðvikudagur. Fundum krukkuna tóma. Fimmtudagur. Rósa bað um frí í leikfimi þar sem hún ætti ekkert eftir nema teygjuna af sokkunum.
+@db017 | dagbók | bar | Örn
+Ég hef komið hingað á hverjum degi til að vita hvort nokkur þekki mig. Í kvöld kölluðu allir Örn um leið og ég kom inn. Einn mundi að ég drykki malt. Ég er farinn að halda að hann sé að rugla mér saman við annan.
+@db018 | dagbók | spítali | Eftir þrjár brimferðir
+Björn þagði á leiðinni niður og aftur upp. Ég spurði hvort hann vildi hætta við næstu ferð. Þá spurði hann hvort hægt væri að hafa sjóinn vinstra megin á leiðinni heim líka.
+@db019 | dagbók | kjallari | Vöfflurnar
+Fyrst sló út í eldhúsinu. Næst hjá pabba niðri. Nú er hann búinn að tengja straujárnið við vöfflujárnið þannig að ég fæ eina í hvert skipti sem hann pressar skyrtu. Í dag fór hann í jarðarför í fyrsta sinn í vetur.
+@db020 | dagbók | gata | Fyrir nóttina
+Við drógum krítarstrik eftir sólskininu í júlí til að vita hvar best væri að sitja í ágúst. Núna stendur strikið upp eftir vegg á húsinu á móti. Ég fór inn og bað um að fá að sitja í glugganum.
+@f001 | disklingur | skrifstofa | MANNFJÖLDI.LOK
+Íbúar á skrá í nóvember 2038. Ekki draga þá sem fluttir eru á brott frá heildinni fyrr en vitað er hvert þeir fluttu. Nýtt heimilisfang „í bílnum“ tekið út í útgáfu 6 eftir að tveir fengu þar kjörseðla.
+@f002 | disklingur | hlemmur | VOG 1 · áður en hún var múruð
+Núllstilla með stígvélinu. Það vantar eina tá framan á það. Sé núllstillt með heilu stígvéli tapast sjö grömm í hvert sinn sem einhver selur okkur ál.
+@f003 | disklingur | skóli | Reikningur fyrir 4. bekk
+Anna leggur af stað frá Hlemmi á sama tíma og Björn leggur af stað frá Lækjartorgi. Anna skuldar Birni peninga. Teiknaðu leið Önnu þannig að þau mætist ekki. Ekki má fara inn í búðir.
+@f004 | disklingur | laekjartorg | Tafir 4. nóv.
+Leið til Hafnarfjarðar stöðvuð. Bílstjóra fannst lykt af brenndum vír og fór út að athuga. Óskað er eftir að hann láti vita hvar hann er og hvort gangsetja megi bílinn. Innan úr honum berast nú fjórar óskir um að fá að fara út.
+@f005 | disklingur | sundhollin | FLÍSAR · verð til sundfélaga
+Heil plata 64 flísar. Tólf teknar frá undir viðgerð á botni. Fjórar sagðar týndar. Fjórar settar í umslög og seldar manni í hvítum slopp fyrir andvirði plötunnar.
+@f006 | disklingur | spítali | Nöfn barna í 6B
+Áletranir á armbönd skulu vera læsilegar gegnum rúðu. Móðir drengsins í 6B hefur enn ekki valið nafn. Skrifið „við gluggann“ í stað „ónefndur“. Hún veit hvor er hennar þó við færum rúmin.
+@f007 | disklingur | landakot | ÚTKÖLL · prufuakstur
+Túngata að austurhliði Klambratúns. Út 54 mínútur. Heim 79 mínútur. Draga frá 26 mínútur sem fóru í að elta prófunarmanninn. Hann hélt að verið væri að innheimta hjá sér.
+@f008 | disklingur | kjarvalsstadir | HRAUN · hljóðleiðsögn
+Verk úr eigu bæjarins. Stígið þrjú skref aftur á bak til að njóta dýptarinnar. Viðbót Jórunnar. Fyrir aftan þig er núna hryssa með fölsk tennumerki í kinninni á mér.
+@f009 | disklingur | heimili | Fjárhagur hjóna
+Bókað á Sólveigu til 1. mars. Eftir það á Árna þar til heimild liggur fyrir. Árni biður um að það sé nefnt að Sólveig hefur ekki þurft heimild til að taka út af honum hingað til.
+@f010 | disklingur | skolavordustigur | Leturgerð 12 punkta
+Prufusíða. GÍSLI GÍSLI GÍSLI GÍSLI.
+Móðirin bað um stóra stafi. Athuga hvort hægt sé að snúa handfanginu fyrir vinstri hönd. Hún notar ekki þá hægri lengur nema til að opna póstkassana.
+@f011 | disklingur | hallgrimskirkja | ORGEL · listi yfir brottfluttar pípur
+Djúpi tónninn er nú á horni Bergþórugötu. Tveir minni komnir til Finns. Fáist þeir ekki til baka fyrir sunnudag ráðlegg ég að hulinn verði með söng sá hluti lagsins þar sem presturinn gengur frá.
+@f012 | disklingur | tjornin | Fuglamerkingar
+Rauður hringur 08. Hvarf undir brauð við austurbakkann. Skilaði sér vestan megin með brauðið á bakinu. Merkið er nú innan á fuglinum. Endurheimt telst góð ef hægt er að lesa í gegnum kambinn.
+@f013 | disklingur | radhusid | Hálendið, þrif
+Hálf flaska af bóni á Vatnajökul var of mikið. Þurrka verður af milli ferða og leggja striga á Kjöl. Aftur barst kvörtun um að ekki væri hægt að komast að pósti vegna hálku á Sprengisandi.
+@f014 | disklingur | austurvollur | Ræktun í haldi
+Raðir merktar eftir klefum. Útsæði lánað og skilað að hausti. Fjórir lausir í júlí. Halda kartöflum þeirra til haga. Þeir sögðust ætla að ná í þær þegar ekkert sæist hingað úr gluggunum.
+@f015 | disklingur | althingi | Myndaskrá
+Forseti í stól, forseti standandi, forseti sitjandi án stóls, forseti með erlendum gesti. Fjórar jafnstórar myndir færðar á neðri hæð vegna glerbrots. Gestur skilaðist einn aftur upp.
+@f016 | disklingur | hótel | Fólkslyfta · villur fram í júní
+13/3 Hurð opin. 16/3 Hurð opin. 28/3 Hámarksþungi. 29/3 Hurð opin. 2/4 Þjónusta kom á staðinn. Þunginn gekk sjálfur út og hefur ekki náðst síðan.
+@f017 | disklingur | saga | Herbergi 214
+Verð með morgunmat. Hálfur baggi á nótt og eitt símtal í innanbæjarnúmer. Greitt fram í maí. Íbúi nuddar sér utan í símann þegar hann hringir. Aftengdur að ósk manns í næsta herbergi.
+@f018 | disklingur | hi | Sýnikennsla í ljósfræði
+Rauður hringur á glærunni sést best þegar þeirri næstu er snúið við og þær lagðar saman. Það er óheppilegt í kennslu að báðar myndir skuli sýna sama flugvöllinn. Hafa samband við deildarforseta eftir helgi.
+@f019 | disklingur | norraena_husid | Óskil · danska sendiráðið
+Poki í glugga merktur laugardegi. Í honum voru blöð frá öllum hinum dögunum. Við skiljum eftir einn lausan laugardag ef einhver skyldi koma með vantarblöðin.
+@f020 | disklingur | hr | Kaffivél í anddyri
+Leiðrétting á vegalengd. Kaffi frá móttöku til stofu 1 er 18 metrar. Vélin ók í gær 31 kílómetra með einn bolla. Stofa 1 hefur verið sameinuð stofu 2. Bolla má skila við móttöku.
+@f021 | disklingur | oskjuhlid | Skógrækt, óheimill útskurður
+Tvö handföng skorin í birki með 86 sentimetra millibili. Ekki fjarri lagi að þau hafi verið ætluð til að hífa sig upp brekkuna. Beiðni um að fjarlægja þau dregin til baka eftir vettvangsferð.
+@f022 | disklingur | nautholsvik | Hiti í sjó
+Mælt í laut við búningsklefa 32 gráður öðrum megin, 36 hinum megin. Ný mæling fyrirhuguð um leið og viðkomandi stendur upp.
+@f023 | disklingur | perlan | Snúningur á mínútu
+Nýtt borðnúmer við hvern glugga reyndist óheppilegt. Þjónn með súpu gekk á eftir borði sextán í ellefu mínútur. Hann getur vottað að gólfið fór hraðar eftir að gert var við það.
+@f024 | disklingur | loftleidir | Eldhús · seinnipartur 4. nóvember
+Borð átta afpantaði eftir að við ristuðum. Setti diskinn í lyftuna samt. Ég hef lofað manninum uppi að eitthvað komi til hans áður en honum er sagt upp.
+@f025 | disklingur | bsi | Bakfær 8 · gleymdur farangur
+Sautján töskur, átta bögglar, ein rúlla af rúðustrikuðum pappír, eitt barn. Leiðrétt síðar um daginn. Barnið er í skilum. Vantar hins vegar undir það vagninn.
+@f026 | disklingur | kringlan | Skreflengd við heimkomu
+Starfsmaður 06 gekk að jafnaði 68 cm. Í síðustu heimferð gekk smiður 71 cm. Ekkjan óskaði eftir að þeir síðustu þrír yrðu teknir af áður en komið yrði með kistuna.
+@f027 | disklingur | hus_verslunarinnar | Færslur sem þarf að snúa við
+Heiða Liv. Útlagður kostnaður við að flytja sama mann inn og út. Látið aðra ferðina heita heimsókn. Að öðrum kosti fær hann afslátt næst.
+@f028 | disklingur | borgarleikhusid | Leikhljóð 38
+Hurð nýs bíls, tekin upp 1997. Heyrist maður segja tegund. Önnur taka sama ár. Heyrist sami maður spyrja hvort hann eigi þá að þegja. Þriðja taka ómerkt. Hurðin orðin ryðguð.
+@f029 | disklingur | thjodleikhusid | Tíu á tjald
+Í kulda er best að láta tíu sofa með höfuðið að tjaldinu. Má þá draga alla að miðju í einu ef gestir koma. Ekki hita strax undir. Síðast urðu eftir tveir lokkar og húfa.
+@f030 | disklingur | utvarpshusid | Auglýsing 16.10
+Flug norður frá Reykjavík í kvöld. Eftirfarandi setning er aðeins ætluð þul. Sé engin staðfesting komin frá flugfélagi kl. 16 er beðið um að í stað auglýsingar verði lesið hvað fyrir er á dagskrá.
+@f031 | disklingur | skuggahverfi | Vindáttir í snúru
+Tvö kipp austan. Eitt vestan. Ef hvítt lak fer út og kemur inn aftur er Siggi kominn upp. Þetta á aðeins við lök með bláum faldi. Önnur lök eru þvottur.
+@f032 | disklingur | hofdatorg | Fundargerð húsfélags
+Samþykkt að ræða á næsta fundi uppsetningu gróðurhúss á þaki. Ákveðið að bíða með að opna umbúðir þar til ljóst verður hvorum megin þær eiga að vera.
+@f033 | disklingur | saebraut | Niðurfall 14
+Kvikmyndavél í röri sýnir tuttugu og þrjá vinstri skó. Þegar vélin var dregin til baka fylgdi henni hægri fótur af styttu. Hann er hjá verkstjóra ef einhver saknar hans.
+@f034 | disklingur | hofdi | Fjögurra manna borð
+Borðbúnaður talinn að fundi loknum. Vantar fiskihníf og tvær teskeiðar. Bókuð mótmæli gestgjafa vegna atviks með kalkipappír. Gestur nr. 3 fór með bláa rönd undir úlnlið.
+@f035 | disklingur | solfarid | Skipt á öngli
+Þegar beitt er úr aftasta sæti skal færa landfestar út fyrir handriðið. Þótt við sitjum allir eins og verið sé að róa er tækið ennþá fast í stéttinni.
+@f036 | disklingur | harpa | Gleraugu 12 · aukareikningur
+Fært af reikningi hússins og á vind. Rúður 41 til 680. Vindur er þegar í vanskilum frá fyrsta stormi. Athuga hvaða aðili veitir ábyrgð fyrir honum.
+@f037 | disklingur | gamla_hofnin | Sjópróf Sædísar
+Fjórtán björgunarvesti í skáp, eitt í brú. Við prófun spils á að standa þar sem sést til beggja enda strengsins. Læt fylgja spegil úr fólksbíl til að sjá bak við skúrinn.
+@f038 | disklingur | kolaportid | Uppgjör á pappír
+Síma- og götuskrár 62 kg á tíu krónur. Eitt hefti af Veðrinu rakt, tekið úr. Bóksali bað um að fá að geta lesið kvittunina heima og hringja inn ef hún reyndist vera fyrir annað en þetta.
+@f039 | disklingur | thjodarbokhladan | Skilafrestur
+Veðrið I–XVIII. Skilastaður er afgreiðsla á jarðhæð. Látið ekki rita á skilaseðil að bókum hafi verið skilað í veðrið. Spurt verður hvort það sé titill eða staðsetning.
+@f040 | disklingur | thjodminjasafnid | Kirkjuhurð · hæð 113 cm
+Fólk laut við inngöngu, að sögn gefanda af virðingu. Þegar hurðin var tekin úr karmnum komu í ljós leifar af annarri hurð með fullri hæð. Sú minni var fyrir féð.
+@f041 | disklingur | grettisgata | Vörulyfta, fasteign 22
+Heimild til að nema burt einn klefa. Kaupandi ætlar að sjá um flutning sjálfur. Hann óskar eftir að fá kvittunina dagsetta um leið og hann kemur aftur.
+@f042 | disklingur | kjallari_austur | Hné 14
+Beygist 87 gráður. Réttir úr sér þegar síminn hringir. Rofinn sem finnur fyrir þunga er tengdur samhliða bjöllu á efri hæð. Ekki prófa eftir að börnin eru sofnuð.
+@f043 | disklingur | hlidar | Mávahlíð 11 · afhending
+Nýir leigjendur taka við efri hæð með borði og tveimur stólum. Ákvæði um að svara föður fyrri leigjanda ef hann hringir upp er strikað út. Áfram skal þó segja honum að maturinn hafi verið góður.
+@f044 | disklingur | hateigskirkja | Litun 2068, tilraun 31
+Notað var lauf af þremur birkitrjám. Hrærið festist, vatn sauð af, litur varð réttur á annarri hendi þess sem hrærði. Hendinni haldið eftir til samanburðar.
+@f045 | disklingur | klambratun | Folöld til vors
+Áætlað eitt undan þeirri gráu. Eigandi vill fá að ráða nafninu. Jórunn lét skrá ósk um að fá að kalla það nafninu sem það hlýðir. Hvorug hefur séð það.
+@t001 | tölva | skrifstofa | Aðgangur starfsfólks
+Póstur 3/11
+Hver tók tölvuna sem við vorum búin að merkja starfsmanni mánaðarins?
+---
+Svar, móttaka
+Starfsmaður mánaðarins. Hann sagði að merkingin hefði verið nógu skýr.
+---
+Síðasta innskráning
+4/11 kl. 16.51. Starfsmaður mánaðarins óskar eftir að fá að koma með tölvuna aftur. Hann kemst ekki heim fyrir henni.
+@t002 | tölva | heimili | Fjölskyldan á Njálsgötu
+Innkaupin
+Tvær lamir, fjórar skrúfur, einn poki af múr. Stóllinn er 83 á breidd ef enginn situr í honum.
+---
+Póstur frá Rósu
+Passar hann?
+---
+Ósent svar 4. nóvember
+Hann passar núna í allt húsið.
+@t003 | tölva | verslun | Gler og listar
+Beiðnir í röð
+4/11 16.28 Njálsgata. Ein rúða 116 sinnum 98. Sækja gamla glerið heilt.
+---
+Símsvari
+16.45 Tvö hundruð og sjötíu skilaboð. Elstu skilaboð færð á disk.
+---
+Á borðinu 2042
+Höfum lokið við Njálsgötu. Elsta pöntun dregin til baka. Stóll kom í greiðslu.
+@t004 | tölva | skóli | Foreldrafundur
+Boðun 3. nóvember
+Gengið inn hjá smíðastofu. Látið vita ef ykkur vantar túlk eða stól með baki.
+---
+Fjarvistir
+4. nóvember. Engin fjarvist skráð. Enginn hefur náð að komast héðan enn.
+---
+Kvöldmatur
+Úr heimilisfræði fengust grjón fyrir 36. Við erum orðin 71. Helga vill að við köllum þetta súpu strax í fyrri umferð.
+@t005 | tölva | skóli | Stærðfræði fyrir stálpaða
+Verkefni Gísla
+Hvað eru mörg skref til baka þegar maður tók tvö í einu á leiðinni upp?
+---
+Svar kennara
+Jafnmörg og upp ef þú tekur líka tvö í einu niður.
+---
+Aðgangur foreldris 2053
+Hann er hér hjá mér og biður að heilsa. Hann er enn ekki sáttur við þetta svar.
+@t006 | tölva | bar | Afgreiðsla við dyr
+Gestir
+Örn kom 3/11. Örn kom 4/11. Báðar færslur án kennitölu. Sami trefill.
+---
+Óskil
+Eitt vegabréf, brúnn mappa, trefill merktur FLUGFÉLAGINU ÖRNINN.
+---
+Auglýsing 2040
+Hætt við leit að Erni. Leitum áfram að manni sem svarar þegar kallað er Örn.
+@t007 | tölva | kaffihús | Pantanir í sal
+Miðvikudagur
+Einn kaffi með vatni, einn vatn með kaffi. Framreitt á sama bakka til að þurfa ekki að spyrja.
+---
+Fimmtudagur
+16.41 Svart kaffi til bílstjóra í lausagangi. Læt það á gluggakistuna svo hann sjái það.
+---
+Föstudagur
+Bíllinn er hættur. Hann kom og sótti bollann í morgun og þurfti að fá bæði vatn og kaffi.
+@t008 | tölva | hótel | Sími á gangi
+Panta vöknun
+Herbergi 306, 04.00. Beðið um að sími hringi líka hinum megin við rúmið.
+---
+4. nóvember 04.05
+Gestur svaraði báðum símtölum samtímis og bað um að vera ekki truflaður þar sem hann væri í símanum.
+---
+4. nóvember 19.30
+Næturvörður sefur í 306. Vekja ef sést út á götu.
+@t009 | tölva | spítali | Súrefni · verkbeiðni
+3/11 vaktstjóri
+Kemur bara úr öðru tenginu. Við höfum fært rúmin svo þau snúi fótagafli saman. Nú er ekki hægt að opna hurðina á milli.
+---
+4/11 flutningur
+Festingar í þrem vélum. Færa fyrst þau sem ekki geta setið. Búið að hringja á fjóra bíla.
+---
+4/11 kvöld
+Talan 27 á enn við rúmin. Það er verið að fara á milli og telja fólkið.
+@t010 | tölva | spítali | Matsalur starfsfólks
+Matseðill 4/11
+Hangikjöt. Uppstúfur með eða án klumpa. Grænmeti eftir því hve snemma þið komið.
+---
+Erindi til eldhúss
+Getið þið tekið frá handa okkur á símanum? Við komum um fimm. Edda.
+---
+Afgangur
+Tveir diskar merktir síma. Á öðrum er miði frá bílstjóra. Hann segir að stúlkan hafi farið vestur á Landakot.
+@t011 | tölva | kjallari | Hitasveita
+Sjálfvirk mæling
+16.41 Þrýstingur eðlilegur. 16.43 Þrýstingur við götu 0. Hiti við gólf utan kvarða.
+---
+Skilaboð til húsvarðar
+Það er ekki hægt að loka fyrir hérna megin. Ekki koma niður stigann. Við förum upp um kolalúgu.
+---
+Viðgerð 2058
+Lúgan gerð að aðaldyrum. Póstur beðinn að hætta að setja hér inn kol.
+@t012 | tölva | búðir | Bók yfir stígvél
+Vinstri
+Heiðar 43. Einn hæll saumaður á eftir að stígvélið barst. Ekki kom fótur með.
+---
+Hægri
+Heiðar 41. Talið rangt par þar til Unnur skoðaði.
+---
+Afhent
+Heiðar gekk til baka í báðum. Hann sagði að þessir tveir sentimetrar hefðu alltaf farið í taugarnar á honum.
+@t013 | tölva | gata | Stöðumælir á Barónsstíg
+Greitt til
+4. nóvember 16.45. Eftir þrjár mínútur.
+---
+Bilun
+Bifreið ekki lengur undir nema. Nemi ekki lengur á stöng. Greiðslutími heldur áfram að líða.
+---
+Kvörtun tekin til greina
+Staðfest með mynd. Bifreið og mælir færðust saman um níu metra. Stöðugjald óbreytt.
+@t014 | tölva | hlemmur | Vagn fjórtán
+Skiptiborð
+Leið 14 hætt að svara. Farið inn um aftari dyr. Búið er að skipta um þær fremri og nota undir matarborð.
+---
+Póstur frá Völu
+Ég þarf að fá botninn klukkan tvö, ekki þrjú. Sá sem kemur næst á undan þarf að fara í vinnu klukkan fjögur.
+---
+Frá Kidda
+Ég er hér. Það þurfti enginn að skrifa.
+@t015 | tölva | kjarvalsstadir | Sýningarsalur vestur
+Færsla 1
+Snúa þarf málverkinu við vegna hryssunnar. Hún verður hrædd þegar sér í hvítan poka neðarlega í vinstra horni.
+---
+Færsla 2
+Hún er farin að koma um leið og við snúum því. Palli telur að hún heyri skrjáf í striganum.
+---
+Færsla 3
+Ákveðið að skrá það á básinn. Skrjáfa í poka.
+@t016 | tölva | sundhollin | Sía tvö
+Í nótt
+01.00 Skart tekið úr rist. 02.00 Einn hjólkragi. 04.15 Tveir hemlar. Vél stöðvuð.
+---
+Frá Irmu
+Þetta er allt af stólnum. Vinsamlega setjið á hann aftur áður en hann er hífður upp.
+---
+Til Irmu
+Hvorum megin á að vera bremsan? Það hallar í báðar áttir ofan í lauginni.
+@t017 | tölva | grettisgata | Austurgámur
+Saumapantanir
+Hylja göt á tveimur kápum. Gera sams konar göt á þeirri þriðju svo sjáist út þegar hún er dregin yfir glugga.
+---
+Móttaka Kálfs
+Greitt fyrir einn disk. Beðið með hinn til að vita hvort skilað verði leirtaui.
+---
+Ársuppgjör 2075
+Áfram beðið með hinn.
+@t018 | tölva | skolavordustigur | Leturstofa
+Pöntun 4. nóvember
+GÍSLI í stóru. Annar minni með ör sem hægt er að snúa. Afhent um kvöldið gegnum framglugga.
+---
+Skilaboð á hurð 5. nóvember
+Hann er hér. Komdu sömu leið upp aftur. Það eru tvær örvar á síðasta kassanum.
+---
+Pöntun 2069
+GÍSLI OG MAMMA. Sjálfblekandi ef til er. Þau ætla að ganga leiðina á sunnudaginn.
+@t019 | tölva | kjallari_vestur | Bekkur Finns
+Kennsla á laugardögum
+Í dag lóðum við tvo enda saman. Næst tökum við þá í sundur. Takið með eitthvað sem má vera ónýtt í viku.
+---
+Útlán
+Ein Bakfær-grind, eitt skólabarn, þrjú póstkort. Grindin komin aftur. Barnið vill ekki lengur láta aka sér heim.
+---
+Minnisblað
+Kaupa kort sem segir ekki til hamingju. Það á að vera hægt að skrifa eitthvað sjálfur.
+@t020 | tölva | hallgrimskirkja | Stigaklukka
+Tími á leið upp
+Stuttur 02.11. Meðal 04.30. Hulda 13.42 með innkaup. Seinkun á annarri hæð vegna samtals við gamla konu.
+---
+Senda villu
+Ljósin slokkna á undan gömlu konunni. Vinsamlega lengið tímann.
+---
+Afgreitt
+Sett ljós í poka hjá henni. Rafhlaða endist átta ferðir ef hún stoppar ekki til að sýna fólki.
+@t021 | tölva | landspitali | Skiptiborð 543 1000
+3. nóvember
+Edda fær innanhússlistann. Fólk hringir enn frá þvottahúsi Loftleiða til að tala við mann sem á að svara hjá þeim sjálfum.
+---
+4. nóvember 16.12
+Edda biður um að komið verði með símann nær glugganum. Bílstjóri ætlar að sýna henni svolítið.
+---
+Ólokið samtal
+Samband út um varalínu. Ekkert svar við endurhringingu. Tól af.
+@t022 | tölva | bsi | Leiðrétting á nöfnum
+Bílstjóri 17
+Guðmundur. Ef svar kemur frá Birni skal spyrja hvor sé í hvorum bílnum áður en laun eru færð.
+---
+Bílstjóri 18
+Björn. Sjá 17.
+---
+Kvörtun
+Þetta gerðist einu sinni á Selfossi. Hvað á ég að þurfa að keyra lengi fyrir ykkur til að fá nafn? B.
+@t023 | tölva | loftleidir | Þvottatal
+Nóvember
+Talið í lökum. Þrjú lök fyrir eina hlífðarkápu og tvö fyrir að fara úr henni án þess að snerta gólfið.
+---
+Mars
+Talið í ræmum. Eitt lak gefur tuttugu sárabindi ef maður sker ekki utan af saumunum.
+---
+Júní
+Talið í fólki. Fimm.
+@t024 | tölva | hr | Móttaka í gönguþjálfun
+Snót, framvinda
+Stóð ein við stól í níu mínútur. Tók þrjú skref. Sjúklingur enn í lyftunni á leið til okkar.
+---
+Vandi við skjá
+Hljóð hættir um leið og við spyrjum hvaðan það kemur. Hiti undir glerinu vekur athygli.
+---
+Ráð frá starfsmanni
+Færið gamla skjáinn heitan fram á gang. Bíðið eftir þeirri stóru. Hinar fara þegar hún fer.
+@t025 | tölva | perlan | Matseðill við borð 16
+Velja útsýni
+Vestur. Áætluð bið níu mínútur. Meðan beðið er má sjá stuttlega í suður.
+---
+Senda á eldhús
+Tvær súpur. Ekki bera á borð fyrr en komin er höfn.
+---
+Kvörtun
+Við fengum báðar fyrir austan og það sem verra var þá sneri maðurinn minn baki í allan tímann.
+@t026 | tölva | kringlan | Prófun eftir viðgerð
+Ganglag
+Fjögur skref fram, tvö aftur. Teygja vinstri handlegg og sækja blóm úr gosbrunni. Vinna lokið þegar blómið er enn á stilknum.
+---
+Binni
+Má ég vita hvaðan á að fá blóm milli launadaga?
+---
+Svar
+Þú mátt skila því í hvert skipti. Prófaðu nú að gera þetta með hinni hendinni.
+@t027 | tölva | hus_verslunarinnar | Ljósritari 2
+3/11 Suð í vél
+Ekki sofna með hökuna á glerinu. Það skynjar þunga og vélin fer í gang.
+---
+4/11 Seinasta verk
+37 eintök. Beðið um fleiri blöð í neðri bakka. Frumrit fjarlægt meðan á vinnslu stóð.
+---
+2076 Fjóla
+Við þekkjum hökuna. Hvar eru hin 36 eintökin?
+@t028 | tölva | borgarleikhusid | Sviðsdyr
+Innskráning 16.23
+Einn með kú, tveir með hluta úr kú. Heildarfjöldi starfsmanna leiðréttur úr fjórum í þrjá.
+---
+Símaboð 16.39
+Ásgeir á Þjóðleikhúsinu vill fá sveifina aftur. Segist vera að síga.
+---
+Skil 2061
+Leikmunir afhentir Fjölni gegn því að hann láti hurðina standa eftir í körmunum meðan hann tekur hana upp.
+@t029 | tölva | utvarpshusid | Stofa tvö, kvöldvakt
+26/12 2039
+Barn á gólfi undir borði. Látið það sofa þar til lestur er búinn. Móðir hennar veit hvar hún er.
+---
+27/12
+Fannst í vasa barnsins endinn á frétt um brottflutning. Vantar enn fyrri hluta fréttarinnar.
+---
+16/8 2076
+Afrit sent á safn. Ebba bíð ekki eftir þessu ef þú þarft að fara að skúra. K.
+@t030 | tölva | thjodleikhusid | Miðasala
+3. nóvember
+Taka frá tvö sæti við gang. Annar gesturinn segist þurfa að fara í hléi. Hinn vill ekki þurfa að standa upp fyrir honum.
+---
+4. nóvember
+Áhorfandi í sæti 12 leysti af mann við sviðsbrún. Flytja miðann til hans ef aftur verður hleypt inn.
+---
+Önnur sýning
+Skilaboð frá Huldu. Ekki selja þetta sæti. Ég hef lofað því.
+@t031 | tölva | domkirkjan | Nöfn fram á sunnudag
+Lesarar
+Erlendur fer með þau sem hann þekkir. Þau sem hann þekkir vel fær annar. Hann fer að tala eins og þau og það kemur illa við fólkið.
+---
+Ósk frá safni
+Má bæta á skrá barninu sem átti lín sem notað var við tvær skírnir?
+---
+Svar
+Já. Skiljið eftir einn auðan reit fyrir nafn þess sem ætlar að bera ljósið.
+@t032 | tölva | thjodarbokhladan | Útlán í blindraletri
+Leit að jólum
+Síðasta vaktin. Frumflutningur 24. desember 2039. Endurflutningur annan í jólum. Hulstur liggur á hlið í skúffu fyrir neðan vélina.
+---
+Kvörtun
+Það er hálftíma munur á atburðum samkvæmt klukku sem heyrist í bakgrunni og klukku sem lesin er upp.
+---
+Svar 2040
+Sjá inngang. Við biðjum ykkur að klippa hann aldrei frá.
+@t033 | tölva | saga | Loftskipti
+Lokun
+Halda ristum heitum þar til hættir að skrjáfa í þeim. Það má færa hrífurnar frá vegg þegar þögn hefur verið í sólarhring.
+---
+Enduropnun
+Fyrsti gestur kvartaði yfir fiðri á kodda. Við notum ekki fiður.
+---
+Flutningur
+Nýtt heimilisfang að Kjarvalsstöðum. Ekki senda eftir skyrtunum. Engin þeirra hreyfðist fyrr en við fórum í hana.
+@t034 | tölva | gamla_hofnin | Aðgerð
+Sætatafla
+Jói og Birta fá að standa saman. Við sem vorum áður á endanum færum okkur nær niðurfalli.
+---
+Frá endanum
+Hægt væri að semja um örlítið þóknunarfé fyrir að standa í þessu. Það er komin ýsa í stígvélið hjá okkur.
+---
+Svar frá Jóa
+Étið hana.
+@t035 | tölva | harpa | Vakt Mola
+Fjaran
+Tíminn sem fer í að koma sér úr vatni skal teljast unninn tími. Að koma sér aftur ofan í telst einnig unninn tími.
+---
+Fundur
+Moli formaður, Moli ritari. Eitt atkvæði með. Vatn kom í kjörkassa.
+---
+Ítrekun
+Undirritaður óskar eftir að kjósa aftur á þurru og fá fiskinn afhentan þar.
+@t036 | tölva | kolaportid | Bás 41
+Tímar til sölu
+Stundaskrár fyrir fólk á dagvakt. Dagatöl fyrir þá sem vinna annað veifið. Lausir þriðjudagar úr eldri árgöngum með afslætti.
+---
+Frá Óskari
+Vantar einhvern sem getur lesið upp dagana inn á band. Helst mann sem gerir dálítið hlé á milli.
+---
+Svar Lárusar
+Ég get lesið inn á fimmtudag ef hann er ekki seldur.
+@t037 | tölva | hofdatorg | Lyftustokkur
+Hæðir
+Barn 1 upp að fyrsta hnút. Barn 2 upp að öðrum. Barn 3 með hjálm upp að öðrum. Hnýtið alltaf nýjan hnút ef þarf. Ekki færa gamla.
+---
+Vakt
+Tólf börn skiptust á að bera Unu niður. Hún bað um að vera lögð niður á hverri hæð svo hún gæti þakkað fyrir sig.
+---
+Ósk Unnar
+Geymið hjálminn. Hann passar öðrum.
+@t038 | tölva | skuggahverfi | Þvottahús við norðurstiga
+Aðgangur
+Unnur sótti lykil í dag. Bað um að við segðum að honum hefði verið hent. Ef dóttir hennar kemur er best að segja ekkert.
+---
+Laus vél
+Númer þrjú hleypir út á gang. Fjórða vél er þurr og óhætt að geyma skó í henni.
+---
+Aftur laus
+Það má nota númer þrjú ef þið þurfið hvort eð er að þvo ganginn.
+@t039 | tölva | landakot | Pantanir í sjóferð
+Vindur
+Sunnan 4. Fimm skráðir. Enginn vill í bíl. Björn biður um að snúið verði við á miðri leið en farið samt alla leið niður.
+---
+Spurning
+Getum við bakkað upp brekkuna með hann?
+---
+Björn
+Nákvæmlega. Þið skiljið þetta ef þið gefið ykkur tíma.
+@t040 | tölva | hljomskalagardur | Lúgan við skálann
+Viðtakandi
+Sigrún. Dagur 6209. Enn bankað við komu. Við afhendingu skal bíða þar til bankað er á móti.
+---
+Hljóðskrá
+Fyrsta árið kom svar eftir þrjár sekúndur. Síðasta svarið frá manni var beðið með í ellefu mínútur.
+---
+Viðhald
+Vindur leikur nú um handfangið. Svar berst reglulega úr vestri.
+@v001 | veggur | hlemmur | 
+MOSFELLSBÆR fer ekki lengra upp.
+@v002 | veggur | hlemmur | 
+Árni, við erum enn með tærnar þínar.
+@v003 | veggur | hlemmur | 
+Ekki hrista út um gluggann. Það er pottur niðri.
+@v004 | veggur | hlemmur | 
+Kiddi svaf hér. Kiddi skrifaði þetta líka.
+@v005 | veggur | grettisgata | 
+Ef kerran grætur er það fremra hjólið.
+@v006 | veggur | grettisgata | 
+26 var hérna megin áður.
+@v007 | veggur | grettisgata | 
+Ég borðaði við strikið í dag. Sigrún.
+@v008 | veggur | grettisgata | 
+Ari, hún slær líka fjögur á nóttunni.
+@v009 | veggur | sundhollin | 
+Hopp bannað meðan flutt er inn.
+@v010 | veggur | sundhollin | 
+Hér náði ég fyrst niður. Svo fór vatnið.
+@v011 | veggur | sundhollin | 
+Ebba klárar gönguna á morgun. Ekki sópa.
+@v012 | veggur | sundhollin | 
+Það sést upp um brettið neðan frá.
+@v013 | veggur | kjarvalsstadir | 
+Grána bítur bara í það sem þú réttir henni.
+@v014 | veggur | kjarvalsstadir | 
+HRAUN er ekki nafnið á hestinum.
+@v015 | veggur | klambratun | 
+Ég taldi líka þessa í pollinum.
+@v016 | veggur | klambratun | 
+Týra. Ef þú lest þetta komdu þá heim.
+@v017 | veggur | hateigskirkja | 
+Hér var Raggi grænn upp að olnboga.
+@v018 | veggur | hateigskirkja | 
+Eggin upp. Hænurnar mega nota stigann.
+@v019 | veggur | hlidar | 
+Mamma, ég fór upp um eina hæð.
+@v020 | veggur | hlidar | 
+Hér fyrir ofan er líka kjallari núna.
+@v021 | veggur | kjallari_austur | 
+Þetta hné snýr rétt ef maður liggur.
+@v022 | veggur | kjallari_vestur | 
+Ég ætla sjálf heim í dag. Sigga.
+@v023 | veggur | skolavordustigur | 
+GÍSLI ↑
+@v024 | veggur | skolavordustigur | 
+GÍSLI ↓
+@v025 | veggur | laugavegur | 
+Gísli er inni að þvo sér um hægri höndina.
+@v026 | veggur | hallgrimskirkja | 
+Tvö upp. Tvö niður. Gísli á þrjú inni.
+@v027 | veggur | hallgrimskirkja | 
+Það heyrist í ykkur niðri á Frakkastíg.
+@v028 | veggur | thjodleikhusid | 
+Ásgeir, bíddu aðeins með ljósið.
+@v029 | veggur | thjodleikhusid | 
+Ég er enn í þessu hlutverki. Ekki mála.
+@v030 | veggur | thjodleikhusid | 
+Ekki draga upp. Hulda er með súpu.
+@v031 | veggur | skuggahverfi | 
+Tvö kipp. Það er ekki vindur.
+@v032 | veggur | skuggahverfi | 
+Þú ert með þurrt á bakinu, Siggi.
+@v033 | veggur | saebraut | 
+Skórnir fóru heim á undan mér.
+@v034 | veggur | saebraut | 
+Má ég fá hinn ef ég geng til baka?
+@v035 | veggur | solfarid | 
+Fjölnir fór hér um þurrum fótum þrisvar.
+@v036 | veggur | solfarid | 
+Þetta er minn öngull. Fiskinn máttu taka.
+@v037 | veggur | hofdi | 
+Orðabókin nær alveg undir ef þú flettir að P.
+@v038 | veggur | hofdi | 
+Fjórði diskurinn stóð óhreyfður.
+@v039 | veggur | hofdatorg | 
+Mér var lofað herbergi með vegg.
+@v040 | veggur | hofdatorg | 
+Verð komin á undan ykkur upp. Mamma.
+@v041 | veggur | hofdatorg | 
+Dóri, hættu að mæla okkur í skónum.
+@v042 | veggur | hofdatorg | 
+Vindurinn á skóna sem detta.
+@v043 | veggur | harpa | 
+Það er sjór bak við næstu rúðu líka.
+@v044 | veggur | harpa | 
+Moli tók mat með sér niður.
+@v045 | veggur | harpa | 
+Áður en þú skerð skaltu gá hvorum megin þú ert.
+@v046 | veggur | gamla_hofnin | 
+Jói, það eru smellur á þessum.
+@v047 | veggur | gamla_hofnin | 
+Ófært síðan einhver tók buxurnar.
+@v048 | veggur | gamla_hofnin | 
+Tóti og     4. nóv. Ég man nafnið.
+@v049 | veggur | kolaportid | 
+Þér standið á frakkanum mínum.
+@v050 | veggur | kolaportid | 
+Eitt kíló á morgun ef þið bíðið.
+@v051 | veggur | kolaportid | 
+Óskar les þetta seinna.
+@v052 | veggur | arnarholl | 
+Hann snýr sér ekki einu sinni í roki.
+@v053 | veggur | arnarholl | 
+Sést heim. Ef maður veit hvar.
+@v054 | veggur | laekjartorg | 
+Hafnarfjörður seinkar um eitt barn.
+@v055 | veggur | laekjartorg | 
+Barn sótt. Vél ósótt.
+@v056 | veggur | austurvollur | 
+Ég á þriðju röð að styttu.
+@v057 | veggur | austurvollur | 
+Þeir slepptu mér áður en fór að spretta.
+@v058 | veggur | althingi | 
+Það vantar einn mann á allar myndirnar.
+@v059 | veggur | domkirkjan | 
+Ég heyri þig ágætlega á næsta bekk.
+@v060 | veggur | domkirkjan | 
+Anna. Hægt að bæta við hér.
+@v061 | veggur | radhusid | 
+Fara Kjöl. Ekki stíga í Þingvallavatn.
+@v062 | veggur | tjornin | 
+Brauðið eltir þig.
+@v063 | veggur | tjornin | 
+Það er hringur inni í þessari rauðu.
+@v064 | veggur | hljomskalagardur | 
+Hver bankar þegar lognið er?
+@v065 | veggur | landakot | 
+Við snúum honum svo hann sjái sjóinn alla leið.
+@v066 | veggur | landakot | 
+Edda kom hingað 4/11. Ég þvoði á henni hárið.
+@v067 | veggur | landakot | 
+Þetta er mín ermi í staðinn fyrir tusku.
+@v068 | veggur | thjodarbokhladan | 
+Veðrið er úti í kassa.
+@v069 | veggur | thjodminjasafnid | 
+Amma komst hér inn án þess að beygja sig.
+@v070 | veggur | hi | 
+Síðasta glæran gleymdist aftur í.
+@v071 | veggur | saga | 
+Setjið sokkana á ofninn ef þeir hreyfast.
+@v072 | veggur | saga | 
+Folaldið fór niður í apríl.
+@v073 | veggur | norraena_husid | 
+Það er laugardagur hérna inni.
+@v074 | veggur | landspitali | 
+Gummi, réttu af þegar þú sérð hitt eyrað.
+@v075 | veggur | bsi | 
+17 er númerið á pabba mínum.
+@v076 | veggur | bsi | 
+Hringið þegar barnið er komið inn.
+@v077 | veggur | loftleidir | 
+Það er einhver niðri sem bankar á móti.
+@v078 | veggur | loftleidir | 
+Ég á kaffið í fjórðu frá hurðinni sem var.
+@v079 | veggur | gigur | 
+Hér tók við hvíta strikið.
+@v080 | veggur | gigur | 
+Við leituðum út að valtara báðum megin.
+@v081 | veggur | oskjuhlid | 
+Taktu í tréð. Ég tálgaði þetta handa þér.
+@v082 | veggur | perlan | 
+Ég átti borð við sjóinn þegar ég kom.
+@v083 | veggur | hr | 
+Kaffið er búið að fara fram hjá sex sinnum.
+@v084 | veggur | nautholsvik | 
+Þetta er heitara síðan þú stóðst upp.
+@v085 | veggur | kringlan | 
+Binni, ég ætla að beygja mig á morgun.
+@v086 | veggur | kringlan | 
+Hné máluð í gær. Setjist á rassinn.
+@v087 | veggur | hus_verslunarinnar | 
+Togið að ykkur. Já, innan frá.
+@v088 | veggur | borgarleikhusid | 
+Kýrin fer í gegnum ef hún fer í tvennu lagi.
+@v089 | veggur | utvarpshusid | 
+Ég er í baði. Þið eruð í loftinu.
+@v090 | veggur | utvarpshusid | 
+Heyrum í ykkur á Akureyri. Heyrið þið í okkur?
+@s001 | skilti | hlemmur | Skiptistöðin óskar eftir vogarmanni
+Þarf að kunna að draga frá án þess að líta niður. Sýnikennsla fer fram þegar bændur koma á föstudögum. Þeir vita ekki af henni.
+@s002 | skilti | hlemmur | Svefnvagninn
+Ein nótt miðast við að lagst sé fyrir einu sinni. Næturgestir eru beðnir að hafa erindi sitt við salernið stutt svo það þurfi ekki að búa um á milli. Vala.
+@s003 | skilti | grettisgata | Íbúafundur við vesturgám
+Til umræðu hvort færa þurfi hliðið aftur. Nýja fjölskyldan er beðin að mæta öll í einu svo hægt sé að mæla fyrir henni.
+@s004 | skilti | sundhollin | Til þeirra sem ætla af háa brettinu
+Hringið áður en þið stokkið. Bíðið eftir svarhringingu. Síðasta bjalla kvöldsins er ætluð stúlku sem þarf að snúa sér við í rúminu undir brettinu.
+@s005 | skilti | kjarvalsstadir | Skipt á heyi og myndum
+Óskum eftir mynd af auðri jörð, helst brúnni. Í skiptum fæst heill baggi og mynd af manni með hvítan poka. Samþykki hryssu áskilið.
+@s006 | skilti | klambratun | Mæling við hestastein
+Ekki setja Kubbinn ofan í fötuna. Gráa merin telur smellinn merki um að komið sé í hús og neitar að fara lengra þann daginn.
+@s007 | skilti | hateigskirkja | Litun á þriðjudögum
+Ábyrgð veitt á að flíkin verði græn á þriðjudegi. Ekki verður tekið við athugasemdum um það sem kann að koma í ljós á miðvikudegi.
+@s008 | skilti | hallgrimskirkja | Til íbúa við Frakkastíg
+Á sunnudaginn klukkan tvö verður farið niður á lægsta tón. Setjið þungt á lokin hjá ykkur. Hulda sækir eftir messu það sem kann að koma upp.
+@s009 | skilti | thjodleikhusid | Mann vantar til að hneggja
+Ráðið til þriggja kvölda. Sá sem kom í gær og sló frá sér er beðinn að koma aftur. Við höfum fengið annan mann til að halda á kertinu.
+@s010 | skilti | skuggahverfi | Þvottatímar
+Þvottur hengdur út til fjögur. Eftir það er aðeins heimilt að taka inn annað hvert lak. Athugið að sá sem sendir ykkur skilaboð getur verið klæddur eins og lak.
+@s011 | skilti | hofdatorg | Móttaka gesta
+Skór eru geymdir í sjö daga eftir að eigandi fer. Hafi eigandi ekki farið er velkomið að láta víkka skóna meðan á dvöl stendur. Leður tekið upp í.
+@s012 | skilti | saebraut | Farið yfir í hópum
+Við tökum sultu upp í nema af sólberjum. Börn án skófatnaðar fylgi sama fullorðna fólki báðar leiðir. Sigurður Bragi, sá í vesturglugganum.
+@s013 | skilti | gamla_hofnin | Auglýst eftir manni á sjó
+Má vanta hvora hönd sem er. Við röðum eftir að séð verður hverjir sækja um. Báðar hendur reiknast eitt pláss eins og áður.
+@s014 | skilti | kolaportid | Vaktaskipti við vog
+Sá sem tekur við sjái um að ganga í frakkanum á meðan. Hægt er að stytta ermarnar án þess að raska vigtun.
+@s015 | skilti | harpa | Þeir sem kafa
+Ekki gefa Mola fisk í vatni. Hann telur það vera kvikt og í ykkar þjónustu og byrjar þá að innheimta af því fyrir okkar hönd.
+@s016 | skilti | landakot | Pantanir í brim
+Þeir sem vilja fara niður að sjó í brimi skrifi hér. Lista yfir þá sem vilja bara heyra í honum er að finna við gluggann á efri gangi.
+@s017 | skilti | landakot | Viðgerðir hjá Öddu
+Fætur verða mátaðir í brekku á meðan þurrt er. Munið eftir að hafa með ykkur skó. Á dögum með hálku er eitt verð á báðum hnjám.
+@s018 | skilti | thjodarbokhladan | Lestrarfélag í stofnun
+Mæting að kvöldlagi þegar Lárus fer í loftið. Lesið eitt orð í einu og endurtekið ef menn vilja. Ekki er ætlast til að fólk ljúki bókinni heima.
+@s019 | skilti | saga | Okkur vantar hrífur
+Tólf hrífur eru hér á vegg og svo þarf að vera áfram. Látið vita á Kjarvalsstöðum ef þið sjáið fjórtándu. Við vitum hvar sú þrettánda er.
+@s020 | skilti | bsi | Klyfjaflutningar til austurs
+Takið af bögglinum það sem ekki má blotna, brotna eða beygjast. Réttið Dís það sérstaklega. Það fer undir kápuna ef það kemst fyrir.
+@s021 | skilti | perlan | Kartöflur sem greiðsla
+Sjóðið ekki kartöflurnar í vatninu sem þið ætlið að greiða með þeim fyrir. Svo hefur komið fyrir að við höfum þurft að taka við sama vatninu aftur.
+@s022 | skilti | kringlan | Innheimta og mátun
+Standið utan við hvítu röndina þar til báðir fætur eru komnir á starfsmann. Kvartanir um framkomu annars fótarins berist smiðju fyrir klukkan ellefu.
+@s023 | skilti | hus_verslunarinnar | Heimsóknir í hádegi
+Hafið meðferðis afrit af öllu sem leggja á fram. Fólk sem mætir með frumrit er beðið að gera ráð fyrir að það geti þurft að gista.
+@s024 | skilti | borgarleikhusid | Hurðum skilað
+Þær sem koma með karm skulu merktar sama nafni og karmurinn. Við eigum nóg af hurðum sem hægt er að loka en fáar sem hægt er að loka á eftir sér.
+@s025 | skilti | utvarpshusid | Kveðjur til sjómanna
+Fyrstu tvö nöfnin fylgja. Séu fleiri en tveir með sama nafni lesum við það tvisvar og biðjum þá að skipta með sér kveðjunni. Veður fylgir meðan til er.

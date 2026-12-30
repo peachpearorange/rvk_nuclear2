@@ -1,0 +1,280 @@
+raider_sja | Sjáðu hvað er að labba í skónum mínum.
+raider_sja | Heyrðu, þú við niðurfallið. Stígðu aðeins frá.
+raider_sja | Fugl undir þriðju svölum. Með poka.
+raider_sja | Þarna fór húfan aftur fram hjá.
+raider_sja | Það er manneskja á bak við þetta allt saman.
+raider_sja | Siggi, hvað ertu lengi að klæða þig í hina lúffuna?
+raider_sja | Farðu fyrir hornið. Ég sé um þetta horn.
+raider_sja | Hvað er í töskunni sem þú heldur svona fast í?
+raider_sja | Stattu í gula ferningnum meðan ég kem niður.
+raider_sja | Ertu með leyfi fyrir báðum skónum?
+raider_sja | Það hringlar í þessu alla leið upp til okkar.
+raider_sja | Þið á sjöttu, lítið beint niður.
+raider_sja | Bíddu, ég þarf að sjá hvort ég þekki fólk.
+raider_sja | Einhver á ferð í mínu laki!
+raider_bardagi | Æ, helvítið. Þetta var minn gluggi.
+raider_bardagi | Ekki í reipið, ég er á því!
+raider_bardagi | Skoðið í gegnum gatið sem ég var að gera.
+raider_bardagi | Hlífðu skónum ef þú getur.
+raider_bardagi | Hver lét þetta barn fá flautu?
+raider_bardagi | Ég þarf að skipta um hönd. Taktu við.
+raider_bardagi | Það skvettist alla leið hingað!
+raider_bardagi | Hafðu hausinn niðri, ég stend á þér.
+raider_bardagi | Dragðu upp. Ég er með fótinn í!
+raider_bardagi | Ég ætla að skjóta út um þinn glugga.
+raider_bardagi | Komdu þér frá. Nú er ég loksins með mið.
+raider_bardagi | Rektu þetta út úr skýlinu!
+raider_bardagi | Hver er að skjóta hjá mömmu?
+raider_bardagi | Nú fór síðasta góða rúðan.
+raider_missti | Ég sá tvær lappir. Eru þær hjá þér?
+raider_missti | Hættu að éta rétt á meðan.
+raider_missti | Hvernig týnir maður gulu?
+raider_missti | Er hægt að fara í gegn þarna núna?
+raider_missti | Það var andað hérna rétt áðan.
+raider_missti | Hver ykkar var að loka hurð?
+raider_missti | Ég sé bara skóna. Það er enginn í þeim.
+raider_missti | Skoðaðu aftur undir vagninum.
+raider_missti | Síðast var hár á bak við staurinn.
+raider_missti | Má ég fá algert hljóð á þessari hæð?
+raider_missti | Ef það ert þú sem ert að skríða segðu þá já.
+raider_missti | Fylgdu blautu förunum þar til þú blotnar sjálfur.
+raider_missti | Þetta var skugginn af mér. Hvar er hinn?
+raider_missti | Ég heyri ennþá í töskunni.
+raider_flyr | Láttu mig fá skóna mína. Ég fer.
+raider_flyr | Ekki draga upp stigann strax!
+raider_flyr | Ég á eftir að sækja dót en það má bíða.
+raider_flyr | Ég skal alveg vera á jarðhæð.
+raider_flyr | Farið þið bara með þetta í sólina sjálf.
+raider_flyr | Má ég hlaupa hinum megin við þig?
+raider_flyr | Það er losnað um hnútinn minn!
+raider_flyr | Ég fer og segi þeim að við getum þetta ekki.
+raider_flyr | Ég var bara að halda í.
+raider_flyr | Niður með mig, Dóri. Á hvaða hæð sem er.
+raider_flyr | Ég borga fyrir rúðuna á föstudaginn!
+raider_flyr | Þú mátt eiga það sem er í hinum vasanum líka.
+raider_flyr | Hérna. Báðir skór. Ég er farin á sokkunum.
+raider_flyr | Segðu mömmu að ég sé á leiðinni.
+bryn_sja | Hver á hestinn? Ég sé hver situr á honum.
+bryn_sja | Tærnar teljast með þegar farið er yfir röndina.
+bryn_sja | Haltu á þér höndunum meðan ég stilli mig.
+bryn_sja | Eitt andartak. Ég sé þig bara vinstra megin.
+bryn_sja | Leggðu frá þér þann enda sem snýr að mér.
+bryn_sja | Innheimta. Er einhver hér sem svarar fyrir þig?
+bryn_sja | Ertu á blaði hjá okkur eða ertu að koma nýtt inn?
+bryn_sja | Binni, er þetta sama manneskjan á báðum skjám?
+bryn_sja | Ég er að reyna að sjá á þér nafnið.
+bryn_sja | Það vantar ábyrgðarmann með þessu öllu.
+bryn_sja | Á ég að fara að standa upp?
+bryn_sja | Nei, þú kemst ekki á milli þó ég gleypi magann.
+bryn_sja | Ég spyr aftur þegar hún hættir að blása.
+bryn_sja | Stígðu frá. Ég ætla að setja niður fótinn.
+bryn_bardagi | Binni! Hún er farin að beygja sig aftur!
+bryn_bardagi | Dragðu mig upp á hinu hnénu!
+bryn_bardagi | Það er farið að renna inn um hjálminn.
+bryn_bardagi | Stígðu á þetta áður en það skríður undir mig!
+bryn_bardagi | Ég kemst ekki í lægri stillingu.
+bryn_bardagi | Ekki taka af honum hjálminn. Ég þekki konuna hans.
+bryn_bardagi | Það stendur einhver á leiðslunni minni!
+bryn_bardagi | Hver er með lykilinn að öxlinni?
+bryn_bardagi | Haltu við vegginn, ég þarf að snúa mér!
+bryn_bardagi | Skjóttu á meðan ég get haldið þessu opnu.
+bryn_bardagi | Það er gat á mér. Á mér sjálfum!
+bryn_bardagi | Hægri fótur á leið aftur á bak!
+bryn_bardagi | Sæktu smið áður en ég kólna í þessu!
+bryn_bardagi | Skrifið skotin á mig. Ég geri upp í kvöld.
+ibui_dag | Hún bar í nótt. Þau fyrir austan vita hvaða.
+ibui_dag | Það er búið að setja upp kaffi á fjórða vagni.
+ibui_dag | Ef þú mætir honum segðu að ég hafi leitað.
+ibui_dag | Hann étur skinnin líka ef þú snýrð þeim við.
+ibui_dag | Ég þekki þennan hnapp. Hver átti peysuna?
+ibui_dag | Fyrir hádegi er hægt að sjá í gegn hérna.
+ibui_dag | Ekki ausa úr miðjunni. Ég er að leita að hring.
+ibui_dag | Ég hélt það væri kominn fimmtudagur aftur.
+ibui_dag | Það er verið að nefna fólk á lífi í útvarpinu.
+ibui_dag | Ég sá eina kartöflu standa upp úr í morgun.
+ibui_dag | Farðu nær veggnum. Þá nær sólin á okkur bæði.
+ibui_dag | Það kom einhver með rúðu handa okkur.
+ibui_dag | Þeir fara til baka með tóma kassana klukkan þrjú.
+ibui_dag | Hún er þæg. Það er ég sem bít.
+ibui_nott | Farðu hinu megin. Það ískrar svo hjá pabba.
+ibui_nott | Ég sé í tærnar á þér undir hurðinni.
+ibui_nott | Það er ennþá heitt í einni skálinni.
+ibui_nott | Sofðu við vegginn ef þú þarft að liggja á hlið.
+ibui_nott | Ertu að koma að vekja mig eða má ég halda áfram?
+ibui_nott | Hann hrýtur svona í báðar áttir.
+ibui_nott | Ég er að bíða eftir að draumurinn líði hjá.
+ibui_nott | Ef þú kveikir sér hann okkur úr turninum.
+ibui_nott | Bíddu með að setjast. Ég er undir þessu.
+ibui_nott | Klukkan slær ekki lengur. Ég tók úr henni skeiðina.
+ibui_nott | Við megum hafa lágt í sögunni þangað til hann sofnar.
+ibui_nott | Það vantar einn til að halda á luktinni.
+ibui_nott | Ég hélt að dagurinn væri að koma. Þetta varstu þú.
+ibui_nott | Næturvaktin fær skorpuna. Skildu hana eftir.
+ibui_regn | Nú get ég þvegið hina hliðina líka.
+ibui_regn | Helltu úr húfunni áður en þú lítur niður.
+ibui_regn | Það er farið að rigna upp í rúm.
+ibui_regn | Hver var með síðustu þurru eldspýtuna?
+ibui_regn | Við höfum þetta opið. Það lekur minna þannig.
+ibui_regn | Það er óþarfi að hengja út fiskinn í þessu.
+ibui_regn | Ég ætla að vera í henni þangað til styttir upp inni.
+ibui_regn | Farðu undan stútnum, ég er að safna þessu.
+ibui_regn | Nú sést hvar þeir spörðu tjöruna.
+ibui_regn | Það skolar verðið af öllum kössunum.
+ibui_regn | Ég var að enda við að fylla á tunnuna sjálf.
+ibui_regn | Hann blotnar ekki fyrr en hann sest.
+ibui_regn | Þú heyrir hvar gatið er ef þú lokar augunum.
+ibui_regn | Sjáðu. Hún stendur enn undir þakinu sem var.
+ibui_geisli | Er þetta í mínum vasa eða þínum?
+ibui_geisli | Það heyrist hraðar þegar þú réttir fram höndina.
+ibui_geisli | Skildu leðjuna eftir fyrir utan hjá mér.
+ibui_geisli | Ég fór þessa leið í gær og þá þagði hann.
+ibui_geisli | Láttu mig sjá undir sólann á þér.
+ibui_geisli | Eitt í einu. Ég þarf að vita hvaða kartafla þetta er.
+ibui_geisli | Farðu upp á steininn. Þar hætti í mínum.
+ibui_geisli | Hann tifar þó ég haldi honum svona langt frá.
+ibui_geisli | Við vorum búin að merkja þennan poll.
+ibui_geisli | Það þarf að fara aftur yfir það sem kom með hestunum.
+ibui_geisli | Hver setti heita járnið hjá brauðinu?
+ibui_geisli | Ég var að vona að þetta væri úrið hans Ara.
+ibui_geisli | Úr hvaða enda á skurðinum sóttirðu þetta?
+ibui_geisli | Ég tek ekkert fyrir að mæla í annað sinn.
+ibui_hraeddur | Dragðu ekki frá, hann sér inn!
+ibui_hraeddur | Eru öll komin úr vagninum?
+ibui_hraeddur | Láttu mig hafa barnið. Þú opnar.
+ibui_hraeddur | Hann er enn að hreyfa sig þarna undir.
+ibui_hraeddur | Hvar er hurðin sem var hérna í gær?
+ibui_hraeddur | Ég næ ekki að losa mig úr svuntunni!
+ibui_hraeddur | Bíddu, hún heyrir ekki þegar þú kallar!
+ibui_hraeddur | Það er enginn að halda við hinum megin.
+ibui_hraeddur | Má ég fara með þér út?
+ibui_hraeddur | Ég finn ekki hendina á henni.
+ibui_hraeddur | Sáu þau okkur koma inn?
+ibui_hraeddur | Hann á ekkert með að koma upp á þessa hæð.
+ibui_hraeddur | Það er enn ljós í glugganum hjá strákunum!
+ibui_hraeddur | Ég kemst ef þú tekur pokann fyrst.
+vélmenni_dag | Takið eftir. Það gleymdist maður á planinu.
+vélmenni_dag | Ég ætlaði að brjóta þennan saman síðast.
+vélmenni_dag | Þú mátt fara yfir. Ég er að bíða eftir gráa jeppanum.
+vélmenni_dag | Má ég spyrja hvað barninu fylgja margar töskur?
+vélmenni_dag | Nú sleppi ég. Sjáðu hvað ég stend vel.
+vélmenni_dag | Hann segist vera farinn. Á ég að gefa honum samband?
+vélmenni_dag | Mánudagsmjólkin. Ég kom í gær með þessa í dag.
+vélmenni_dag | Fjaran reiknast ekki í fríinu mínu.
+vélmenni_dag | Þú áttir að láta vita af þér. Ég er með fisk.
+vélmenni_dag | Ég finn af þér búðarlykt.
+vélmenni_dag | Ég er að reyna að ná sama broti á báða sokkana.
+vélmenni_dag | Hér á að koma lína þegar þú ferð.
+vélmenni_dag | Þið drekkið töluvert minna síðan húsið fór.
+vélmenni_dag | Var það þú sem baðst um að láta ekki svara?
+vélmenni_bardagi | Ég innsigla fyrst og svo getum við talað.
+vélmenni_bardagi | Hvar viltu að ég skilji við þig?
+vélmenni_bardagi | Vinstri fótur síðast. Nú ætlum við að reyna hinn.
+vélmenni_bardagi | Gerið svo vel að standa utan við eigin útlínur.
+vélmenni_bardagi | Þessu símtali verður nú slitið í miðju orði.
+vélmenni_bardagi | Viðbótargjald vegna beygju á skurðlínu.
+vélmenni_bardagi | Ekki grípa um heitu plötuna meðan ég loka.
+vélmenni_bardagi | Ertu með heimild fyrir öllu þessu blóði?
+vélmenni_bardagi | Ég kalla til lögreglu um leið og ég sleppi takinu.
+vélmenni_bardagi | Leiðrétting. Tveir farþegar úr sama jakka.
+vélmenni_bardagi | Þetta fer í suðu hvort sem þér líkar betur eða verr.
+vélmenni_bardagi | Ég er að losa það sem stendur út undan bátnum.
+vélmenni_bardagi | Bíðið við strikið þangað til ég fer yfir ykkur.
+vélmenni_bardagi | Von er á höggi milli tvö og þrjú. Klukkan er tvö.
+félagi_leidist | Á ég að taka þetta í sundur meðan við bíðum?
+félagi_leidist | Ég sé í bakið á sama manninum í þriðja sinn.
+félagi_leidist | Við gætum sest þarna ef við færðum hann.
+félagi_leidist | Ég er að byrja að kunna þetta skilti utan að.
+félagi_leidist | Þetta er nú orðið býsna langt korter.
+félagi_leidist | Týra er búin að grafa upp það sem hún faldi áðan.
+félagi_leidist | Hann er farinn að þekkja mig í glugganum.
+félagi_leidist | Ég ætla að skipta um fót undir mér.
+félagi_leidist | Hvað vorum við að fara að gera á undan þessu?
+félagi_leidist | Er hléið búið eða var það að byrja?
+félagi_leidist | Ég er með spil ef þú kannt eitthvað fyrir tvo.
+félagi_leidist | Það var þurrt þegar við stoppuðum hér.
+félagi_leidist | Ef þetta er vakt vil ég vita hvenær ég fæ útborgað.
+félagi_leidist | Ég þarf að fara aðeins frá ef við ætlum að vera kyrr.
+félagi_hætta | Það er hreyfing á bak við hreyfinguna.
+félagi_hætta | Ekki taka næsta skref. Sjáðu vírinn.
+félagi_hætta | Við erum með mann á þakinu yfir okkur.
+félagi_hætta | Haltu þig mín megin við staurinn.
+félagi_hætta | Þarna fór öryggið af hjá einhverjum.
+félagi_hætta | Hundurinn vill ekki lengra.
+félagi_hætta | Sérðu hvernig skórnir snúa allir í sömu átt?
+félagi_hætta | Þú þarft að koma frá glugganum núna.
+félagi_hætta | Ég varð var við ljós undir bílnum.
+félagi_hætta | Þetta væl kom hinum megin frá áðan.
+félagi_hætta | Það er einhver að bíða eftir að við beygjum.
+félagi_hætta | Við verðum að komast upp af þessu gólfi.
+félagi_hætta | Hættu að lýsa á mig. Lýstu á hann.
+félagi_hætta | Ef ég leggst niður skaltu gera það líka.
+félagi_dót | Það er enn skrúfa í hinum endanum.
+félagi_dót | Áttu pláss fyrir vinstra stígvél?
+félagi_dót | Þarna er heilt glas innan í brotnu glasi.
+félagi_dót | Þetta gæti gengið á bekkinn hjá Finni.
+félagi_dót | Lofaðu mér að lesa á lokið áður en þú opnar.
+félagi_dót | Við fáum heitan mat fyrir þessa einu kúlu.
+félagi_dót | Dragðu frá neðstu skúffuna líka.
+félagi_dót | Það er farið að renna úr pokanum þínum.
+félagi_dót | Má ég halda á þessu þar til það kólnar?
+félagi_dót | Í þessu er kopar alveg út í klóna.
+félagi_dót | Hérna er hitt sem við áttum ekkert við.
+félagi_dót | Prófaðu að hrista. Ég held það sé eitthvað inni í.
+félagi_dót | Þetta er of heillegt til að selja Sollu.
+félagi_dót | Taktu miða líka. Þau spyrja alltaf hvaðan.
+sölu | Þetta er verð á parinu. Þú ert með tvo vinstri.
+sölu | Má bjóða þér að sjá hvað er undir góðu kartöflunum?
+sölu | Ég á líka ódýrara ef þú ætlar að gefa það.
+sölu | Ef þú átt fimmkall get ég skipt þessu fyrir þig.
+sölu | Það fylgir bílnum það sem enn er fast við lykilinn.
+sölu | Ég gef ekkert fyrir vatnið í ullinni.
+sölu | Þetta er sama verð og í gær. Það var ég í gær líka.
+sölu | Keyptu það áður en hann kemur og sækir afganginn.
+sölu | Það er alveg hægt að máta ef þú átt sokka.
+sölu | Krukkan er meira virði en sultan núorðið.
+sölu | Færðu þig aðeins. Ég er að selja kassann.
+sölu | Ég skal telja aftur ef þú heldur á peningunum.
+sölu | Það þarf bara að þvo úr þessu eitt nafn.
+sölu | Ef þú finnur hinn helminginn kaupi ég báða.
+blótar | Andskotans járnhelvíti.
+blótar | Æ, farðu nú í rassgat með þessa fötu.
+blótar | Hver skrúfaði fyrir heita vatnið, djöfullinn sjálfur?
+blótar | Helvíti á hann langt eftir að detta.
+blótar | Það má nú skíta á þennan rennilás.
+blótar | Æ, fjandinn. Ég sleikti af mér vitlausan putta.
+blótar | Gat ég ekki drullast til að taka með mér lykilinn?
+blótar | Bölvuð bévítans hlandfor.
+blótar | Nú er þetta fast ofan í mér, helvítið á því.
+blótar | Hvað í fjáranum á ég að gera við þrjú hné?
+blótar | Fjandinn hafi það, ég var með tönn þarna.
+blótar | Þú mátt eiga þetta bölvað rusl.
+blótar | Asskoti er þetta leiðinleg leið til að blotna.
+blótar | Æ, éttu skít. Ég var að enda við að sópa.
+deyjandi | Það þarf að loka hjá hestunum.
+deyjandi | Ég er ekki með hitt augað opið. Er það?
+deyjandi | Geturðu tekið mig af hendinni á mér?
+deyjandi | Ekki láta hana koma alveg hingað.
+deyjandi | Ég sé neðan á borðið núna.
+deyjandi | Þetta er ekki peysan mín.
+deyjandi | Settu tennurnar í vasann á mér.
+deyjandi | Það var búið að borga fyrir mig.
+deyjandi | Bíddu aðeins með að fara í skóna.
+deyjandi | Ég ætla bara að liggja á þessari hlið.
+deyjandi | Heyrirðu nokkuð í mér ennþá?
+deyjandi | Segðu að ég hafi náð heim að húsinu.
+deyjandi | Þarna er hann. Undir bekknum.
+deyjandi | Ég er með lykilinn í munninum.
+hneyksli | Ég var með þetta í hendinni!
+hneyksli | Þú ert að skera í mann sem ég þekki.
+hneyksli | Leggðu þetta aftur á sama stað. Ég sá alveg til þín.
+hneyksli | Það átti að bera hann heim í heilu lagi.
+hneyksli | Taktu höndina upp úr vasanum á mér.
+hneyksli | Þú getur ekki sett hann í pottinn hjá okkur!
+hneyksli | Ætlarðu að láta mig kaupa þetta af þér aftur?
+hneyksli | Guð minn góður, þú ert að tyggja.
+hneyksli | Það er barn að horfa á þig út um lúguna.
+hneyksli | Ég veit hvað var mikið í kassanum.
+hneyksli | Láttu hnífinn frá þér. Hann er enn heitur!
+hneyksli | Það er nafnið mitt á botninum. Snúðu við.
+hneyksli | Þetta ætlaðirðu að gefa okkur í gær?
+hneyksli | Skilaðu þessu. Ég á eftir að jarða hann.

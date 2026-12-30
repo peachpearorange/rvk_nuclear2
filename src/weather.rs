@@ -22,11 +22,11 @@ impl Weather {
         let body = |dec: f32, ha: f32| { let y = lat.sin() * dec.sin() + lat.cos() * dec.cos() * ha.cos(); let x = -dec.cos() * ha.sin(); let s = lat.sin() * dec.cos() * ha.cos() - lat.cos() * dec.sin(); v3(x, y, s).norm() };
         let sun = body(dec, ha); let moon = body(-dec * 0.6 + 0.15, ha - 2.6 - day * 0.21); let c = self.cur.cloud; let el = sun.y; let day_ = sstep(-0.10, 0.12, el); let low = sstep(0.32, 0.02, el);
         let clear = sstep(0.93, 0.35, c); let up = sstep(-0.035, 0.05, el); let sunk = v3(1., lerp(0.955, 0.56, low), lerp(0.88, 0.26, low)) * (3.3 * up * lerp(1., 0.62, low) * clear);
-        let zc = v3(0.125, 0.27, 0.62) * lerp(0.72, 0.42, low); let hc = v3(0.52, 0.72, 0.98).lerp(v3(0.98, 0.62, 0.42), low * 0.75) * lerp(0.72, 0.48, low); let g = lerp(0.54, 0.34, sat(self.cur.rain)); let zo = v3(0.60, 0.67, 0.76) * g; let ho = v3(0.76, 0.83, 0.90) * g; let k = sstep(0.25, 0.92, c);
+        let zc = v3(0.125, 0.27, 0.62) * lerp(0.72, 0.42, low); let hc = v3(0.52, 0.72, 0.98).lerp(v3(0.98, 0.62, 0.42), low * 0.75) * lerp(0.72, 0.48, low); let g = lerp(0.54, 0.34, sat(self.cur.rain)); let zo = v3(0.66, 0.76, 0.90) * (g * 1.5); let ho = v3(0.80, 0.90, 1.0) * (g * 1.45); let k = sstep(0.25, 0.92, c);
         let nz = v3(0.0075, 0.0125, 0.027); let nh = v3(0.013, 0.021, 0.036); let mut zen = nz.lerp(zc.lerp(zo, k), day_); let mut hor = nh.lerp(hc.lerp(ho, k), day_);
         if self.cur.rad > 0.01 { let q = v3(0.62, 0.86, 0.38); let r = self.cur.rad; zen = zen.lerp(zen.mul(q) * 1.15, r); hor = hor.lerp(hor.mul(q) * 1.2, r) } if self.flash > 0. { let f = v3(0.8, 1., 0.6) * (self.flash * 1.6); zen += f; hor += f }
         let mk = sstep(-0.02, 0.12, moon.y) * (1. - day_) * clear; let gnd = (hor + sunk * (0.10 * el.max(0.))).mul(v3(0.24, 0.24, 0.225));
         let (sd, sc) = if up > 0.001 || moon.y < 0. { (if el > 0.03 { sun } else { v3(sun.x, 0.03, sun.z).norm() }, sunk) } else { (moon, v3(0.12, 0.17, 0.27) * mk) };
-        Env { sun: sd, sunc: sc, day: day_, zen, hor, gnd, fog: self.cur.fog, wet: self.wet, snow: self.lay, cloud: c, wind: self.wind(), night: 1. - day_, inside: v3(0.011, 0.012, 0.014) * (0.4 + 0.6 * day_), aurora: (1. - day_) * clear * sstep(0.1, 0.5, noise2(day * 3.1, 1.) + 0.45), cloudpos: self.cloudpos, moon, moonk: mk, snowline: 640. - day * 4. }
+        Env { sun: sd, sunc: sc, day: day_, zen, hor, gnd, fog: self.cur.fog, wet: self.wet, snow: self.lay, cloud: c, wind: self.wind(), night: 1. - day_, inside: v3(0.011, 0.012, 0.014) * (0.4 + 0.6 * day_), aurora: (1. - day_) * clear * sstep(0.1, 0.5, noise2(day * 3.1, 1.) + 0.45), cloudpos: self.cloudpos, moon, moonk: mk, snowline: sat(self.lay * 0.4 + day * 0.004) }
     }
 }

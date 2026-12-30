@@ -30,7 +30,7 @@ void main(){
   else if(cls==5||cls==6||cls==11){la=5;lb=4;w=smoothstep(.3,.6,n2*.6+n1*.4);ta=vec3(.8,.82,.7);}
   else if(cls==7){la=5;lb=6;w=.5*n2;ta=vec3(.5,.52,.48);}
   else if(cls==17){la=5;lb=26;w=smoothstep(.55,.75,n1*.5+n2*.5);ta=vec3(.55,.52,.5);tb=vec3(.4);} // scorched
-  if(path<.12){la=0;lb=5;w=smoothstep(.62,.78,n2*.6+n3*.25+n1*.25);ta=vec3(.88,.9,.92);}
+  if(path<.12){la=0;lb=5;w=smoothstep(.62,.78,n2*.6+n3*.25+n1*.25);ta=vec3(.54,.565,.60);}
   if(road<0.){la=3;lb=6;w=smoothstep(.68,.82,n2*.55+n1*.5);ta=vec3(1.);tb=vec3(.7);}
   if(rub>.12){float k=smoothstep(.12,.5,rub+n3*.25-.1);if(k>w||k>.5){lb=22;w=k;tb=vec3(1);}}
   vec2 ua=uw/SC[la],ub=uw/SC[lb];vec4 A=texture(tA,vec3(ua,la)),A2=texture(tA,vec3(ub,lb));vec4 nA=texture(tN,vec3(ua,la)),nB=texture(tN,vec3(ub,lb));
@@ -39,6 +39,7 @@ void main(){
   // paving slabs, kerb shade, road wear, tyre-dark lanes, cracks
   if(path<.12&&road>0.&&w<.6){vec2 s=uw/vec2(.6);s.x+=.5*floor(mod(s.y,2.));vec2 f=abs(fract(s)-.5);float j=smoothstep(.485,.47,max(f.x,f.y));col*=mix(.45,1.,j)*(.86+.28*h12(floor(s)));}
   if(road<0.){col*=.82+.3*vn(uw*.37);float cr=abs(vn(uw*.55)-.5)+abs(vn(uw*2.1)-.5)*.35;col*=mix(.32,1.,smoothstep(.0,.035,cr));col*=mix(.62,1.,smoothstep(0.,.55,-road));}
+  if(la==4)col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,mix(.62,.5,w))*vec3(.86,.93,.95);
   if(la!=3&&la!=0)col*=.75+.5*vn(uw*.05);
   alb=col*2.4;ao=nt.a;vec2 nn=(nt.rg*2.-1.)*(1.-smoothstep(60.,300.,dist)*.6);N=normalize(N+vec3(nn.x,0,nn.y)*1.1);
   float shore=(texture(tH,(vP.xz-vec2(-1900.,-1950.))/4096.).r);
@@ -48,7 +49,7 @@ void main(){
   if(m<32){
     vec2 uv=vUV/SC[m];vec4 A=texture(tA,vec3(uv,m)),nt=texture(tN,vec3(uv,m));
     if(m>=28&&m<=30){alpha=A.a;rough=.75;sss=.6;if(alpha<.42)discard;}else rough=A.a;
-    alb*=A.rgb*A.rgb*4.;ao=nt.a;metal=m==9?.35:m==8?.12:0.;
+    alb*=A.rgb*A.rgb*4.;if(m==7)alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.62);ao=nt.a;metal=m==9?.35:m==8?.12:0.;
     // tangent frame from derivatives
     vec2 d1=dFdx(vUV),d2=dFdy(vUV);vec3 q1=cross(dpy,N),q2=cross(N,dpx);vec3 T=q1*d1.x+q2*d2.x,Bt=q1*d1.y+q2*d2.y;float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-20));mat3 TB=mat3(T*iv,Bt*iv,N);
     vec2 nn=(nt.rg*2.-1.);vec3 Ng=N;N=normalize(TB*vec3(nn*1.15,1.));
@@ -65,6 +66,7 @@ void main(){
   else if(m==43){rough=.06;alb*=.3;alpha=.32;metal=0.;}
   else if(m==47){metal=1.;rough=.28;}
   else if(m==49){rough=.55;}
+  else if(m==51){rough=.22;sss=.4;}
   else if(m==44&&uO.w>.5){vec4 A=texture(tH,vUV),R=texture(tHR,vUV);alb=A.rgb*A.rgb;rough=clamp(A.a,.2,1.);ao=R.b;sss=R.a;
     vec4 po=texture(tN,vec3(vUV*22.,20));vec2 d1=dFdx(vUV),d2=dFdy(vUV);vec3 q1=cross(dpy,N),q2=cross(N,dpx);vec3 T=q1*d1.x+q2*d2.x,Bt=q1*d1.y+q2*d2.y;float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-20));
     vec2 k=(R.rg*2.-1.)*1.1+(po.rg*2.-1.)*.28*(1.-smoothstep(1.5,5.,dist));N=normalize(N-T*iv*k.x-Bt*iv*k.y);}

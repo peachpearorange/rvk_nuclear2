@@ -1,0 +1,54 @@
+litli	lítill sogskiptir	lítinn sogskipti	Liggur í lófanum. Koparstúturinn er jafnsver blettinum á lokinu.	hlemmur	skápur	
+stori	stór sogskiptir	stóran sogskipti	Solla hefur þjappað umbúðunum utan um stútinn með hamri.	gefið	persóna	
+leidarbok	leiðarbók Gumma	leiðarbók Gumma	Á kili stendur 17. Blaðsíðan með nóvember er næstum laus.	bsi	skápur	
+samningur	sjúkrasamningur	sjúkrasamning	Sjö brynjur. Flutningur án endurgjalds. Á bakhliðinni er pláss fyrir tvö nöfn.	gefið	persóna	
+talspjald	talspjald úr klefasíma	talspjald úr klefasíma	Spilar það sem Kubbur man. Í þögninni á milli atriða má heyra í Heiðu.	gefið	persóna	
+lesari	tvöfaldur lesari	tvöfaldan lesara	Tvær raufar og eitt grænt ljós. Guðný hefur merkt þær FYRR og LÍKA.	gefið	persóna	
+auga	myndauga	myndauga	Hægt að setja á Dúdda. Finnur er enn í spegilmyndinni á lokinu.	kjallari_vestur	hilla	
+blysvunta	blýsvunta	blýsvuntu	Framstykki. Tvær svuntur og ein regnkápa duga utan um eina manneskju.	landspitali	skápur	{+hlutur:blysvunta}
+lidi	tímaliði	tímaliða	Úr stigaklukkunni. Á bakinu hefur einhver skrifað hve lengi amma er á leið upp.	hallgrimskirkja	borð	
+spegill	skápaspegill	skápaspegill	Hann hékk á bak við silfurskeið svo sjá mætti á henni báðar hliðar.	thjodminjasafnid	skápur	
+haus	leshaus	leshaus	Ari teiknaði ör til að sýna í hvora áttina tíminn á að fara.	norraena_husid	borð	
+varahaus	varahlutur í veðurfax	varahlut í veðurfax	Leshaus af sömu gerð og sá í Norræna húsinu fylgir í brúnu umslagi.	hr	borð	{+hlutur:haus}
+styring	stýring Ara	stýringu Ara	Lítil skífa með öllum mánuðum ársins nema desember. Þar fer snúran inn.	gefið	persóna	
+ur	vaktarúr	vaktarúr	Stóra vísinum er ætlað að sýna næstu vaktaskipti. Sá litli stendur á fjórum.	gefið	persóna	
+hetta	sundhetta Vignis	sundhettu Vignis	Fimm umslög í gulum kolli. Saumurinn er að utanverðu og stingur í ennið.	sundhollin	skápur	{+hlutur:ellip*2,+hlutur:astap,+hlutur:valap,+hlutur:fimmta}
+ellip	umslag Ella	umslag Ella	Eins og hitt. Tvö saman eiga að fara í miðasölu.	gefið	persóna	
+astap	sending til Ástu	sendingu til Ástu	Hass í vaxpappír. Ásta hefur stimplað heimilisfangið tvisvar.	gefið	persóna	
+valap	sending til Völu	sendingu til Völu	Svefntöflur. Skrifað með bláu að það megi alls ekki vekja viðtakanda.	gefið	persóna	
+fimmta	ómerkt umslag	ómerkt umslag	Það er svart undir brotinu. Flipi til að ýta á með þumli.	gefið	persóna	
+apoki	poki Ástu	poka Ástu	Töflur undir tvöföldum stimpli. Ljós hringur eftir munna á hitabrúsa.	gefið	persóna	
+hpoki	poki Heiðu	poka Heiðu	Hvítur poki með kókaíni. Sami hringurinn og á hinum.	gefið	persóna	
+posthjol	pósthjól	pósthjól	Tvö há hjól með spjöldum milli teinanna svo heyrist í póstinum.	radhusid	gólf	
+plata	hitaplata Báru	hitaplötu Báru	Hér hefur verið brotið saman svo mikið lín að röndin kemur fram í brauði.	gefið	persóna	
+halft	hálft málspjald	hálft málspjald	Tvær litlar tennur eftir. Á límmiða stendur að stelpan fái að tala á eftir.	hr	skápur	
+as	grasvélarás	grasvélarás	Undan lítilli rauðri vél. Hin er græn og ásinn úr henni fylgir.	hlidar	gólf	{+hlutur:as}
+vettlingur	smalavettlingur	smalavettling	Rauð ull í lófanum og lykt af ánni sem var mörkuð í morgun.	hateigskirkja	hilla	
+feldur	feldur af fjörulambi	feld af fjörulambi	Blautur við skottið þó að búið sé að hengja hann upp á báða enda.	gefið	persóna	
+fleki	tréfleki	tréfleka	Þrjú búningsklefagólf bundin saman með beltum af baðsloppum.	nautholsvik	gólf	
+urtakari	úrtakari	úrtakara	Fyrir sjúkrabrynjur. Á handfanginu er teikning af skegglausum manni.	kringlan	skápur	
+fotur	brynjufótur	brynjufót	Hægri fótur Jóns. Rauða lakkið kemur í ljós á hverju skrefi.	gefið	persóna	
+skeifa	innheimtuskeifa	innheimtuskeifu	Þriðja frá enda. Málningin á henni passar við rispuna á hægri fætinum.	hus_verslunarinnar	hilla	
+hefti	söguhefti	söguhefti	Orð með fleiri en fjórum atkvæðum hafa verið klofin með blýanti.	gefið	persóna
+spotti	strengspotti	strengspotta	Jói hefur dregið mjúkan sokk yfir svera endann svo skröltið haldi ekki fyrir honum vöku.	gamla_hofnin	gólf	
+hnifur	hnífur Birtu	hníf Birtu	Á skaftinu stendur STOPP á hvolfi. Stafirnir gengu inn í gúmmíið.	gefið	persóna	
+lod	kílólóð	kílólóð	Úr efsta vagni. Grá hár og fiður í skrúfganginum.	hlemmur	borð	
+kippa	lyklakippa	lyklakippu	Það vantar allar tennurnar. Hringlið í þeim heyrist samt upp á sjöttu hæð.	saebraut	gólf	
+stoll	hjólastóll	hjólastóll	Grænn mosi innan á hjólunum. Nafn Irmu er málað á bakið.	gefið	persóna	
+motor	lyftumótor	lyftumótor	Lyftir vatni í Perlunni meðan hann er þar. Fjórar silfurskeiðar halda hlífinni fastri.	perlan	gólf	
+hjol	nöðruhjól	nöðruhjól	Framhjól af skellinöðru. Dóri vill helst losna við hitt líka.	hofdatorg	gólf	
+trissa	kirkjutrissa	kirkjutrissu	Úr bekk með tveimur götum. Neðri trissan kemur með þegar togað er í þá efri.	hateigskirkja	gólf	{+hlutur:trissa}
+sjonauki	sjónauki	sjónauka	Á ólina eru merkt nöfn fjalla í þeirri röð sem þau sjást af þakinu.	gefið	persóna	
+umsjon	málspjald úr Umsjón	málspjald úr Umsjón	Inni á því eru verð helstu vörutegunda og áminning um að fara ekki í hlé.	laekjartorg	skúffa	
+prufa	þulaprufa Lilju	þulaprufu Lilju	Lilja Dís les veðrið í eigin nafni. Í lokin spyr hún hvort þetta sé nóg.	gefið	persóna	
+hljod	hurð á bandi	hurð á bandi	Fjölnir fékk lánaða þrjá gangverði til að kanna hvort þeir kæmu. Þeir komu allir.	gefið	persóna	
+umslag	umslag Önnu	umslag Önnu	Þunnt og með glugga. Límið hefur haldið lengur en kirkjan sem það var keypt fyrir.	thjodminjasafnid	skúffa	
+hlif	fóðruð olnbogahlíf	fóðraða olnbogahlíf	Adda hefur saumað inn í hana vasa fyrir lóð ef enn ber á skjálfta.	gefið	persóna	
+sog	beinasög	beinasög	Úr líkhúsinu. Það er hægt að saga lás með henni ef maður hefur tímann.	landspitali	hilla	
+hringur	giftingarhringur	giftingarhring	Bundinn við rennilás á líkpoka. Utan á stendur Magga mín.	loftleidir	skápur	
+sveif	sveif úr mjólkurbúi	sveif úr mjólkurbúi	Hún gengur bæði á skilvinduna í þriðja þætti og stólinn í Þjóðleikhúsinu.	borgarleikhusid	gólf	
+sedill	afhendingarseðill	afhendingarseðill	Pappírinn er þurr nema þar sem sá sem tekur við matnum á að skrifa nafnið sitt.	hljomskalagardur	skúffa	
+okumadur	ökumannsspjald Gumma	ökumannsspjald Gumma	Myndin er af yngri manni en undirskriftin. Númer sautján.	bsi	gólf	
+barn	barnamiði	barnamiða	Þórdís Ýr Guðmundsdóttir. Barn án sætis, í fylgd með ökumanni.	gefið	persóna	
+skiptimidi	ótímabundinn skiptimiði	ótímabundinn skiptimiða	Gildir á öllum leiðum Bakfærs þar til farþegi hefur lokið ferðinni.	gefið	persóna	
+sulta	jarðarberjasulta	jarðarberjasultu	Krukkan er merkt sólberjum en Siggi lætur það gott heita ef hann fær að smakka.	kolaportid	hilla

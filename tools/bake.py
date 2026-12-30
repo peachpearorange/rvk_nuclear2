@@ -114,14 +114,19 @@ def planes(a):          # 16 bit values, delta coded per row, split in low and h
 can4 = nd.maximum_filter(canopy, 2)[::2, ::2]
 gz('ground.bin', planes(np.round((ground+20)*50))+np.clip(np.round(sdf4*4)+128, 0, 255).astype(np.uint8).tobytes()+np.clip(can4*10, 0, 255).astype(np.uint8).tobytes())
 
+def despike(h, m):
+    # the satellite model has cloud-shaped spikes and pits: drop what stands alone on low ground, then fill small holes
+    n = int(1100/m)|1; o = nd.grey_opening(h, (n, n)); bad = nd.binary_dilation((h-o > 90) & (o < 70), iterations=3); h = np.where(bad, np.minimum(h, o+4), h); k = int(200/m)|1
+    c = nd.grey_closing(nd.median_filter(h, 3), (k, k)); return np.where(c-h > 60, c, h)
 print('far terrain'); FN = 1024; FR = 40.0; FX, FZ = -20480.0, -24000.0
 fx, fz = np.meshgrid(FX+(np.arange(FN)+.5)*FR, FZ+(np.arange(FN)+.5)*FR)
 fh = sample(nd.gaussian_filter(far.height(), .8), *far.px(fx, fz))-geoid
 im = Image.new('L', (FN, FN)); d = ImageDraw.Draw(im)
 for e in load('coast'): d.line([((a-FX)/FR, (b-FZ)/FR) for a, b in geom(e)], fill=1, width=1)
-fh = np.where(fh < .8, -4, np.maximum(fh, 0)); print('far max', fh.max())
+fh = np.where(fh < .8, -4, np.maximum(fh, 0)); fh = despike(fh, FR); fh[925:] = nd.gaussian_filter(np.minimum(fh[915:925].mean(0), 120), 25); print('far max', fh.max())
 ex, ez = np.meshgrid(-7000+(np.arange(1024)+.5)*20., -18500+(np.arange(512)+.5)*20.)
 eh = sample(far.height(), *far.px(ex, ez))-geoid; eh = np.where(eh < .8, -4, np.maximum(eh, 0))
+eh = despike(eh, 20)
 gz('far.bin', planes(np.round((fh+20)*8))+planes(np.round((eh+20)*16)))
 
 print('buildings'); satf = sat.a.astype(np.float32)
