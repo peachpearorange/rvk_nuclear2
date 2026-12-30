@@ -19,6 +19,7 @@ void main(){
   vec2 uw=vP.xz;vec2 gu=(uw-vec2(-1900.,-1950.))/4096.;vec2 jit=(vec2(vn(uw*1.7),vn(uw*1.7+31.))-.5)*1.6+(vec2(vn(uw*7.),vn(uw*7.+3.))-.5)*.7;
   vec4 g=texture(tG,gu);vec4 gj=texelFetch(tG,ivec2(gu*4096.+jit),0);
   if(g.a>.93)discard;
+  vec3 gn=cross(dpx,dpy);if(dot(gn,CAM-vP)*sign(gn.y)<0.)discard; // the ground is never seen from below, as in a cellar
   float road=(g.r-.5)*16.,path=(g.g-.5)*16.;int cls=int(gj.b*255.+.5);float rub=clamp(g.a*1.25,0.,1.);
   float n1=vn(uw*.13),n2=vn(uw*.9),n3=vn(uw*4.);
   int la=4,lb=5;float w=sst(.45,.75,n1*.6+n2*.5);vec3 ta=vec3(.70,.76,.66),tb=vec3(.66,.66,.67);

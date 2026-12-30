@@ -3,7 +3,7 @@
 use crate::{m::*, map::*, mesh::{mat::*, *}, phys::*};
 #[derive(Clone, Copy, PartialEq, Debug)] pub enum Ot { Door, Window, Shop, Arch }
 #[derive(Clone, Copy, Debug)] pub struct Op { pub u0: f32, pub u1: f32, pub v0: f32, pub v1: f32, pub t: Ot }
-#[derive(Clone, Copy, PartialEq, Debug)] pub enum Rk { Hall, Living, Kitchen, Bed, Bath, Stair, Corridor, Office, Shop, Back, Class, Ward, Cafe, Bar, Guest, Big, Store, Work, Cellar, Lobby, Nave, Library, Gallery, Clothes, Radio }
+#[derive(Clone, Copy, PartialEq, Debug)] pub enum Rk { Hall, Living, Kitchen, Bed, Bath, Stair, Corridor, Office, Shop, Back, Class, Ward, Cafe, Bar, Guest, Big, Store, Work, Cellar, Lobby, Nave, Library, Gallery, Clothes, Radio, Lab }
 #[derive(Clone, Debug)] pub struct Room { pub a: V2, pub b: V2, pub k: Rk, pub st: i8 }
 /// Flat piece of structure: wall, floor or roof slope, on a grid of cells that may be missing.
 #[derive(Clone, Debug)] pub struct Panel { pub o: V3, pub du: V3, pub dv: V3, pub n: V3, pub us: Vec<f32>, pub vs: Vec<f32>, pub s: Vec<u8>, pub th: f32, pub clip: Option<Vec<V2>>, pub k: Pk, pub st: i8, pub front: (u32, u8), pub back: (u32, u8), pub ops: Vec<Op>, pub dmg: bool, pub door_ext: bool }
@@ -46,6 +46,8 @@ impl Panel {
 impl Plan {
     pub fn local(&self, p: V2) -> V2 { let q = self.t.ip(p.y(0.)); v2(q.x, q.z) }
     pub fn world(&self, p: V2, y: f32) -> V3 { self.t.p(v3(p.x, y, p.y)) }
+    /// the cellar room where somebody builds robots
+    pub fn lab(&self) -> Option<usize> { (0..self.rooms.len()).filter(|i| self.rooms[*i].st < 0 && self.rooms[*i].k != Rk::Stair).max_by(|a, b| { let f = |i: usize| { let r = &self.rooms[i]; let (w, d) = (r.b.x - r.a.x, r.b.y - r.a.y); w * d * w.min(d).min(3.) }; f(*a).total_cmp(&f(*b)) }) }
     pub fn floor_y(&self, st: i32) -> f32 { self.y0 + st as f32 * self.sh }
     /// daylight that reaches a point inside, 0..1
     pub fn sky(&self, w: V3) -> f32 { let p = self.t.ip(w); let base = if self.cellar { 1 } else { 0 }; let s = (((w.y - self.y0) / self.sh).floor() as i32 + base).max(0) as usize; if s >= self.light.len() { return 1. } let l = &self.light[s]; let (u, v) = ((p.x - self.lo.x + 0.5).clamp(0., self.lw as f32 - 1.01), (p.z - self.lo.y + 0.5).clamp(0., self.lh as f32 - 1.01)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let k = j * self.lw + i; let g = |k: usize| l.get(k).copied().unwrap_or(1.); lerp(lerp(g(k), g(k + 1), a), lerp(g(k + self.lw), g(k + self.lw + 1), a), b) }
