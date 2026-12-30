@@ -19,4 +19,4 @@ void main(){vec3 d=normalize(F[54].xyz+F[52].xyz*(uv.x*2.-1.)+F[53].xyz*(uv.y*2.
     c=mix(c,cc,de*fade*(.92));
     c+=SUNC*pow(max(sd,0.),24.)*(1.-de)*.10*F[1].w;
   }
-  oC=vec4(c,1);}
+  oC=vec4(c*(1.+(h12(gl_FragCoord.xy)-.5)*.03),1);}

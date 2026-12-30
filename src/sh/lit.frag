@@ -3,13 +3,19 @@ layout(location=0) out vec4 oC;
 uniform sampler2DArray tA;uniform sampler2DArray tN;uniform sampler2DArrayShadow tS;uniform sampler2D tG;uniform sampler2D tT;uniform sampler2D tH;uniform sampler2D tHR;uniform sampler2D tHE;uniform sampler2D tHA;uniform sampler2D tScr;
 uniform vec4 uO; // x: opacity mode, y: outline/hit glow, z: hologram, w: head texture present
 const float SC[32]=float[32](2.,2.,1.6,2.5,1.6,1.6,1.8,1.6,1.2,1.2,1.,.8,1.2,1.2,.35,.4,2.4,1.,1.,1.,.3,.6,2.2,1.,1.,.4,.4,2.5,1.,1.,1.,2.);
-float shad(vec3 p,vec3 n,float ndl){
-  float d=length(p-CAM);int c=d<F[11].x?0:d<F[11].y?1:d<F[11].z?2:3;if(c==3)return 1.;
-  float tx=c==0?.012:c==1?.05:.22;vec3 q=p+n*tx*(2.2-1.2*ndl);int k=12+c*4;vec4 s=mat4(F[k],F[k+1],F[k+2],F[k+3])*vec4(q,1);vec3 u=s.xyz*.5+.5;
-  float a=h12(gl_FragCoord.xy+fract(TIME)*0.)*6.283,r=(c==0?1.7:1.3)/float(textureSize(tS,0).x),o=0.;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));
-  o+=texture(tS,vec4(u.xy,c,u.z-.00004));
-  o+=texture(tS,vec4(u.xy+R*vec2(1,.3)*r,c,u.z-.00004));o+=texture(tS,vec4(u.xy+R*vec2(-.3,1)*r,c,u.z-.00004));o+=texture(tS,vec4(u.xy+R*vec2(-1,-.3)*r,c,u.z-.00004));o+=texture(tS,vec4(u.xy+R*vec2(.3,-1)*r,c,u.z-.00004));
-  o*=.2;return c==2?mix(o,1.,sst(.85,1.,d/F[11].z)):o;}
+float vx(vec2 p){return vn(p);}
+uniform sampler2D tVn; // random dots: smooth noise for one look-up instead of four hashes
+float vt(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return textureLod(tVn,(i+f+.5)/256.,0.).r;}
+float ft(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vt(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+#define vn vt
+#define fbm ft
+float shc(vec3 p,vec3 n,float ndl,int c){
+  float tx=c==0?.012:c==1?.05:.22;vec3 q=p+n*tx*(2.2-1.2*ndl);int k=12+c*4;vec4 s=mat4(F[k],F[k+1],F[k+2],F[k+3])*vec4(q,1);vec3 u=s.xyz*.5+.5;u.z-=.00004;
+  float r=(c==0?1.5:1.1)/float(textureSize(tS,0).x),o=0.;
+  o+=texture(tS,vec4(u.xy+vec2(1,.4)*r,c,u.z));o+=texture(tS,vec4(u.xy+vec2(-.4,1)*r,c,u.z));o+=texture(tS,vec4(u.xy+vec2(-1,-.4)*r,c,u.z));o+=texture(tS,vec4(u.xy+vec2(.4,-1)*r,c,u.z));return o*.25;}
+float shad(vec3 p,vec3 n,float ndl){ // three maps, each melting into the next
+  float d=length(p-CAM);vec3 e=F[11].xyz;int c=d<e.x?0:d<e.y?1:d<e.z?2:3;if(c==3)return 1.;
+  float o=shc(p,n,ndl,c),w=c==2?0.:sst(e[c]*.8,e[c]*.99,d);if(w>0.)o=mix(o,shc(p,n,ndl,c+1),w);return c==2?mix(o,1.,sst(.8,1.,d/e.z)):o;}
 vec3 ggx(vec3 N,vec3 V,vec3 L,float r,vec3 f0){vec3 H=normalize(V+L);float a=r*r,nh=max(dot(N,H),0.),nl=max(dot(N,L),0.),nv=max(dot(N,V),.05),vh=max(dot(V,H),0.);float d=nh*nh*(a*a-1.)+1.;float D=a*a/(3.14159*d*d);float k=a*.5+.06;float G=1./((nl*(1.-k)+k)*(nv*(1.-k)+k)*4.);return (f0+(1.-f0)*pow(1.-vh,5.))*D*G*nl;}
 void main(){
   vec3 V=CAM-vP;float dist=length(V);V/=max(dist,1e-4);vec3 N=normalize(vN);if(!gl_FrontFacing&&vM!=28)N=-N;
@@ -58,7 +64,7 @@ void main(){
     if(m==0||m==1||m==2||m==10||m==27||m==23||m==24){ // weather stains, streaks and hairline cracks on built things
       vec2 s=abs(Ng.y)>.7?vP.xz:vec2(dot(vP,normalize(cross(vec3(0,1,0),Ng)+1e-5)),vP.y);float st=fbm(s*.35),dr=vn(vec2(s.x*3.1,s.y*.22))*vn(vec2(s.x*.7,s.y*.6));
       alb*=mix(1.,.62,sst(.45,.8,st)*.6);alb*=mix(1.,.72,sst(.34,.7,dr)*(1.-abs(Ng.y)));
-      if(m<2){float c=abs(vn(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(1.,mix(.4,1.,sst(.0,.010+dist*.0004,c)),sst(.42,.6,vn(s*.21+5.)));}
+      if(m<2){float k=sst(.42,.6,vn(s*.21+5.));if(k>0.&&dist<60.){float c=abs(vx(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(1.,mix(.4,1.,sst(.0,.010+dist*.0004,c)),k*sst(60.,40.,dist));}}
       float moss=sst(.55,.8,fbm(s*.8+7.))*sst(.2,.9,Ng.y)*sst(.55,.9,sky);alb=mix(alb,vec3(.055,.065,.03),moss*.8);
     }
   }else if(m==40){emi=alb*vX.x*24.;alb*=.1;rough=.3;}
@@ -80,14 +86,14 @@ void main(){
   float open=sst(.55,.95,sky);float wt=WET*open*(.5+.5*max(N.y,0.));alb*=1.-.45*wt;rough=mix(rough,.18,wt*.75);
   float sn=SNOW*open*sst(.35,.8,N.y+vn(vP.xz*2.)*.35-.1);if(m<32){alb=mix(alb,vec3(.82,.86,.92),sn);rough=mix(rough,.7,sn);}
   vec3 f0=mix(vec3(.04),alb,metal);vec3 dif=alb*(1.-metal);
-  float vis=sky*sky;float ndl=dot(N,SUND);vec3 L=SUND;
+  float vis=sky*mix(sky,1.,.35);float ndl=dot(N,SUND);vec3 L=SUND;
   vec3 amb=mix(GND,mix(HOR,ZEN,.45),N.y*.5+.5)*vis;
   amb+=F[8].rgb*(.6+.4*N.y); // light that leaks into rooms
   vec3 c=dif*amb*ao;
   float sh=(ndl>0.||sss>0.)&&sky>.02?shad(vP,normalize(vN),max(ndl,0.)):0.;
   if(sss>0.){vec3 wr=vec3(.42,.16,.08)*sss;vec3 dd=clamp((ndl+wr)/(1.+wr),0.,1.);c+=dif*SUNC*dd*sh*micro;if(m>=28&&m<=30)c+=dif*SUNC*vec3(.7,.9,.3)*pow(max(dot(-V,L),0.),3.)*.8*sh;}
   else c+=dif*SUNC*max(ndl,0.)*sh*micro;
-  c+=ggx(N,V,L,rough,f0)*SUNC*sh*micro;
+  if(sh>.004&&ndl>0.)c+=ggx(N,V,L,rough,f0)*SUNC*sh*micro;
   vec3 R=reflect(-V,N);float fr=pow(1.-max(dot(N,V),0.),5.);vec3 rf=f0+(max(vec3(1.-rough),f0)-f0)*fr;
   c+=rf*mix(skyc(R),amb,rough)*vis*ao*(1.-rough*.6);
   if(metal>.5)c+=rf*F[8].rgb;
@@ -102,5 +108,6 @@ void main(){
 #ifdef MSAA_A2C
   if(m>=28&&m<=30||m==45)alpha=clamp((alpha-.42)/max(fwidth(alpha),.02)+.5,.15,1.);
 #endif
+  if(F[10].w>1.5)c=vec3(sh)*vec3(1,.9,.8)+.02;
   oC=vec4(c,m==43?mix(.25,.9,fr):alpha);
 }

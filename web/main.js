@@ -8,25 +8,46 @@ const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
 let X, mem8, memf; const td = new TextDecoder, te = new TextEncoder;
 const u8 = () => mem8.buffer.byteLength ? mem8 : (mem8 = new Uint8Array(X.memory.buffer)), f32 = () => memf.buffer.byteLength ? memf : (memf = new Float32Array(X.memory.buffer));
 const str = (p, n) => td.decode(u8().subarray(p, p + n));
-const table = () => { const a = [null], free = []; return { add(o) { const i = free.length ? free.pop() : a.length; a[i] = o; return i }, get: i => a[i], del(i) { const o = a[i]; a[i] = null; if (i) free.push(i); return o } } };
+const table = () => { const a = [null], free = []; return { add(o) { const i = free.length ? free.pop() : a.length; a[i] = o; return i }, get: i => a[i], all: () => a.filter(x => x), del(i) { const o = a[i]; a[i] = null; if (i) free.push(i); return o } } };
 const PR = table(), BU = table(), VA = table(), TX = table(), FB = table(), RB = table(), UL = []; let vao = null;
 const FONTS = ['600 $px "Barlow Condensed"', '$px VT323', '$px "Permanent Marker"', '700 $px "Barlow Condensed"', '$px "Caveat"', '$px "Alfa Slab One"'];
 const gc = document.createElement('canvas'), g2 = gc.getContext('2d', { willReadFrequently: true });
-// ---- sound: buffers come from Rust, the browser only mixes them
-let AC, master, verb, dry, bus = [], voices = table(), bufs = {}, ear = [0, 0, 0];
-function audio() {
-  if (AC) return; AC = new AudioContext({ latencyHint: 'interactive' }); const comp = AC.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3.5; comp.connect(AC.destination);
-  master = AC.createGain(); master.gain.value = Q.has('mute') ? 0 : .9; master.connect(comp); verb = AC.createConvolver(); const wet = AC.createGain(); wet.gain.value = 0; verb.connect(wet); wet.connect(master); verb.wet = wet;
+// ---- sound: buffers come from Rust, the browser only mixes them. No filter ever moves: a sound that gets duller crosses over to
+// a copy of itself behind a fixed filter. A guard listens to the sum and builds everything again should it ever break.
+let AC, master, verb, ears, bus = [], voices = table(), bufs = {}, gone = 0;
+const num = (x, d = 0) => Number.isFinite(x) ? x : d, now = () => AC.currentTime;
+// a parameter that glides: the line it is on is remembered here, so the browser never holds more than two events
+const glide = (p, v) => ({ p, a: v, b: v, t0: 0, t1: 0, at(t) { return t >= this.t1 ? this.b : this.a + (this.b - this.a) * Math.max(0, (t - this.t0) / (this.t1 - this.t0)) }, to(v, d) { const t = now(); v = num(v); if (Math.abs(v - this.b) <= Math.abs(this.b) * .03 + 1e-5 || t < this.t0 + .08 && v !== 0) return; const c = this.at(t); this.a = c; this.b = v; this.t0 = t; this.t1 = t + d; p.cancelScheduledValues(0); p.setValueAtTime(c, t); p.linearRampToValueAtTime(v, t + d) } });
+const gain = v => { const g = AC.createGain(); g.gain.value = v; g.channelCount = 2; g.channelCountMode = 'explicit'; return g };
+const dull = hz => { const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = .4; f.frequency.value = Math.min(Math.max(num(hz, 9000), 60), AC.sampleRate * .42); return f };
+function rig() {
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = .004; comp.release.value = .18; comp.connect(AC.destination);
+  master = gain(Q.has('mute') ? 0 : .85); master.connect(comp); ears = AC.createAnalyser(); ears.fftSize = 256; master.connect(ears);
+  verb = AC.createConvolver(); const wet = gain(0); verb.connect(wet); wet.connect(master); verb.wet = glide(wet.gain, 0);
   const n = AC.sampleRate * 1.6 | 0, ir = AC.createBuffer(2, n, AC.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let l = 0; for (let i = 0; i < n; i++) { const t = i / n; l += ((Math.random() * 2 - 1) - l) * (.75 - .6 * t); d[i] = l * Math.exp(-6 * t) * (i < 400 ? i / 400 : 1) } } verb.buffer = ir;
-  for (let i = 0; i < 5; i++) { const g = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 20000; f.connect(g); g.connect(master); if (i == 0) g.connect(verb); bus[i] = { g, f, gain: 1 } }
-  for (const k in pend) env.a_mk(k, pend[k]); pend = {};
+  for (let i = 0; i < 5; i++) { const v = num(BG[i], 1), g = gain(v); g.connect(master); if (i == 0) g.connect(verb); bus[i] = { g, v: glide(g.gain, v) } }
 }
-let pend = {};
+function start(v) { // builds the little chain of one sound; loops get two ways through, bright and dull
+  const s = AC.createBufferSource(), g = gain(v.gain); s.buffer = bufs[v.id]; s.playbackRate.value = v.rate; s.loop = v.loop; v.s = s; v.g = g; v.gl = glide(g.gain, v.gain); v.rl = glide(s.playbackRate, v.rate); v.n = [s, g];
+  if (v.loop) { const k = bright(v.lp), a = gain(k), b = gain(1 - k), f = dull(650); s.connect(a); a.connect(g); s.connect(f); f.connect(b); b.connect(g); v.ka = glide(a.gain, k); v.kb = glide(b.gain, 1 - k); v.n.push(a, b, f) }
+  else if (v.lp < 15000) { const f = dull(v.lp); s.connect(f); f.connect(g); v.n.push(f) } else s.connect(g);
+  if (v.pos) { const p = AC.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3; p.rolloffFactor = 1.1; p.positionX.value = v.pos[0]; p.positionY.value = v.pos[1]; p.positionZ.value = v.pos[2]; g.connect(p); p.connect(bus[v.bs].g); v.n.push(p) } else g.connect(bus[v.bs].g);
+  s.onended = () => { if (v.s !== s) return; for (const n of v.n) n.disconnect(); if (voices.get(v.i) === v) voices.del(v.i); v.end = 1; if (!v.loop && v.bs != 2) shots-- }; s.start()
+}
+const bright = lp => Math.min(1, Math.max(0, (num(lp, 9000) - 650) / 8000)); let shots = 0;
+function audio() {
+  if (AC) return; AC = new AudioContext({ latencyHint: 'interactive' }); rig(); for (const k in pend) env.a_mk(k, pend[k]); pend = {};
+  const w = new Float32Array(256); setInterval(() => {
+    if (document.hidden) return; if (AC.state != 'running') { AC.resume().catch(() => { }); return } ears.getFloatTimeDomainData(w); if (w.every(Number.isFinite)) { gone = 0; return } if (++gone > 5) return;
+    console.warn('sound broke, building it again'); const old = AC, live = voices.all(); AC = new AudioContext({ latencyHint: 'interactive' }); old.close(); rig(); shots = 0; for (const v of live) { v.s.onended = null; if (v.loop && !v.stop) start(v); else voices.del(v.i) }
+  }, 700)
+}
+let pend = {}, cap = 120; const BG = {};
 const env = {
   js_log: (p, n) => console.log(str(p, n)), js_now: () => performance.now(), js_wall: () => Date.now(),
   js_store: (k, kn, p, n) => { try { localStorage.setItem('rvk.' + str(k, kn), str(p, n)) } catch { } },
   js_load: (k, kn, p, cap) => { let s = null; try { s = localStorage.getItem('rvk.' + str(k, kn)) } catch { } if (s === null) return -1; const b = te.encode(s); if (b.length > cap) return -2; u8().set(b, p); return b.length },
-  js_ui: (w, a) => { if (w == 0) say(`Hleð borgina … ${a}%`); if (w == 1) load.remove(); if (w == 2 && document.pointerLockElement) document.exitPointerLock(); if (w == 3) lock() },
+  js_ui: (w, a) => { if (w == 0) say(`Hleð borgina … ${a}%`); if (w == 1) load.remove(); if (w == 2 && document.pointerLockElement) document.exitPointerLock(); if (w == 3) lock(); if (w == 4) cap = a },
   js_glyph: (font, ch, px, out, met) => {
     const c = String.fromCodePoint(ch), s = px * 2; if (gc.width < s) { gc.width = gc.height = s } g2.font = FONTS[font].replace('$', px); g2.clearRect(0, 0, s, s); g2.fillStyle = '#fff'; g2.textBaseline = 'alphabetic';
     const m = g2.measureText(c), l = Math.ceil(m.actualBoundingBoxLeft) + 1, a = Math.ceil(m.actualBoundingBoxAscent) + 1, w = Math.min(s, l + Math.ceil(m.actualBoundingBoxRight) + 1), h = Math.min(s, a + Math.ceil(m.actualBoundingBoxDescent) + 1);
@@ -47,26 +68,27 @@ const env = {
   g_draw: (m, n, o) => vao && gl.drawElements(m, n, gl.UNSIGNED_INT, o), g_draw_inst: (m, n, o, c) => !vao && m >= 0 ? 0 : m < 0 ? gl.drawArraysInstanced(-m, 0, n, c) : gl.drawElementsInstanced(m, n, gl.UNSIGNED_INT, o, c), g_draw_arr: (m, f, n) => gl.drawArrays(m, f, n),
   g_on: c => gl.enable(c), g_off: c => gl.disable(c), g_blend: (s, d) => gl.blendFuncSeparate(s, d, gl.ONE, gl.ONE_MINUS_SRC_ALPHA), g_depth: (f, w) => { gl.depthFunc(f); gl.depthMask(!!w) }, g_cull: m => gl.cullFace(m), g_view: (x, y, w, h) => gl.viewport(x, y, w, h), g_clear: (m, r, g, b, a) => { gl.clearColor(r, g, b, a); gl.clear(m) }, g_color: m => gl.colorMask(!!m, !!m, !!m, !!m), g_poff: (a, b) => gl.polygonOffset(a, b), g_scis: (x, y, w, h) => gl.scissor(x, y, w, h),
   a_buf: (id, p, n, rate, ch) => { const d = f32().slice(p >> 2, (p >> 2) + n), o = { d, rate, ch }; AC ? env.a_mk(id, o) : pend[id] = o },
-  a_mk: (id, { d, rate, ch }) => { const n = d.length / ch | 0, b = AC.createBuffer(ch, n, rate); for (let c = 0; c < ch; c++) { const o = b.getChannelData(c); for (let i = 0; i < n; i++) o[i] = d[i * ch + c] } bufs[id] = b },
-  a_play: (id, gain, rate, x, y, z, pos, loop, lp, bs) => {
-    if (!AC || !bufs[id] || AC.state != 'running') return 0; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = bufs[id]; s.playbackRate.value = rate; s.loop = !!loop; g.gain.value = gain; let last = s; const v = { s, g };
-    if (lp < 19000 || loop) { const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = .4; last.connect(f); last = f; v.f = f } last.connect(g);
-    if (pos) { const p = AC.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3; p.rolloffFactor = 1.1; p.positionX.value = x; p.positionY.value = y; p.positionZ.value = z; g.connect(p); p.connect(bus[bs].f); v.p = p } else g.connect(bus[bs].f);
-    const i = voices.add(v); s.onended = () => { if (voices.get(i) === v) voices.del(i) }; s.start(); return i
+  a_mk: (id, { d, rate, ch }) => { const n = d.length / ch | 0, b = AC.createBuffer(ch, n, rate); for (let c = 0; c < ch; c++) { const o = b.getChannelData(c); for (let i = 0; i < n; i++) o[i] = Math.max(-1, Math.min(1, num(d[i * ch + c]))) } bufs[id] = b },
+  a_play: (id, g, rate, x, y, z, pos, loop, lp, bs) => {
+    if (!AC || !bufs[id] || AC.state != 'running') return 0; if (!loop && bs != 2) { if (shots > 40) return 0; shots++ }
+    const v = { id, gain: num(g), rate: Math.max(.1, num(rate, 1)), pos: pos ? [num(x), num(y), num(z)] : null, loop: !!loop, lp, bs }; v.i = voices.add(v); start(v); return v.i
   },
-  a_set: (i, gain, rate, x, y, z, lp) => { const v = voices.get(i); if (!v) return; const t = AC.currentTime; v.g.gain.setTargetAtTime(gain, t, .06); v.s.playbackRate.setTargetAtTime(rate, t, .06); if (v.f) v.f.frequency.setTargetAtTime(lp, t, .08); if (v.p) { v.p.positionX.value = x; v.p.positionY.value = y; v.p.positionZ.value = z } },
-  a_stop: (i, fade) => { const v = voices.get(i); if (!v) return; const t = AC.currentTime; v.g.gain.setTargetAtTime(0, t, fade / 3 + .005); v.s.stop(t + fade + .05) },
-  a_ear: (x, y, z, fx, fy, fz) => { if (!AC) return; const l = AC.listener; if (l.positionX) { l.positionX.value = x; l.positionY.value = y; l.positionZ.value = z; l.forwardX.value = fx; l.forwardY.value = fy; l.forwardZ.value = fz } else { l.setPosition(x, y, z); l.setOrientation(fx, fy, fz, 0, 1, 0) } },
-  a_bus: (b, g, lp) => { if (AC && bus[b]) { const t = AC.currentTime; bus[b].g.gain.setTargetAtTime(g, t, .1); bus[b].f.frequency.setTargetAtTime(lp, t, .1) } }, a_verb: w => { if (AC) verb.wet.gain.setTargetAtTime(w, AC.currentTime, .3) },
+  a_set: (i, g, rate, x, y, z, lp) => { const v = voices.get(i); if (!v || v.stop) return; v.gain = num(g); v.lp = lp; v.gl.to(v.gain, .15); if (v.ka) { const k = bright(lp); v.ka.to(k, .2); v.kb.to(1 - k, .2) } },
+  a_stop: (i, fade) => { const v = voices.get(i); if (!v || v.stop) return; v.stop = 1; v.gl.to(0, fade + .02); v.s.stop(now() + fade + .06) },
+  a_ear: (x, y, z, fx, fy, fz) => { if (!AC || !Number.isFinite(x + y + z + fx + fy + fz)) return; const l = AC.listener; if (l.positionX) { l.positionX.value = x; l.positionY.value = y; l.positionZ.value = z; l.forwardX.value = fx; l.forwardY.value = fy; l.forwardZ.value = fz } else { l.setPosition(x, y, z); l.setOrientation(fx, fy, fz, 0, 1, 0) } },
+  a_bus: (b, g) => { BG[b] = g; if (AC && bus[b]) bus[b].v.to(g, .15) }, a_verb: w => { if (AC) verb.wet.to(w, .4) },
 };
 // ---- input
-const lock = () => { if (!document.fullscreenElement && !Q.has('win')) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).then(() => navigator.keyboard?.lock?.().catch(() => { })).catch(() => { }); if (document.pointerLockElement != cv) { const p = cv.requestPointerLock?.({ unadjustedMovement: true }); p?.catch?.(() => cv.requestPointerLock()?.catch?.(() => { })) } };
+const FFX = /Firefox/.test(navigator.userAgent); let asked = 0; // raw mouse where the browser knows it
+const grab = () => { if (document.pointerLockElement == cv || performance.now() - asked < 300) return; asked = performance.now(); const p = FFX ? cv.requestPointerLock?.() : cv.requestPointerLock?.({ unadjustedMovement: true }); p?.catch?.(e => { if (!FFX && e.name == 'NotSupportedError') cv.requestPointerLock()?.catch?.(() => { }) }) };
+const lock = () => { const d = document; if (d.fullscreenElement || Q.has('win') || !d.documentElement.requestFullscreen) return grab(); d.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { navigator.keyboard?.lock?.().catch(() => { }); grab() }).catch(grab) };
 const go = () => {
   addEventListener('mousedown', e => { audio(); AC.resume(); lock(); X.mouse(e.button, 1) }); addEventListener('mouseup', e => X.mouse(e.button, 0)); addEventListener('mousemove', e => { if (document.pointerLockElement == cv) X.motion(e.movementX, e.movementY) });
   addEventListener('wheel', e => { X.wheel(Math.sign(e.deltaY)); e.preventDefault() }, { passive: false }); addEventListener('contextmenu', e => e.preventDefault());
   const K = {}; const key = (e, d) => { if (e.repeat) { e.preventDefault(); return } if (/^F(5|11|12)$/.test(e.code)) return; e.preventDefault(); const b = te.encode(e.code); u8().set(b, X.scratch()); X.key(b.length, d) };
-  addEventListener('keydown', e => key(e, 1)); addEventListener('keyup', e => key(e, 0)); addEventListener('blur', () => X.blur()); document.addEventListener('pointerlockchange', () => X.locked(document.pointerLockElement == cv ? 1 : 0)); document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume() })
+  addEventListener('keydown', e => { audio(); key(e, 1) }); addEventListener('keyup', e => key(e, 0)); addEventListener('blur', () => X.blur()); document.addEventListener('pointerlockchange', () => X.locked(document.pointerLockElement == cv ? 1 : 0)); document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume() })
 };
+const saved = () => { try { return (localStorage.getItem('rvk.stillingar') || '').split(' ') } catch { return [] } };
 const size = () => { const s = +(Q.get('scale') || 1), w = Math.max(320, innerWidth * devicePixelRatio * s | 0), h = Math.max(200, innerHeight * devicePixelRatio * s | 0); if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h } };
 const get = async (u, gz) => { const r = await fetch(u); if (!r.ok) throw u + ' ' + r.status; return new Uint8Array(await (gz ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : r.arrayBuffer())) };
 (async () => {
@@ -75,7 +97,7 @@ const get = async (u, gz) => { const r = await fetch(u); if (!r.ok) throw u + ' 
     const { instance } = await WebAssembly.instantiate(wasm, { env }); X = instance.exports; mem8 = new Uint8Array(X.memory.buffer); memf = new Float32Array(X.memory.buffer); window.X = X;
     data.slice(0, 3).forEach((d, i) => { const p = X.alloc(d.length); u8().set(d, p); X.data(i, p, d.length) });
     window.cmd = s => { const b = te.encode(s); const p = X.alloc(b.length); u8().set(b, p); X.cmd(p, b.length) };
-    size(); X.init(cv.width, cv.height, +(Q.get('q') || 2)); if (Q.has('do')) cmd(Q.get('do'));
-    go(); let last = performance.now(); const F = t => { size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t; requestAnimationFrame(F) }; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
+    size(); X.init(cv.width, cv.height, +(Q.get('q') ?? saved()[3] ?? 2)); if (Q.has('do')) cmd(Q.get('do'));
+    go(); let last = performance.now(); let hz = 8; const F = t => { requestAnimationFrame(F); const d = t - was; was = t; if (d > 1 && d < 40) hz += (d - hz) * .02; /* a screen quicker than the cap gets every second or third picture, evenly */ const n = cap ? Math.max(1, Math.round(1000 / hz / cap)) : 1; if (++tick % n) return; size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t }; let was = 0, tick = 0; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
   } catch (e) { console.error(e, e?.stack); say('Eitthvað brotnaði við hleðslu: ' + e) }
 })();

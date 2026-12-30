@@ -14,6 +14,10 @@ void main(){
     float jaw=HD[0].x,blink=HD[0].y,smile=HD[0].z;vec3 jp=HD[1].xyz;
     if(m!=46){float a=.255*jaw*aB.x,c=cos(a),n1=sin(a);vec3 q=p-jp;
       p.y+=(c-1.)*q.y-n1*q.z+blink*(.003*aB.z-.012*aB.y)+.0065*smile*aB.w;p.z+=n1*q.y+(c-1.)*q.z+blink*(.0058-.0019*blink)*aB.y-.003*smile*aB.w;p.x+=.004*smile*aB.w*clamp(p.x*110.,-1.,1.);if(m==51){p.z-=.009*jaw*aB.x;p.y+=.003*jaw*aB.x;} // the lower teeth stay behind the lip
+      float an=HD[1].w;if(an>.01){ // anger: brows down and together, lower lids up, the upper lip lifted off the teeth
+        vec3 e=p.x>0.?HD[2].xyz:HD[3].xyz;float sg=sign(e.x);vec2 k=vec2(p.x*sg-abs(e.x),p.y-e.y);
+        if(p.z>e.z-.03){float inn=clamp((.012-k.x)/.030,0.,1.);inn*=inn*(3.-2.*inn);vec2 d=(k-vec2(-.004,.026))/vec2(.024,.013);float b=exp(-dot(d,d))*an;p.y-=b*(.0008+.0088*inn);p.x-=sg*b*.0022*inn*clamp(p.x*sg*90.,0.,1.);p.z+=b*.0022*inn;
+          vec2 l=vec2(p.x/.020,(p.y-(e.y-.062))/.009);float u=exp(-dot(l,l))*an*(1.-aB.x);p.y+=u*.0035;p.z+=u*.001;}}
     }else{ // eyeballs turn about their centres
       vec3 e=p.x>0.?HD[2].xyz:HD[3].xyz;vec2 g=vec2(HD[2].w,HD[3].w);vec3 q=p-e;float cy=cos(g.x),sy=sin(g.x),cx=cos(g.y),sx=sin(g.y);
       q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);q=vec3(cy*q.x+sy*q.z,q.y,-sy*q.x+cy*q.z);p=e+q;vec3 k=n;k=vec3(k.x,cx*k.y-sx*k.z,sx*k.y+cx*k.z);n=vec3(cy*k.x+sy*k.z,k.y,-sy*k.x+cy*k.z);
@@ -30,7 +34,7 @@ void main(){
 #endif
   vP=w+F[58].xyz;vN=normalize(nn);vC=vec4(aC.rgb*iT.rgb*2.,aN.w*iT.w);vM=m;vUV=aUV/((m>=41&&m!=47&&m!=49&&m!=43)?32767.:128.);
 #ifdef DEPTHONLY
-  gl_Position=uSh*vec4(w,1);
+  gl_Position=uSh*vec4(w,1);gl_Position.z=max(gl_Position.z,-gl_Position.w); // what stands between the sun and the slab still casts
 #else
   gl_Position=VP*vec4(w,1);
 #endif

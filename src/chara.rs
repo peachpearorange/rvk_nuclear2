@@ -94,8 +94,8 @@ impl Heads {
     pub fn body(&mut self, u: &str, fem: f32, skin: u32, fat: f32) -> [Mesh; 2] { let k = (u.to_string(), skin & 0xf8f8f8, (fem * 4.) as u8, (fat * 4.) as u8); if let Some(m) = self.b.get(&k) { return *m } let m = [true, false].map(|h| upload(&body(u, fem, skin, fat, h))); self.b.insert(k, m); m }
 }
 /// movement of a face: jaw, blink, smile, and where the eyes look (radians)
-#[derive(Clone, Copy, Default, Debug)] pub struct Mien { pub jaw: f32, pub blink: f32, pub smile: f32, pub gx: f32, pub gy: f32 }
-pub fn hd(h: &HeadG, m: &Mien) -> [f32; 16] { [m.jaw, m.blink, m.smile, 4., h.jp.x, h.jp.y, h.jp.z, 0., h.el.x, h.el.y, h.el.z, m.gx, h.er.x, h.er.y, h.er.z, m.gy] }
+#[derive(Clone, Copy, Default, Debug)] pub struct Mien { pub jaw: f32, pub blink: f32, pub smile: f32, pub anger: f32, pub gx: f32, pub gy: f32 }
+pub fn hd(h: &HeadG, m: &Mien) -> [f32; 16] { [m.jaw, m.blink, m.smile, 4., h.jp.x, h.jp.y, h.jp.z, m.anger, h.el.x, h.el.y, h.el.z, m.gx, h.er.x, h.er.y, h.er.z, m.gy] }
 // ---- falling down: a few points on strings, only until they come to rest
 const PTS: [usize; 14] = [0, 2, 4, 5, 6, 7, 10, 11, 12, 15, 16, 17, 18, 19]; // plus right ankle handled as 14th extra
 const ST: [(usize, usize); 24] = [(0, 1), (1, 2), (1, 3), (3, 4), (4, 5), (1, 6), (6, 7), (7, 8), (0, 9), (9, 10), (10, 11), (0, 12), (12, 13), (13, 14), (3, 6), (9, 12), (3, 9), (6, 12), (3, 12), (6, 9), (2, 3), (2, 6), (0, 3), (0, 6)];
