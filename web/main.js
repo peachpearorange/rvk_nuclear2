@@ -76,6 +76,6 @@ const get = async (u, gz) => { const r = await fetch(u); if (!r.ok) throw u + ' 
     data.slice(0, 3).forEach((d, i) => { const p = X.alloc(d.length); u8().set(d, p); X.data(i, p, d.length) });
     window.cmd = s => { const b = te.encode(s); const p = X.alloc(b.length); u8().set(b, p); X.cmd(p, b.length) };
     size(); X.init(cv.width, cv.height, +(Q.get('q') || 2)); if (Q.has('do')) cmd(Q.get('do'));
-    go(); let last = performance.now(); const F = t => { size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t; if (!window.stop) requestAnimationFrame(F) }; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
+    go(); let last = performance.now(); const F = t => { size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t; requestAnimationFrame(F) }; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
   } catch (e) { console.error(e, e?.stack); say('Eitthvað brotnaði við hleðslu: ' + e) }
 })();

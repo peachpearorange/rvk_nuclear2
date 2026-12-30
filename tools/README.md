@@ -1,0 +1,10 @@
+# Tools
+
+- `build.sh` builds the game into `./site`.
+- `shot.js OUT "commands" …` renders single frames in a headless Chromium with software GL. The commands are those of `Game::cmd` in `src/game.rs`, for example
+  `node tools/shot.js a.jpg "hour 12;sky .5;play;at hlemmur 0 0;load"`. `bench` prints the time the game's own code takes per frame (not the graphics card's).
+- `check_text.py` looks for mistakes in `text/`; `quests.py` walks through every quest and answer and fails if a stage can't be reached.
+- `bake.py RAW` makes `data/*.bin`. RAW holds
+  - `osm/*.json`: Overpass answers (`out geom`) for buildings, streets, land use, water, shops and statues within 64.120–64.158 N, 21.966–21.880 W and the suburbs around;
+  - `dem_city.png`, `dem_far.png`: terrarium tiles from `elevation-tiles-prod`, stitched, each with a `.txt` holding zoom, first tile x and y, and the tile counts;
+  - `sat.png`: an aerial mosaic with a `.txt` in the same form, used only for average roof colours.

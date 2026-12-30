@@ -1,0 +1,25 @@
+# RVK Nuclear: map of the code
+
+One crate, no dependencies, one thread. `web/main.js` is the glue (WebGL2, input, sound buffers); the game calls it through `extern "C"`.
+Long lines are normal here. Everything the player reads is Icelandic and lives in `text/` (rules and world in `text/bible.md`); the code asks for it by id.
+
+| file | what |
+|---|---|
+| `m.rs` | vectors, transforms `T`, random numbers, noise, polygons |
+| `mesh.rs` `gfx.rs` `gl.rs` `sh/` | mesh builder and materials (`mat`), renderer, shaders |
+| `map.rs` | loads `data/`, the blast (`explode`), crater, rubble, ground surfaces |
+| `bld.rs` `fit.rs` | plan of a building, breaking it so that what stands is held up, meshes; furniture and doors |
+| `land.rs` | well-known buildings made by hand (`NAMES`), known facades (`DRESS`) |
+| `street.rs` `camp.rs` | statues, crossings, cars, plants; settlements, raider bases, cellar workshops |
+| `props.rs` `item.rs` `itemmod.rs` `cloth.rs` | models of things, items, weapon parts, clothes and armour |
+| `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
+| `phys.rs` | boxes, walking, rays |
+| `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
+| `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk, crafting, Kubbur, everything on screen |
+| `intro.rs` `weather.rs` `audio.rs` `save.rs` | title and film, weather, all sound and music, saving |
+| `world.rs` `game.rs` | streaming, the frame, test commands (`cmd`) |
+
+- x east, y up, z south, metres; `map::ll(lat, lon)`. The camera looks along +z and x points left. Heading h (0 = north) is yaw = PI − h.
+- Use `sst` instead of `smoothstep` in shaders; edges may run backwards.
+- A frame has 8 ms. New things are made a little at a time: `World::stream` for the city, `Heads::work` for faces. Check with `bench`.
+- Before a push: `cargo test`, `python3 tools/check_text.py`, `python3 tools/quests.py`, `bash tools/build.sh`.
