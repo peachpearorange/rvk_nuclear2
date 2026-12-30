@@ -8,14 +8,14 @@ pub fn ll(la: f64, lo: f64) -> V2 { let p = LA0.to_radians(); let mz = 111132.92
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)] #[repr(u8)]
 pub enum Kind { #[default] House, Apart, Garage, Commercial, Retail, Service, Office, School, Uni, Roof, Hangar, Hotel, Church, Hospital, Public, Industrial, Shed, Construction, Kinder, Museum, Theatre, Sports }
 #[derive(Clone, Debug, Default)]
-pub struct Bld { pub r: Vec<V2>, pub kind: Kind, pub lev: u8, pub h: f32, pub col: [u8; 3], pub roof: u8, pub year: u16, pub name: String, pub adr: String, pub id: u64, pub c: V2, pub rad: f32, pub y0: f32, pub ylow: f32, pub dmg: f32, pub dir: V2, pub seed: u32, pub area: f32, pub land: u8, pub flat: bool, pub burnt: bool, pub keep: bool, pub shop: Vec<u32>, pub ang: f32 }
+pub struct Bld { pub fac: Option<(u32, u8)>, pub r: Vec<V2>, pub kind: Kind, pub lev: u8, pub h: f32, pub col: [u8; 3], pub roof: u8, pub year: u16, pub name: String, pub adr: String, pub id: u64, pub c: V2, pub rad: f32, pub y0: f32, pub ylow: f32, pub dmg: f32, pub dir: V2, pub seed: u32, pub area: f32, pub land: u8, pub flat: bool, pub burnt: bool, pub keep: bool, pub shop: Vec<u32>, pub ang: f32 }
 pub struct Road { pub k: u8, pub w: f32, pub fl: u8, pub lanes: u8, pub name: String, pub p: Vec<V2> }
 pub struct Area { pub k: u8, pub name: String, pub p: Vec<V2> }
 pub struct Bar { pub k: u8, pub h: f32, pub p: Vec<V2> }
 #[derive(Clone)] pub struct Pt { pub k: u8, pub p: V2, pub name: String }
 pub struct Pond { pub y: f32, pub a: V2, pub b: V2, pub col: [f32; 4] }
 pub struct Map {
-    pub b: Vec<Bld>, pub roads: Vec<Road>, pub areas: Vec<Area>, pub bars: Vec<Bar>, pub pts: Vec<Pt>, pub far: Vec<[f32; 6]>, pub h: Vec<f32>, pub shore: Vec<u8>, pub canopy: Vec<u8>, pub rub: Vec<u8>, pub g: Vec<u8>, pub bi: Vec<u16>, pub fh: Vec<f32>, pub eh: Vec<f32>, pub ponds: Vec<Pond>, pub gz: V2, pub power: Vec<f32>, pub bgrid: Vec<Vec<u16>>, pub ptg: Vec<Vec<u32>>, pub rgrid: Vec<Vec<(u16, u16)>>,
+    pub b: Vec<Bld>, pub lands: Vec<usize>, pub roads: Vec<Road>, pub areas: Vec<Area>, pub bars: Vec<Bar>, pub pts: Vec<Pt>, pub far: Vec<[f32; 6]>, pub h: Vec<f32>, pub shore: Vec<u8>, pub canopy: Vec<u8>, pub rub: Vec<u8>, pub g: Vec<u8>, pub bi: Vec<u16>, pub fh: Vec<f32>, pub eh: Vec<f32>, pub ponds: Vec<Pond>, pub gz: V2, pub power: Vec<f32>, pub bgrid: Vec<Vec<u16>>, pub ptg: Vec<Vec<u32>>, pub rgrid: Vec<Vec<(u16, u16)>>,
 }
 struct Rd<'a>(&'a [u8], usize);
 impl Rd<'_> { fn u8(&mut self) -> u8 { self.1 += 1; self.0[self.1 - 1] } fn u16(&mut self) -> u16 { self.u8() as u16 | (self.u8() as u16) << 8 } fn i16(&mut self) -> f32 { self.u16() as i16 as f32 } fn u32(&mut self) -> u32 { self.u16() as u32 | (self.u16() as u32) << 16 } fn pts(&mut self) -> Vec<V2> { let n = self.u8(); (0..n).map(|_| v2(self.i16() / 10., self.i16() / 10.)).collect() } }
@@ -37,8 +37,8 @@ impl Map {
         let fars = (0..r.u32()).map(|_| { let (x, z) = (r.i16() * 2., r.i16() * 2.); [x, z, r.u8() as f32, r.u8() as f32, r.u8() as f32 / 255. * PI, r.u8() as f32 / 3.] }).collect();
         let k = 1024 * 1024; let h = planes(ground, 1024, 1024).iter().map(|v| *v as f32 / 50. - 20.).collect();
         let fh = planes(far, 1024, 1024).iter().map(|v| *v as f32 / 8. - 20.).collect(); let eh = planes(&far[2 * k..], 1024, 512).iter().map(|v| *v as f32 / 16. - 20.).collect();
-        let mut m = Map { b, roads, areas, bars, pts, far: fars, h, shore: ground[2 * k..3 * k].to_vec(), canopy: ground[3 * k..4 * k].to_vec(), rub: vec![0; 2048 * 2048], g: vec![0; SZ * SZ * 4], bi: vec![0xffff; 2048 * 2048], fh, eh, ponds: vec![], gz: ll(64.128661, -21.937447), power: vec![], bgrid: vec![vec![]; NB * NB], ptg: vec![vec![]; NB * NB], rgrid: vec![vec![]; NB * NB] };
-        m.surfaces(); m.crater(); m.explode(); m.rubble(); m.index(); m
+        let mut m = Map { lands: vec![], b, roads, areas, bars, pts, far: fars, h, shore: ground[2 * k..3 * k].to_vec(), canopy: ground[3 * k..4 * k].to_vec(), rub: vec![0; 2048 * 2048], g: vec![0; SZ * SZ * 4], bi: vec![0xffff; 2048 * 2048], fh, eh, ponds: vec![], gz: ll(64.128661, -21.937447), power: vec![], bgrid: vec![vec![]; NB * NB], ptg: vec![vec![]; NB * NB], rgrid: vec![vec![]; NB * NB] };
+        m.surfaces(); m.crater(); m.pts.push(Pt { k: 8, p: v2(-71., -265.), name: "Leifur Eiríksson".into() }); m.explode(); crate::land::mark(&mut m); m.rubble(); m.index(); m
     }
     fn bil(&self, x: f32, z: f32) -> f32 { let (u, v) = (((x - X0) / 4. - 0.5).clamp(0., 1022.99), ((z - Z0) / 4. - 0.5).clamp(0., 1022.99)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let h = &self.h; let k = j * 1024 + i; lerp(lerp(h[k], h[k + 1], a), lerp(h[k + 1024], h[k + 1025], a), b) }
     /// bare earth without rubble
@@ -96,6 +96,10 @@ impl Map {
         // floor level: the upper side of a sloping plot decides
         for i in 0..self.b.len() { let b = &self.b[i]; let mut ys = vec![]; for k in 0..b.r.len() { let (p, q) = (b.r[k], b.r[(k + 1) % b.r.len()]); let n = (p.dist(q) / 4.).ceil() as i32; for t in 0..n { let s = p.lerp(q, t as f32 / n as f32); ys.push(self.bil(s.x, s.y)) } } ys.sort_by(f32::total_cmp); let y0 = ys[(ys.len() * 7 / 10).min(ys.len() - 1)] + 0.22; let yl = ys[0]; let b = &mut self.b[i]; b.y0 = y0; b.ylow = yl }
     }
+    /// press the ground under a building down to its floor: the height data has roofs in it here and there
+    pub fn level(&mut self, bi: usize, y: f32) { let b = &self.b[bi]; let e = 7.; let i0 = ((b.c.x - b.rad - e - X0) / 4.).max(0.) as usize; let i1 = (((b.c.x + b.rad + e - X0) / 4.) as usize).min(1023); let j0 = ((b.c.y - b.rad - e - Z0) / 4.).max(0.) as usize; let j1 = (((b.c.y + b.rad + e - Z0) / 4.) as usize).min(1023); let r = b.r.clone(); for j in j0..=j1 { for i in i0..=i1 { let p = v2(X0 + (i as f32 + 0.5) * 4., Z0 + (j as f32 + 0.5) * 4.); let d = if poly_in(&r, p) { 0. } else { poly_dist(&r, p) }; if d > e { continue } let k = j * 1024 + i; let t = y - 0.12; if self.h[k] > t { self.h[k] = lerp(t, self.h[k], sstep(1.5, e, d)) } } } }
+    /// close to a hand-made building, where nothing should have been planted
+    pub fn near_land(&self, p: V2) -> bool { self.lands.iter().any(|i| { let b = &self.b[*i]; b.c.dist(p) < b.rad + 5. && (poly_in(&b.r, p) || poly_dist(&b.r, p) < 5.) }) }
     pub fn power_at(&self, p: V2) -> f32 { let (u, v) = (((p.x - X0) / 16. - 0.5).clamp(0., 254.9), ((p.y - Z0) / 16. - 0.5).clamp(0., 254.9)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let w = &self.power; let k = j * 256 + i; lerp(lerp(w[k], w[k + 1], a), lerp(w[k + 256], w[k + 257], a), b) }
     pub fn rubble(&mut self) {
         let mut acc = vec![0f32; 2048 * 2048]; let g = std::mem::take(&mut self.g);

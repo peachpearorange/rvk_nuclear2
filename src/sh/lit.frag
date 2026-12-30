@@ -23,7 +23,7 @@ void main(){
   float n1=vn(uw*.13),n2=vn(uw*.9),n3=vn(uw*4.);
   int la=4,lb=5;float w=smoothstep(.45,.75,n1*.6+n2*.5);vec3 ta=vec3(.70,.76,.66),tb=vec3(.66,.66,.67);
   if(cls==4||cls==13||cls==16){la=3;lb=6;w=smoothstep(.62,.8,n2*.7+n1*.4);ta=vec3(1.05);}
-  else if(cls==15){la=0;lb=5;w=smoothstep(.6,.8,n2*.7+n1*.4);ta=vec3(.95);}
+  else if(cls==15){la=0;lb=5;w=smoothstep(.62,.86,n2*.45+n1*.35+n3*.3);ta=vec3(.50,.505,.52);}
   else if(cls==9){la=16;lb=4;w=smoothstep(.5,.7,n1);ta=vec3(1);}
   else if(cls==12){la=5;lb=6;w=n2*.5;ta=vec3(1.2,1.15,1.02);}
   else if(cls==14||cls==3){la=6;lb=5;}
@@ -56,8 +56,8 @@ void main(){
     vec3 Lt=SUND*TB;if(Lt.z>.05&&dist<30.&&m<28){float h1=texture(tN,vec3(uv+Lt.xy/max(Lt.z,.3)*.014/SC[m],m)).b;micro=1.-clamp((h1-nt.b-.05)*3.2,0.,.8)*(1.-smoothstep(10.,30.,dist));}
     if(m==0||m==1||m==2||m==10||m==27||m==23||m==24){ // weather stains, streaks and hairline cracks on built things
       vec2 s=abs(Ng.y)>.7?vP.xz:vec2(dot(vP,normalize(cross(vec3(0,1,0),Ng)+1e-5)),vP.y);float st=fbm(s*.35),dr=vn(vec2(s.x*3.1,s.y*.22))*vn(vec2(s.x*.7,s.y*.6));
-      alb*=mix(1.,.52,smoothstep(.42,.75,st)*.75);alb*=mix(1.,.6,smoothstep(.3,.62,dr)*(1.-abs(Ng.y)));
-      if(m<2){float c=abs(vn(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(.35,1.,smoothstep(.0,.012+dist*.0004,c));}
+      alb*=mix(1.,.62,smoothstep(.45,.8,st)*.6);alb*=mix(1.,.72,smoothstep(.34,.7,dr)*(1.-abs(Ng.y)));
+      if(m<2){float c=abs(vn(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(1.,mix(.4,1.,smoothstep(.0,.010+dist*.0004,c)),smoothstep(.42,.6,vn(s*.21+5.)));}
       float moss=smoothstep(.55,.8,fbm(s*.8+7.))*smoothstep(.2,.9,Ng.y)*smoothstep(.55,.9,sky);alb=mix(alb,vec3(.055,.065,.03),moss*.8);
     }
   }else if(m==40){emi=alb*vX.x*24.;alb*=.1;rough=.3;}
