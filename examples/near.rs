@@ -1,0 +1,3 @@
+//! Lists the larger buildings near points: cargo run --example near DIR R x,z ...
+fn main() { let a: Vec<String> = std::env::args().skip(1).collect(); let r = |f: &str| std::fs::read(format!("{}/{f}.bin", a[0])).unwrap(); let m = rvk::map::Map::load(&r("city"), &r("ground"), &r("far")); let d: f32 = a[1].parse().unwrap();
+    for q in &a[2..] { let (x, z) = q.split_once(',').unwrap(); let c = rvk::m::v2(x.parse().unwrap(), z.parse().unwrap()); println!("== {q}"); for (i, b) in m.b.iter().enumerate() { if b.c.dist(c) < d && b.area > 250. { println!("{i} {:?} {:?} lev {} h {} c {:.0},{:.0} area {:.0} land {} dmg {:.2} {:?}", b.name, b.kind, b.lev, b.h, b.c.x, b.c.y, b.area, b.land, b.dmg, b.r.iter().take(24).map(|p| (p.x as i32, p.y as i32)).collect::<Vec<_>>()) } } } }
