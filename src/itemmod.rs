@@ -13,7 +13,7 @@ fn stock(b: &mut Mb, up: bool, c: u32) { b.m(c, WOOD); if up { b.with(T::ypr(v3(
 pub struct Wm { pub b: Mb, pub muzzle: V3, pub fore: Option<V3>, pub sight: f32 }
 /// builds a weapon with its fitted upgrades
 pub fn weapon(m: &str, k: u8) -> Wm {
-    let mut mb = Mb::new(); let b = &mut mb; let has = |f: u8| k & f != 0; let mut mz = v3(0., 0.05, 0.2); let mut fore = None; let mut sight = 0.075; let ex = if has(BARREL) { 0.12 } else { 0. };
+    let mut mb = Mb::new(); let b = &mut mb; let has = |f: u8| k & f != 0; let mut mz = v3(0., 0.05, 0.2); let mut fore = None; let mut sight = 0.075f32; let ex = if has(BARREL) { 0.12 } else { 0. };
     match m {
         "v_heima" => { grip(b, WD, WOOD); b.m(0x6a5a4a, RUST); b.rbox(v3(0., 0.03, 0.05), v3(0.034, 0.045, 0.16), 0.006); barrel(b, 0.042, 0.1, 0.23 + ex, 0.0115); b.m(0x8a7a50, CLOTH); b.lathe_z(v3(0., 0.035, 0.105), &[(0.027, -0.018), (0.028, 0.), (0.027, 0.018)], 10); b.m(STEEL, METAL); b.rbox(v3(0., -0.05, 0.055), v3(0.02, 0.1, 0.03), 0.004); b.cyl(v3(0., 0.045, -0.045), v3(0., 0.045, -0.02), 0.01, 0.01, 8); sights(b, 0.053, -0.01, 0.2 + ex); mz.z = 0.235 + ex }
         "v_skamm" => { grip(b, DARK, PLASTIC); b.m(STEEL, METAL); b.rbox(v3(0., 0.045, 0.07), v3(0.028, 0.034, 0.205), 0.006); b.m(DARK, METAL); b.rbox(v3(0., 0.02, 0.07), v3(0.025, 0.02, 0.18), 0.004); for i in 0..5 { b.cb(v3(0., 0.047, -0.015 + i as f32 * 0.007), v3(0.0295, 0.026, 0.003)) } barrel(b, 0.047, 0.16, 0.18 + ex, 0.009); sights(b, 0.062, -0.02, 0.16); mz.z = 0.185 + ex; mz.y = 0.047 }
@@ -39,6 +39,8 @@ pub fn weapon(m: &str, k: u8) -> Wm {
         "v_rora" => { b.m(0x7a7268, RUST); b.cyl(v3(0., -0.09, 0.), v3(0., 0.09, 0.), 0.022, 0.022, 10); for y in [-0.09, 0.09] { b.lathe(v3(0., y, 0.), &[(0., -0.015), (0.028, -0.015), (0.029, 0.), (0.028, 0.015), (0., 0.015)], 8) } b.m(0x9a2c20, PLASTIC); b.tube(&[(v3(0., 0.1, 0.), 0.003), (v3(0.03, 0.14, 0.), 0.003), (v3(0.05, 0.09, 0.02), 0.003)], 4, false); b.m(0x2a2a2a, CLOTH); b.cyl(v3(0., -0.02, 0.), v3(0., 0.02, 0.), 0.0235, 0.0235, 10) }
         _ => { b.m(0x8a9094, METAL); b.lathe(O, &[(0.03, -0.05), (0.036, -0.03), (0.036, 0.03), (0.03, 0.05), (0., 0.05)], 12); b.m(0x40c0ff, EMIT); b.b = [28, 0, 0, 0]; b.lathe(O, &[(0.0365, -0.008), (0.0365, 0.008)], 12); b.b = [0; 4] }
     }
+    // the eye goes above anything that sticks up in the middle
+    let top = mb.i.chunks(3).filter_map(|t| { let p: Vec<[f32; 3]> = t.iter().map(|i| mb.v[*i as usize].p).collect(); let r = |k: usize| p.iter().fold((f32::MAX, f32::MIN), |a, q| (a.0.min(q[k]), a.1.max(q[k]))); let (x, y, z) = (r(0), r(1), r(2)); (x.0 < 0.001 && x.1 > -0.001 && z.0 < mz.z * 0.7).then_some(y.1 + (0.05 - z.0).max(0.) * 0.055) }).fold(0f32, f32::max); if fore.is_some() || m == "v_nagla" || top < 0.13 { sight = sight.max(top + 0.004) } let b = &mut mb;
     if has(SCOPE) && !matches!(m, "v_skutul" | "v_rakettu") { let z = if fore.is_some() { 0.08 } else { 0.03 }; scope(b, sight - 0.02, z); sight += 0.025 } if has(SILENCER) { silencer(b, mz.y, mz.z, 0.019); mz.z += 0.16 } Wm { b: mb, muzzle: mz, fore, sight }
 }
 fn blade(b: &mut Mb, z0: f32, z1: f32, h: f32, tip: f32) { b.m(0xa0a4a8, CHROME); let p = [v2(z0, -h * 0.45), v2(z1 - (z1 - z0) * tip, -h * 0.5), v2(z1, h * 0.3), v2(z0, h * 0.5)]; let e = 0.002; let f = |v: V2, x: f32| v3(x, v.y, v.x); b.quad(f(p[0], e), f(p[3], e), f(p[2], e), f(p[1], 0.)); b.quad(f(p[1], 0.), f(p[2], -e), f(p[3], -e), f(p[0], -e)); b.quad2(f(p[3], e), f(p[3], -e), f(p[2], -e), f(p[2], e)) }

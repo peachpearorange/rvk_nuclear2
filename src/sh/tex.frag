@@ -4,7 +4,7 @@ float ph(vec2 p,float P){p=mod(p,P);return h12(p+float(uL)*17.3+.5);}
 float pn(vec2 p,float P){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(ph(i,P),ph(i+vec2(1,0),P),f.x),mix(ph(i+vec2(0,1),P),ph(i+vec2(1,1),P),f.x),f.y);}
 float pf(vec2 u,float P,int o){float a=.5,s=0.,w=0.;for(int i=0;i<o;i++){s+=a*pn(u*P,P);w+=a;P*=2.;a*=.53;}return s/w;}
 vec3 wor(vec2 u,float P){vec2 p=u*P,i=floor(p),f=fract(p);float a=9.,b=9.;float id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),c=mod(i+g,P);vec2 o=h22(c+float(uL)*7.1);float d=length(g+o-f);if(d<a){b=a;a=d;id=h12(c+3.7);}else if(d<b)b=d;}return vec3(a,b-a,id);}
-float S(float a,float b,float x){return smoothstep(a,b,x);}
+float S(float a,float b,float x){return sst(a,b,x);}
 float line(float d,float w){return 1.-S(w*.4,w,abs(d));}
 // returns rgb (display space, 0.5 grey = neutral), height in m
 vec4 M(vec2 u,out float r){r=.85;vec3 c=vec3(.5);float h=.5;float f=pf(u,4.,6),g=pf(u+.37,16.,5),k=pf(u+.71,64.,3);

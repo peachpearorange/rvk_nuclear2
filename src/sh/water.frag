@@ -8,5 +8,5 @@ void main(){vec3 V=CAM-vP;float d=length(V);V/=d;vec2 gu=(vP.xz-vec2(-1900.,-195
   vec3 deep=mix(vec3(.012,.035,.045),uC.rgb,uC.a);vec3 amb=mix(HOR,ZEN,.5);vec3 sc=deep*(amb*2.2+SUNC*max(SUND.y,0.)*1.1);
   vec3 bedc=vec3(.10,.095,.08)*(amb+SUNC*max(SUND.y,0.)*.8);float tr=exp(-max(dep,0.)/max(V.y,.2)*(uC.a>.5?1.6:.42));sc=mix(sc,bedc,tr*.85);
   float gl=pow(max(dot(normalize(V+SUND),N),0.),380.)*F[1].w;vec3 c=mix(sc,re,fr)+SUNC*gl*3.;
-  float wv=sin(dep*7.-t*1.3+texture(tNo,p/17.).r*7.);float fo=smoothstep(.55,.0,dep)*(.45+.55*smoothstep(.1,.8,wv))*smoothstep(.3,.62,texture(tNo,p/3.3+t*.01).r+.12);if(uW.w<=0.)c=mix(c,(amb+SUNC*.6)*.75,fo*.8);
-  oC=vec4(fog(c,vP),clamp(1.-tr*.55+fr,0.,1.)*smoothstep(-.02,.10,dep));}
+  float wv=sin(dep*7.-t*1.3+texture(tNo,p/17.).r*7.);float fo=sst(.55,.0,dep)*(.45+.55*sst(.1,.8,wv))*sst(.3,.62,texture(tNo,p/3.3+t*.01).r+.12);if(uW.w<=0.)c=mix(c,(amb+SUNC*.6)*.75,fo*.8);
+  oC=vec4(fog(c,vP),clamp(1.-tr*.55+fr,0.,1.)*sst(-.02,.10,dep));}

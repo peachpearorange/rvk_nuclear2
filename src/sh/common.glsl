@@ -1,5 +1,10 @@
 #version 300 es
 precision highp float; precision highp int; precision highp sampler2DArray; precision highp sampler2DArrayShadow;
+// smoothstep that is also defined when the edges run backwards
+float sst(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
+vec2 sst(vec2 a,vec2 b,vec2 x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
+vec2 sst(float a,float b,vec2 x){return sst(vec2(a),vec2(b),x);}
+vec3 sst(float a,float b,vec3 x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
 uniform vec4 F[84];
 #define CAM F[0].xyz
 #define TIME F[0].w
@@ -22,7 +27,7 @@ vec3 skyc(vec3 d){ // clear gradient plus sun glow; also used as fog colour and 
   float y=max(d.y,0.);float s=max(dot(d,SUND),0.);
   vec3 c=mix(HOR,ZEN,1.-exp(-y*4.2));
   c+=SUNC*(.10*pow(s,5.)+.16*pow(s,48.))*(1.-CLOUD*.85)*F[1].w;
-  return mix(c,GND,smoothstep(0.,-.25,d.y)*.6);}
+  return mix(c,GND,sst(0.,-.25,d.y)*.6);}
 vec3 fog(vec3 c,vec3 wp){vec3 v=wp-CAM;float l=length(v);vec3 d=v/max(l,1e-3);
   float k=.012;float a=max(CAM.y,-5.)*k,b=v.y*k;float t=abs(b)<1e-3?1.:(1.-exp(-b))/b;
   float o=FOGD*l*exp(-a)*clamp(t,0.,9.);return mix(skyc(normalize(vec3(d.x,max(d.y,.02),d.z))),c,exp(-o));}
