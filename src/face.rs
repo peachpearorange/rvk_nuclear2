@@ -1344,12 +1344,12 @@ pub fn hair_texture(size: usize) -> Vec<u8> {
                 let fiber = noise(x, t * 1.6, 71);
                 let m = noise(x * 0.25, t * 2., 13);
                 if k == 0 {
-                    let c = 0.73 + 0.19 * fiber + 0.1 * m;
+                    let c = 0.62 + 0.24 * fiber + 0.12 * m;
                     return [c, c, c, 1.]
                 }
                 let c =
-                    ([0.64, 0.84, 0.94, 0.66, 0.55, 0.63][k] + 0.32 * fiber +
-                                        0.23 * m - 0.1 + 0.12 * t).max(0.13);
+                    ([0.64, 0.80, 0.86, 0.60, 0.20, 0.63][k] + [0., 0.32, 0.32, 0.28, 0.06, 0.32][k] * fiber +
+                                        0.18 * m - 0.1 + 0.12 * t).clamp(0.06, 1.);
                 let alpha =
                     sat((fiber + 0.45 * m + [0., 0.61, 0.04, 0.28, 0.18, 0.1][k]
                                             - t * t * 0.6) * 2.) * sm(0.52, 0.25, bend.abs()) *
@@ -1509,7 +1509,7 @@ pub fn paint_skin(f: &Face, size: usize) -> Vec<u8> {
                 let mut c =
                     add(base,
                         mul([0.058, -0.042, -0.039],
-                            (0.47 + f.redness) * (1. - 0.55 * f.skin_tone) * flush +
+                            (0.30 + 0.40 * f.redness) * (1. - 0.55 * f.skin_tone) * flush +
                                 n * 0.22));
                 c =
                     add(c,

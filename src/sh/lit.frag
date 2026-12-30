@@ -66,12 +66,12 @@ void main(){
   else if(m==43){rough=.06;alb*=.3;alpha=.32;metal=0.;}
   else if(m==47){metal=1.;rough=.28;}
   else if(m==49){rough=.55;}
-  else if(m==51){rough=.22;sss=.4;}
-  else if(m==44&&uO.w>.5){vec4 A=texture(tH,vUV),R=texture(tHR,vUV);alb=A.rgb*A.rgb;rough=clamp(A.a,.2,1.);ao=R.b;sss=R.a;
+  else if(m==51){rough=.4;sss=.3;ao=.3;sky*=.55;}
+  else if(m==44&&uO.w>.5){vec4 A=texture(tH,vUV),R=texture(tHR,vUV);alb=A.rgb*A.rgb*vec3(.80,.82,.84);rough=clamp(A.a,.2,1.);ao=R.b;sss=R.a;
     vec4 po=texture(tN,vec3(vUV*22.,20));vec2 d1=dFdx(vUV),d2=dFdy(vUV);vec3 q1=cross(dpy,N),q2=cross(N,dpx);vec3 T=q1*d1.x+q2*d2.x,Bt=q1*d1.y+q2*d2.y;float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-20));
     vec2 k=(R.rg*2.-1.)*1.1+(po.rg*2.-1.)*.28*(1.-sst(1.5,5.,dist));N=normalize(N-T*iv*k.x-Bt*iv*k.y);}
   else if(m==46){vec4 A=texture(tHE,vUV);alb=A.rgb*A.rgb;rough=.07;sss=.2;}
-  else if(m==45){vec4 A=texture(tHA,vUV);alpha=A.a;if(alpha<.3)discard;alb*=A.rgb*A.rgb*2.1;rough=.5;sss=.3;}
+  else if(m==45){vec4 A=texture(tHA,vUV);alpha=A.a;if(alpha<.3)discard;alb*=A.rgb*A.rgb*1.35;float su=vUV.x*620.+sin(vUV.y*9.)*2.,sf=fract(su);su=floor(su);float st=mix(fract(sin(su*12.9898)*43758.5),fract(sin((su+1.)*12.9898)*43758.5),sf*sf*(3.-2.*sf));st=mix(st,.5,sst(.35,1.4,fwidth(vUV.x)*620.));alb*=.62+.76*st;alb/=1.+alb*.5;rough=.42;sss=.2;}
   if(uO.x>.5&&m!=43)alpha=uO.x>1.5?.55:alpha;
 #endif
   if(m==29)N=normalize(N*.35+vec3(0,1,0)); // blades catch light like the ground they stand on
