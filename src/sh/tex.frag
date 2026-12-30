@@ -9,7 +9,7 @@ float line(float d,float w){return 1.-S(w*.4,w,abs(d));}
 // returns rgb (display space, 0.5 grey = neutral), height in m
 vec4 M(vec2 u,out float r){r=.85;vec3 c=vec3(.5);float h=.5;float f=pf(u,4.,6),g=pf(u+.37,16.,5),k=pf(u+.71,64.,3);
  if(uL==0){vec3 w=wor(u,46.);float pit=S(.75,.95,pn(u*70.,70.))*S(.4,.7,f);h=.55+f*.18+g*.12+k*.12-pit*.4;c=vec3(.49,.5,.51)*(.72+f*.35+g*.16+k*.14)-pit*.12;float bd=line(fract(u.y*2.+.01)-.5,.008);h-=bd*.22;c*=1.-bd*.3;r=.86;}
- else if(uL==1){float ch=S(.60,.63,f*.62+g*.42);h=.6+g*.1+k*.22-ch*.35;c=vec3(.52)*(.86+g*.18+k*.1);c=mix(c,vec3(.40,.40,.39)*(.8+k*.4),ch);r=.8;}
+ else if(uL==1){float ch=S(.655,.685,f*.62+g*.42);h=.6+g*.1+k*.22-ch*.35;c=vec3(.52)*(.86+g*.18+k*.1);c=mix(c,vec3(.40,.40,.39)*(.8+k*.4),ch);r=.8;}
  else if(uL==2){float s=sin(u.x*6.28318*21.);h=.5+.5*s;float ru=S(.55,.75,f*.7+pn(vec2(u.x*42.,u.y*3.),42.)*.35);float sc=S(.985,1.,cos(u.x*6.28318*7.))*S(.94,1.,cos(u.y*6.28318*2.));c=vec3(.52)*(.8+.16*s+g*.12);c=mix(c,vec3(.36,.22,.15)*(.7+k*.7),ru*.8);c=mix(c,vec3(.2),sc);r=mix(.5,.95,ru);h+=sc*.3;}
  else if(uL==3){vec3 w=wor(u,90.),w2=wor(u+.3,38.);float st=S(.5,.15,w.x);h=.35+st*.4*w.z+k*.25+S(.35,.1,w2.x)*.25;c=vec3(.235,.24,.25)*(.65+f*.4+k*.2)+st*w.z*.10;r=.82;}
  else if(uL==4){float b=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 q=u*mat2(1,0,0,1);b=max(b,pn(vec2(q.x*110.+pn(q*9.+fi,9.)*6.,q.y*34.+fi*7.),1e4*0.+110.)*(.7+.3*pn(q*28.,28.)));}b=mix(b,pf(u,48.,4),.5);h=b;vec3 dry=vec3(.47,.43,.28),gr=vec3(.29,.34,.17),mo=vec3(.36,.40,.22);c=mix(gr,dry,S(.35,.7,f))*(.45+b*1.05);c=mix(c,mo*(.5+b),S(.55,.75,pf(u+.2,8.,4)));r=.95;}

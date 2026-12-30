@@ -24,7 +24,9 @@ impl Mb {
         self.v.push(Vx { p: self.t.p(p).a(), n: [n.x as i8, n.y as i8, n.z as i8, (self.sky * 127.) as i8], c: self.c, uv: [(uv.x * s) as i16, (uv.y * s) as i16], b: self.b }); self.v.len() as u32 - 1
     }
     pub fn tri(&mut self, a: u32, b: u32, c: u32) { self.i.extend([a, b, c]) }
-    pub fn quad_uv(&mut self, p: [V3; 4], uv: [V2; 4]) { let n = (p[2] - p[0]).cross(p[3] - p[1]); let a = self.vert(p[0], n, uv[0]); for k in 1..4 { self.vert(p[k], n, uv[k]); } self.i.extend([a, a + 1, a + 2, a, a + 2, a + 3]) }
+    /// texture coordinates are stored in 16 bits: keep them near zero, moved by a whole number of repeats
+    fn near<const N: usize>(uv: [V2; N]) -> [V2; N] { let o = v2((uv[0].x / 120.).floor() * 120., (uv[0].y / 120.).floor() * 120.); uv.map(|q| q - o) }
+    pub fn quad_uv(&mut self, p: [V3; 4], uv: [V2; 4]) { let uv = if self.c[3] < 41 { Self::near(uv) } else { uv }; let n = (p[2] - p[0]).cross(p[3] - p[1]); let a = self.vert(p[0], n, uv[0]); for k in 1..4 { self.vert(p[k], n, uv[k]); } self.i.extend([a, a + 1, a + 2, a, a + 2, a + 3]) }
     /// counter-clockwise quad, texture mapped in metres
     pub fn quad(&mut self, a: V3, b: V3, c: V3, d: V3) {
         let n = (c - a).cross(d - b).norm(); let (tx, ty) = if n.y.abs() > 0.9 { (v3(1., 0., 0.), v3(0., 0., 1.)) } else { let t = UP.cross(n).norm(); (t, n.cross(t)) };
@@ -33,7 +35,7 @@ impl Mb {
     pub fn quad2(&mut self, a: V3, b: V3, c: V3, d: V3) { self.quad(a, b, c, d); self.quad(d, c, b, a) }
     pub fn tri3(&mut self, a: V3, b: V3, c: V3) {
         let n = (b - a).cross(c - a).norm(); let (tx, ty) = if n.y.abs() > 0.9 { (v3(1., 0., 0.), v3(0., 0., 1.)) } else { let t = UP.cross(n).norm(); (t, n.cross(t)) };
-        let i = self.vert(a, n, v2(a.dot(tx), -a.dot(ty))); self.vert(b, n, v2(b.dot(tx), -b.dot(ty))); self.vert(c, n, v2(c.dot(tx), -c.dot(ty))); self.tri(i, i + 1, i + 2)
+        let uv = Self::near([a, b, c].map(|p| v2(p.dot(tx), -p.dot(ty)))); let i = self.vert(a, n, uv[0]); self.vert(b, n, uv[1]); self.vert(c, n, uv[2]); self.tri(i, i + 1, i + 2)
     }
     /// box from min to max corner; `skip` bits leave out -x +x -y +y -z +z
     pub fn boxs(&mut self, a: V3, b: V3, skip: u8) {

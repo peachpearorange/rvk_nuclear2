@@ -1,0 +1,2 @@
+//! Lists every name that can end up on a sign or as a place name: cargo run --example signs DIR
+fn main() { let d = std::env::args().nth(1).unwrap(); let r = |f: &str| std::fs::read(format!("{d}/{f}.bin")).unwrap(); let m = rvk::map::Map::load(&r("city"), &r("ground"), &r("far")); let mut v: Vec<String> = m.pts.iter().filter(|p| p.k != 8 && !p.name.is_empty()).map(|p| format!("{}\t{}", p.name, p.k)).chain(m.b.iter().filter(|b| !b.name.is_empty()).map(|b| format!("{}\t{:?}", b.name, b.kind))).collect(); v.sort(); v.dedup(); for q in v { println!("{q}") } }
