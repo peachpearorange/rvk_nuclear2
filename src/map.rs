@@ -48,6 +48,8 @@ impl Map {
     pub fn earth(&self, x: f32, z: f32) -> f32 { self.bil(x, z) }
     pub fn rubble_at(&self, x: f32, z: f32) -> f32 { let (u, v) = (((x - X0) / 2. - 0.5).clamp(0., 2046.99), ((z - Z0) / 2. - 0.5).clamp(0., 2046.99)); let (i, j) = (u as usize, v as usize); let (a, b) = (u - i as f32, v - j as f32); let k = j * 2048 + i; let g = |k: usize| self.rub[k] as f32; lerp(lerp(g(k), g(k + 1), a), lerp(g(k + 2048), g(k + 2049), a), b) / 64. }
     pub fn height(&self, x: f32, z: f32) -> f32 { let r = self.rubble_at(x, z); self.bil(x, z) + r + if r > 0.03 { (noise2(x * 0.9, z * 0.9) * 0.16 + noise2(x * 2.3, z * 2.3) * 0.07) * sat(r * 3.) } else { 0. } }
+    /// ground, or the floor of a hand-made building
+    pub fn stand(&self, x: f32, z: f32) -> f32 { if let Some(i) = self.bld_at(v2(x, z)) { let b = &self.b[i]; if b.land != 0 && b.land != 255 { return b.y0 } } self.height(x, z) }
     pub fn normal(&self, x: f32, z: f32) -> V3 { let e = 0.6; v3(self.height(x - e, z) - self.height(x + e, z), 2. * e, self.height(x, z - e) - self.height(x, z + e)).norm() }
     /// building whose footprint holds this point
     pub fn bld_at(&self, p: V2) -> Option<usize> { let i = ((p.x - X0) / 2.) as i32; let j = ((p.y - Z0) / 2.) as i32; for (a, b) in [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)] { let (x, y) = (i + a, j + b); if x < 0 || y < 0 || x >= 2048 || y >= 2048 { continue } let k = self.bi[y as usize * 2048 + x as usize]; if k != 0xffff && poly_in(&self.b[k as usize].r, p) { return Some(k as usize) } } None }
