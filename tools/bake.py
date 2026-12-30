@@ -92,21 +92,29 @@ print('geoid offset', geoid, 'sea dsm', np.median(dsm[seag]))
 dsm -= geoid
 ok = ~nd.binary_dilation(bm, iterations=3) & ~woods & ~seag & (dsm > -1) & (dsm < 90)
 low = nd.minimum_filter(np.where(ok, dsm, 1e3), 7); ok &= dsm < low+1.6+0*dsm      # drops cars, trees, walls
-v, w = np.where(ok, dsm, 0).astype(np.float32), ok.astype(np.float32)
-pyr = [(v, w)]
-while pyr[-1][0].shape[0] > 4:
-    a, b = pyr[-1]; n = a.shape[0]//2
-    a = a.reshape(n, 2, n, 2).sum((1, 3)); b = b.reshape(n, 2, n, 2).sum((1, 3)); s = np.where(b > 1, 1/np.maximum(b, 1e-6), 1); pyr.append((a*s, b*s))
-g = pyr[-1][0]/np.maximum(pyr[-1][1], 1e-6)
-for a, b in pyr[-2::-1]:
-    g = nd.zoom(g, 2, order=1, grid_mode=True, mode='nearest'); g = a+g*(1-np.minimum(b, 1))
-ground2 = nd.gaussian_filter(g, 2.2)
+def fill(ok):          # mean of the good cells, holes filled from coarser and coarser grids
+    v, w = np.where(ok, dsm, 0).astype(np.float32), ok.astype(np.float32); pyr = [(v, w)]
+    while pyr[-1][0].shape[0] > 4:
+        a, b = pyr[-1]; n = a.shape[0]//2
+        a = a.reshape(n, 2, n, 2).sum((1, 3)); b = b.reshape(n, 2, n, 2).sum((1, 3)); s = np.where(b > 1, 1/np.maximum(b, 1e-6), 1); pyr.append((a*s, b*s))
+    g = pyr[-1][0]/np.maximum(pyr[-1][1], 1e-6)
+    for a, b in pyr[-2::-1]:
+        g = nd.zoom(g, 2, order=1, grid_mode=True, mode='nearest'); g = a+g*(1-np.minimum(b, 1))
+    return g
+def cone(ok, slope, n=30):      # the highest surface under the good cells that is nowhere steeper than a street
+    h = np.where(ok, dsm, 1e3).reshape(N//2, 2, N//2, 2).min((1, 3)); h = np.maximum(h, nd.rank_filter(h, 2, size=3))      # one low cell alone does not count
+    for _ in range(n): h = np.minimum(np.minimum(h, nd.minimum_filter(h, footprint=nd.generate_binary_structure(2, 1))+slope*4), nd.minimum_filter(h, 3)+slope*5.66)
+    return h.repeat(2, 0).repeat(2, 1)
+# the surface model smears blocks of houses over yards and streets; among houses nothing may stand above the cone
+urban = (nd.distance_transform_edt(~bm)*GR < 45) & (nd.uniform_filter(bm.astype(np.float32), 61) > .06)
+rough = nd.gaussian_filter(fill(ok), 2.2); g = fill(ok & ((dsm < cone(ok, .08)+.8) | ~urban)); u = nd.gaussian_filter(urban.astype(np.float32), 5)
+ground2 = nd.gaussian_filter(g, 2.2)*(1-u)+nd.gaussian_filter(g, 5)*u
 ground = nd.uniform_filter(ground2, 2)[::2, ::2]
 land = np.clip(sdf4/14, 0, 1); ground = np.where(sdf4 > 0, np.maximum(ground, .4)*land+(1-land)*np.minimum(ground, 1.3), np.maximum(sdf4*.22, -7))
 print('ground', ground.min(), ground.max())
 for nme, la, lo in [('Hallgrimskirkja', 64.1418, -21.9268), ('Haskolinn', 64.1405, -21.9490), ('Tjornin', 64.1455, -21.9425), ('Perlan', 64.1292, -21.9190), ('Kringlan', 64.1305, -21.8950), ('Austurvollur', 64.1472, -21.9398), ('Landakot', 64.1476, -21.9490)]:
     x, z = xz(la, lo); print(nme, round(float(ground[int((z-Z0)/4), int((x-X0)/4)]), 1))
-canopy = np.clip(np.where(bm, 0, dsm-ground2), 0, 20); canopy[seag] = 0
+canopy = np.clip(np.where(bm, 0, dsm-rough), 0, 20); canopy[seag] = 0
 def gz(name, b): open(f'{OUT}/{name}', 'wb').write(gzip.compress(b, 9)); print(name, len(b), os.path.getsize(f'{OUT}/{name}'))
 def planes(a):          # 16 bit values, delta coded per row, split in low and high bytes: packs well
     a = a.astype(np.int32); dl = np.diff(a, axis=1, prepend=0); dl[:, 0] = np.diff(a[:, 0], prepend=0); u = ((dl << 1) ^ (dl >> 31)).astype(np.uint32)

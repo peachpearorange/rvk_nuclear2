@@ -1,13 +1,15 @@
 # RVK Nuclear
 
 A first-person game in the ruins of Reykjavík: wander, scavenge, craft, talk, survive. All text in the game is Icelandic.
+**Play it in the browser: https://peachpearorange.github.io/rvk_nuclear2/**
+
 Written in Rust without an engine or any dependency, compiled to WebAssembly, drawn with WebGL2, on one thread.
 
 ## Play
 
 W A S D walk, Shift sprint, Space jump or climb, C sneak, E use or talk, Q take all, F torch, left mouse fire or strike, right mouse aim or block,
 R reload (hold to put the weapon away), G grenade, V tell a companion to wait or follow, T wait, Tab Kubbur (the menu), M map, J quests,
-1–9 favourites, mouse wheel in lists. Sleep in a bed or on a mattress to save.
+1–9 favourites (press the number on a thing in Kubbur to choose it), mouse wheel in lists. Sleep in a bed or on a mattress to save.
 
 ## Build
 

@@ -24,6 +24,8 @@ impl ColSet {
 }
 #[derive(Clone, Copy, Debug)] pub struct Hit { pub t: f32, pub n: V3, pub m: u8, pub p: V3, pub glass: bool }
 #[derive(Default)] pub struct Phys { pub sets: Vec<(u64, ColSet)>, pub dynb: Vec<Obb> }
+impl Moved { /// how much of a rise was a step up or down and not the slope of the ground
+    pub fn jolt(&self, was: V3) -> f32 { let d = self.p - was; if self.n.y < 0.5 { return 0. } d.y + (self.n.x * d.x + self.n.z * d.z) / self.n.y } }
 impl Phys {
     pub fn put(&mut self, id: u64, c: ColSet) { self.del(id); self.sets.push((id, c)) }
     pub fn del(&mut self, id: u64) { self.sets.retain(|s| s.0 != id) }
