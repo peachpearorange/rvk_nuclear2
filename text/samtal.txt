@@ -3897,3 +3897,259 @@ Hann er kominn að lesa af hitamælinum. Það er annar maður. Ég var búin a�
 :n6a
 Hann sagði henni að það væri farið að frysta. Hún bað hann um að vera góður og taka inn köttinn.
 > Bless. -> .
+
+@herdis
+:byrja [!hitt_herdis]
+Herdís Ormsdóttir. Ég þarf að vita hver opnaði hjálminn á Hallgrími í fyrrakvöld. Og hvernig. Ég næ mínum ekki upp.
+> Hvar varstu þegar hjálmurinn var opnaður? {+hitt_herdis} -> kvold
+> Hvað manstu frá síðasta deginum uppi? {+hitt_herdis} -> brud
+> Hvernig maður var Hallgrímur? {+hitt_herdis} -> hallgrimur
+> Hvernig þekkirðu Hallmar? {+hitt_herdis} -> hitt
+> Bless. {+hitt_herdis} -> .
+:byrja [!h1_b1]
+Jæja. Hvað vantar þig að vita?
+> Hvar varstu þegar hjálmurinn var opnaður? {+h1_b1} -> kvold
+> Hvað manstu frá síðasta deginum uppi? {+h1_b1} -> brud
+> Hvað geturðu sagt mér um Hallmar? {+h1_b1} -> hitt
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_b1} -> eins
+> Bless. {+h1_b1} -> .
+:byrja [!h1_b2]
+Er eitthvað að frétta af hjálminum?
+> Hvar varstu þegar hjálmurinn var opnaður? {+h1_b2} -> kvold
+> Hvað manstu frá síðasta deginum uppi? {+h1_b2} -> brud
+> Hvað geturðu sagt mér um Hallmar? {+h1_b2} -> hitt
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_b2} -> eins
+> Bless. {+h1_b2} -> .
+:byrja
+Nú, þú aftur. Hvað vantar þig?
+> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> brud
+> Hvað geturðu sagt mér um Hallmar? -> hitt
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] -> eins
+> Bless. -> .
+:kvold [!h1_kvold]
+Við lyftuna með Hallmari. Ég hélt dyrunum opnum. Vörður sagði í hátalaranum að einhver hefði opnað hjálminn á Hallgrími. Við fórum beint til hans.
+> Segðu mér aftur frá kvöldinu. {+h1_kvold} -> kvold
+> Hvert ætlaðirðu með lyftunni? {+h1_kvold} -> hallgrimur
+> Hvað var Hallmar að gera þarna? {+h1_kvold} -> hitt
+> Bless. {+h1_kvold} -> .
+:kvold [!h1_kvold2]
+Ég var komin inn í lyftuna. Hallmar stóð frammi á gangi. Ég hélt við hurðina og bað hann að koma með mér upp. Svo heyrðum við í Verði.
+> Segðu mér aftur frá kvöldinu. {+h1_kvold2} -> kvold
+> Hvert ætlaðirðu með lyftunni? {+h1_kvold2} -> hallgrimur
+> Af hverju vildirðu fá Hallmar með? {+h1_kvold2} -> hitt
+> Bless. {+h1_kvold2} -> .
+:kvold [!h1_kvold3]
+Við vorum við lyftuna. Ég var með höndina á milli hurðanna þegar Vörður lét vita af Hallgrími. Hallmar fór strax af stað. Ég varð eftir að losa höndina.
+> Segðu mér aftur frá kvöldinu. {+h1_kvold3} -> kvold
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_kvold3} -> eins
+> Hvert ætlaðirðu með lyftunni? {+h1_kvold3} -> hallgrimur
+> Hvað geturðu sagt mér um Hallmar? {+h1_kvold3} -> hitt
+> Bless. {+h1_kvold3} -> .
+:kvold
+Nei, ég ætla ekki að fara einu sinni enn yfir það sem gerðist í fyrrakvöld.
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] -> eins
+> Hvert ætlaðirðu með lyftunni? -> hallgrimur
+> Hvað geturðu sagt mér um Hallmar? -> hitt
+> Bless. -> .
+:brud [!h1_brud]
+Anna dóttir okkar Hallmars gifti sig í Dómkirkjunni. Það var í lok október. Við fórum beint hingað niður eftir athöfnina.
+> Segðu mér aftur frá brúðkaupinu. {+h1_brud} -> brud
+> Vissi Anna að þið væruð að fara? {+h1_brud} -> brud
+> Voruð þið Hallmar gift? {+h1_brud} -> hitt
+> Bless. {+h1_brud} -> .
+:brud [!h1_brud2]
+Ég sagði Önnu frá því í skrúðhúsinu rétt fyrir giftinguna. Hallmar vildi bíða fram yfir veisluna. Við áttum að vera komin hingað klukkan fjögur. Ég vissi að við næðum aldrei í veisluna.
+> Segðu mér aftur frá brúðkaupinu. {+h1_brud2} -> brud
+> Hvernig tók Anna því? {+h1_brud2} -> brud
+> Hvað geturðu sagt mér um Hallmar? {+h1_brud2} -> hitt
+> Bless. {+h1_brud2} -> .
+:brud [!h1_brud3]
+Anna spurði hvort við yrðum lengi niðri. Ég sagði fram á vor. Svo fór hún út á tröppur til Hallmars og ég sótti bílinn. Nei, ég sótti fyrst kápuna hennar inn í kirkju.
+> Segðu mér aftur frá brúðkaupinu. {+h1_brud3} -> brud
+> Hvað varð um Önnu? {+h1_brud3} -> hallgrimur
+> Hvar varstu í fyrrakvöld? {+h1_brud3} -> kvold
+> Bless. {+h1_brud3} -> .
+:brud
+Æ, nei. Ég treysti mér ekki til að segja þér aftur frá því þegar ég kvaddi hana Önnu.
+> Hvað varð um Önnu? -> hallgrimur
+> Hvar varstu í fyrrakvöld? -> kvold
+> Bless. -> .
+:hitt [!h1_hitt]
+Við Hallmar vorum gift í nítján ár. Eftir skilnaðinn sá ég hann varla nema á aðfangadagskvöld hjá Önnu. Nú vill hann helst hafa mig hjá sér allan sólarhringinn. Hann er hræddur um að Vörður skipti mér út fyrir upptöku ef ég dey á meðan hann er í hleðslu.
+> Segðu mér meira um Hallmar. {+h1_hitt} -> hitt
+> Hvað veistu um þessar upptökur? {+h1_hitt} -> opna
+> Hvað varð um Önnu? {+h1_hitt} -> hallgrimur
+> Hvar voruð þið í fyrrakvöld? {+h1_hitt} -> kvold
+> Bless. {+h1_hitt} -> .
+:hitt [!h1_hitt2]
+Eftir að við Hallmar skildum kom hann yfirleitt til Önnu á aðfangadagskvöld þegar ég var að fara. Nú biður hann mig að sitja hjá sér meðan hann er í hleðslu. Hann vill að ég sé á sama stað þegar hann vaknar.
+> Segðu mér meira um Hallmar. {+h1_hitt2} -> hitt
+> Hvað veistu um þessar upptökur? {+h1_hitt2} -> opna
+> Hvað varð um Önnu? {+h1_hitt2} -> hallgrimur
+> Hvar voruð þið í fyrrakvöld? {+h1_hitt2} -> kvold
+> Bless. {+h1_hitt2} -> .
+:hitt
+Ég ætla ekki að segja þér meira um okkar mál. Þú getur talað við Hallmar sjálfan.
+> Hvað veistu um þessar upptökur? -> opna
+> Hvað varð um Önnu? -> hallgrimur
+> Hvar voruð þið í fyrrakvöld? -> kvold
+> Bless. -> .
+:hallgrimur [!h1_hallgrimur]
+Hallgrímur var nákvæmur. Hann skráði hvert einasta símtal sem hann tók meðan hann sat vaktina við dyrasímann. Í fyrradag fann ég nafnið hennar Önnu í bókinni, viku eftir sprenginguna. Hann neitaði að segja mér hvert hann hefði sent hana svo ég hótaði að opna á honum hjálminn. Ég ætlaði upp í anddyrið að leita að upptökunni úr dyrasímanum.
+> Segðu mér aftur frá Hallgrími. {+h1_hallgrimur} -> hallgrimur
+> Hvar varstu þegar hjálmurinn var opnaður? {+h1_hallgrimur} -> kvold
+> Vissi Hallmar af símtalinu? {+h1_hallgrimur} -> hitt
+> Af hverju viltu opna þinn hjálm? {+h1_hallgrimur} -> opna
+> Bless. {+h1_hallgrimur} -> .
+:hallgrimur [!h1_hallgrimur2]
+Hallgrímur skrifaði alltaf hjá sér hvað klukkan var þegar fólk hringdi og hvað símtalið tók langan tíma. Ég fletti til baka um heila viku til að gá hvort ég hefði lesið dagsetninguna vitlaust. En það stóð þarna að Anna hefði hringt viku eftir sprenginguna. Ég fékk ekki upp úr honum hvert hann hefði vísað henni.
+> Segðu mér aftur frá Hallgrími. {+h1_hallgrimur2} -> hallgrimur
+> Hvar varstu þegar hjálmurinn var opnaður? {+h1_hallgrimur2} -> kvold
+> Vissi Hallmar af símtalinu? {+h1_hallgrimur2} -> hitt
+> Af hverju viltu opna þinn hjálm? {+h1_hallgrimur2} -> opna
+> Bless. {+h1_hallgrimur2} -> .
+:hallgrimur
+Ég er búin að segja þér það sem ég veit um símtalið. Ég vil ekki tala meira um Hallgrím.
+> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
+> Vissi Hallmar af símtalinu? -> hitt
+> Af hverju viltu opna þinn hjálm? -> opna
+> Bless. -> .
+:eins [h1_kvold2,!h1_eins]
+Já. Ég sagði að við hefðum farið beint til Hallgríms. Það tók mig svolitla stund að ná hendinni lausri. Ég sá Hallmar beygja fyrir hornið á meðan.
+> Segðu mér aftur frá kvöldinu. {+h1_eins} -> kvold
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_eins} -> eins
+> Heldurðu að Hallmar sé upptaka? {+h1_eins} -> hitt
+> Viltu að ég opni hjálminn þinn? {+h1_eins} -> opna
+> Bless. {+h1_eins} -> .
+:eins [!h1_eins2]
+Já, ég sagði að við hefðum verið við lyftuna. Á ég að þurfa að taka það fram í hvert skipti hvor okkar var inni í henni?
+> Segðu mér aftur frá kvöldinu. {+h1_eins2} -> kvold
+> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_eins2} -> eins
+> Heldurðu að Hallmar sé upptaka? {+h1_eins2} -> hitt
+> Viltu að ég opni hjálminn þinn? {+h1_eins2} -> opna
+> Bless. {+h1_eins2} -> .
+:eins
+Nú er nóg komið af þessu. Spurðu mig um eitthvað annað.
+> Segðu mér aftur frá kvöldinu. -> kvold
+> Heldurðu að Hallmar sé upptaka? -> hitt
+> Viltu að ég opni hjálminn þinn? -> opna
+> Bless. -> .
+:opna [!h1_opna]
+Opnaðu hjálminn á mér og segðu mér hvort ég sé hérna enn. Vörður viðurkenndi að hann hefði sett upptökur í staðinn fyrir sum þeirra sem dóu. Hann neitar að segja mér hver. Ég vil vita hvort ég er sjálf að fara upp að leita að dóttur minni.
+> Segðu mér aftur hvað þú vilt að ég geri. {+h1_opna} -> opna
+> Hvað segir Hallmar um þetta? {+h1_opna} -> hitt
+> Hvað varð um dóttur þína? {+h1_opna} -> hallgrimur
+> Segðu mér aftur frá kvöldinu. {+h1_opna} -> kvold
+> Bless. {+h1_opna} -> .
+:opna [!h1_opna2]
+Ég þarf að fá þig til að taka lokið af hjálminum á mér og gá hvort hann sé tómur. Ég vil fá að vita það áður en ég fer upp.
+> Segðu mér aftur hvað þú vilt að ég geri. {+h1_opna2} -> opna
+> Hvað segir Hallmar um þetta? {+h1_opna2} -> hitt
+> Hvað varð um dóttur þína? {+h1_opna2} -> hallgrimur
+> Segðu mér aftur frá kvöldinu. {+h1_opna2} -> kvold
+> Bless. {+h1_opna2} -> .
+:opna
+Ég er búin að segja þér hvað ég vil.
+> Hvað segir Hallmar um þetta? -> hitt
+> Hvað varð um dóttur þína? -> hallgrimur
+> Segðu mér aftur frá kvöldinu. -> kvold
+> Bless. -> .
+@hallmar
+:byrja [!hitt_hallmar]
+Hallmar Gíslason heiti ég. Ég var bankastjóri hérna uppi. Mig langar að biðja þig að finna þann sem opnaði hjálminn á Hallgrími. Ég þarf að fá að vita hvort hann var tómur þegar viðkomandi tók lokið af.
+> Hvar varstu þegar hjálmurinn var opnaður? {+hitt_hallmar} -> kvold
+> Hvað manstu frá síðasta deginum uppi? {+hitt_hallmar} -> brud
+> Hvernig maður var Hallgrímur? {+hitt_hallmar} -> hallgrimur
+> Hvernig þekkirðu Herdísi? {+hitt_hallmar} -> hitt
+> Bless. {+hitt_hallmar} -> .
+:byrja
+Gott að þú skyldir koma aftur. Ég hef verið að hugsa um það sem þú spurðir mig um.
+> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> brud
+> Hvað geturðu sagt mér um Herdísi? -> hitt
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Bless. -> .
+:kvold [!h2_kvold]
+Ég man vel hvar ég var þegar við fréttum af því.
+
+Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
+> Segðu mér aftur frá kvöldinu. {+h2_kvold} -> kvold
+> Hvert ætlaði Herdís? {+h2_kvold} -> hallgrimur
+> Hvað hefurðu þekkt Herdísi lengi? {+h2_kvold} -> hitt
+> Bless. {+h2_kvold} -> .
+:kvold [!h2_kvold2]
+Já, ég skal rifja þetta upp fyrir þig.
+
+Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
+> Segðu mér aftur frá kvöldinu. {+h2_kvold2} -> kvold
+> Hvert ætlaði Herdís? {+h2_kvold2} -> hallgrimur
+> Af hverju kallar hún þig ekki Halla lengur? {+h2_kvold2} -> hitt
+> Bless. {+h2_kvold2} -> .
+:kvold
+Ég skal reyna að fara svolítið hægar yfir þetta núna.
+
+Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
+> Segðu mér aftur frá kvöldinu. -> kvold
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Hvert ætlaði Herdís? -> hallgrimur
+> Hvað geturðu sagt mér um Herdísi? -> hitt
+> Bless. -> .
+:brud [!h2_brud]
+Þann dag gifti hún Anna okkar Herdísar sig.
+
+Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
+> Segðu mér aftur frá brúðkaupinu. {+h2_brud} -> brud
+> Hvað varð um Önnu? {+h2_brud} -> hallgrimur
+> Voruð þið Herdís gift? {+h2_brud} -> hitt
+> Bless. {+h2_brud} -> .
+:brud [!h2_brud2]
+Það er ein stund sem ég man sérstaklega vel frá brúðkaupinu.
+
+Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
+> Segðu mér aftur frá brúðkaupinu. {+h2_brud2} -> brud
+> Sástu Önnu aftur? {+h2_brud2} -> hallgrimur
+> Hvað geturðu sagt mér um Herdísi? {+h2_brud2} -> hitt
+> Bless. {+h2_brud2} -> .
+:brud
+Mér þykir vænt um að þú skulir vilja heyra um hana Önnu mína aftur.
+
+Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
+> Segðu mér aftur frá brúðkaupinu. -> brud
+> Hvað varð um Önnu? -> hallgrimur
+> Segðu mér frá kvöldinu í fyrrakvöld. -> kvold
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Bless. -> .
+:hitt
+Við Herdís vorum gift í nítján ár. Þegar skipafélagið hennar átti í erfiðleikum var ég sá sem gekk frá sölunni á síðasta skipinu. Ég hafði lofað henni að hún fengi fram á mánudag til að útvega peningana en ég skrifaði undir á föstudeginum. Hún sótti um skilnað um vorið. Mig langar að þú finnir upptökuna úr dyrasímanum fyrir hana svo hún þurfi ekki að fara ein upp.
+> Segðu mér aftur frá Herdísi. -> hitt
+> Hvað er á upptökunni? -> hallgrimur
+> Af hverju ferðu ekki með henni? -> opna
+> Hvar voruð þið í fyrrakvöld? -> kvold
+> Bless. -> .
+:hallgrimur
+Hallgrímur var vinur minn og ég treysti honum fyrir lyklunum að bankanum. Viku eftir sprenginguna hringdi Anna dóttir okkar Herdísar niðri í anddyrinu og bað hann að hleypa sér inn. Hann las upp fyrir hana fyrirmælin um að engum skyldi hleypt inn í geymsluna. Ég hafði sjálfur skrifað undir þau. Þegar hann sagði mér þetta í fyrradag langaði mig að rífa af honum hjálminn.
+> Segðu mér aftur frá Hallgrími. -> hallgrimur
+> Vissi Herdís að þú skrifaðir undir? -> hitt
+> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
+> Af hverju skiptir máli hvort hann var tómur? -> opna
+> Bless. -> .
+:eins [h2_kvold2,!h2_eins]
+Nei, ég sagði það ekki alveg eins. Ég þurfti að hugsa mig um núna áðan. Viltu halda í höndina á mér á meðan ég reyni aftur?
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] {+h2_eins} -> eins
+> Segðu mér aftur frá kvöldinu. {+h2_eins} -> kvold
+> Hvað ertu hræddur um? {+h2_eins} -> opna
+> Bless. {+h2_eins} -> .
+:eins
+Nei, ég sagði það ekki alveg eins. Ég þurfti að hugsa mig um núna áðan. Viltu halda í höndina á mér á meðan ég reyni aftur?
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Segðu mér aftur frá kvöldinu. -> kvold
+> Hvað ertu hræddur um? -> opna
+> Bless. -> .
+:opna
+Opnaðu hjálminn á mér og segðu mér hvort ég sé hérna enn. Vörður sagði mér að sum okkar væru dáin og að hann léti upptökur tala fyrir þau. Ég ætlaði að fara með Herdísi upp en svo fór ég að hugsa um hvað hún gerði ef ég þagnaði um leið og við færum út úr geymslunni. Hún myndi bera mig alla leið hingað niður aftur.
+> Segðu mér aftur hvað þú vilt að ég geri. -> opna
+> Hvað segir Herdís um þetta? -> hitt
+> Segðu mér aftur frá kvöldinu. -> kvold
+> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Bless. -> .
