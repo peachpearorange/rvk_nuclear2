@@ -22,4 +22,5 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 - x east, y up, z south, metres; `map::ll(lat, lon)`. The camera looks along +z and x points left. Heading h (0 = north) is yaw = PI − h.
 - Use `sst` instead of `smoothstep` in shaders; edges may run backwards.
 - A frame has 8 ms. New things are made a little at a time: `World::stream` for the city, `Heads::work` for faces. Check with `bench`.
+- `node tools/agent.js serve DIR`, then `node tools/agent.js "go m12; press E"`: the game in words (`text.rs`), for a player without a screen.
 - Before a push: `cargo test`, `python3 tools/check_text.py`, `python3 tools/quests.py`, `bash tools/build.sh`.
