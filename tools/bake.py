@@ -1,6 +1,6 @@
 """Turns raw map downloads (OSM json, ArcticDEM tiles, aerial mosaic) into data/city.bin, data/ground.bin and data/far.bin.
 usage: python3 tools/bake.py RAW_DIR      (see tools/README.md for how RAW_DIR is fetched)"""
-import json, math, struct, sys, gzip, os
+import json, math, struct, sys, gzip, os, glob
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -11,8 +11,12 @@ _p = math.radians(LA0)
 MZ = 111132.92 - 559.82*math.cos(2*_p) + 1.175*math.cos(4*_p)
 MX = 111412.84*math.cos(_p) - 93.5*math.cos(3*_p)
 def xz(la, lo): return (lo-LO0)*MX, -(la-LA0)*MZ
-X0, Z0, SZ = -1900.0, -1950.0, 4096
-def load(n): return json.load(open(f'{RAW}/osm/{n}.json'))['elements']
+X0, Z0, WX, WZ = -5228.0, -3230.0, 12288, 9216      # keep in step with src/map.rs
+def load(n):          # one download may be split over several files that overlap
+    o = {}
+    for f in sorted(glob.glob(f'{RAW}/osm/{n}.json')+glob.glob(f'{RAW}/osm/{n}_*.json')):
+        for e in json.load(open(f))['elements']: o.setdefault((e['type'], e['id']), e)
+    return list(o.values())
 class Mosaic:
     def __init__(s, n):
         s.a = np.array(Image.open(f'{RAW}/{n}.png')); s.z, s.x0, s.y0, _, _ = map(int, open(f'{RAW}/{n}.txt').read().split())
@@ -26,7 +30,7 @@ def sid(s):
     s = (s or '')[:80]
     if s not in SI: SI[s] = len(STR); STR.append(s)
     return SI[s]
-q = lambda v: max(-32767, min(32767, int(round(v*10))))
+q = lambda v: int(round(v*10))
 def geom(e): return [xz(p['lat'], p['lon']) for p in e.get('geometry', []) if p]
 def rings(e, role='outer'):
     if e['type'] == 'way': return [geom(e)] if role == 'outer' else []
@@ -55,54 +59,54 @@ def clean(p, eps=.35, orient=True):
     if len(s) < 3: return None
     if orient and area(s) < 0: s = s[::-1]
     return s
-inside = lambda p, m=0: X0+m < p[0] < X0+SZ-m and Z0+m < p[1] < Z0+SZ-m
+inside = lambda p, m=0: X0+m < p[0] < X0+WX-m and Z0+m < p[1] < Z0+WZ-m
 def cen(p): return sum(a[0] for a in p)/len(p), sum(a[1] for a in p)/len(p)
 
-print('raster'); GR = 2.0; N = SZ//2
-gx, gz = np.meshgrid(X0+(np.arange(N)+.5)*GR, Z0+(np.arange(N)+.5)*GR)
+print('raster'); GR = 2.0; NX, NZ = WX//2, WZ//2
+gx, gz = np.meshgrid((X0+(np.arange(NX)+.5)*GR).astype(np.float32), (Z0+(np.arange(NZ)+.5)*GR).astype(np.float32))
 dem = Mosaic('dem_city'); far = Mosaic('dem_far'); sat = Mosaic('sat')
-dsm = sample(dem.height(), *dem.px(gx, gz))
-def poly_mask(polys, res=GR, n=N):
-    im = Image.new('L', (n, n)); d = ImageDraw.Draw(im)
+dsm = sample(dem.height(), *dem.px(gx, gz)).astype(np.float32); del gx, gz
+def poly_mask(polys, res=GR):
+    im = Image.new('L', (NX, NZ)); d = ImageDraw.Draw(im)
     for p in polys:
         if len(p) > 2: d.polygon([((a-X0)/res, (b-Z0)/res) for a, b in p], fill=1)
     return np.array(im, bool)
 blds = load('bld'); roads = load('road'); areas = load('area'); nodes = load('node')
 bm = poly_mask([r for e in blds for r in rings(e)])
-# --- sea: flood from open water, stopped by the coastline (drawn on a 1 m raster)
-im = Image.new('L', (SZ, SZ)); d = ImageDraw.Draw(im)
-for e in load('coast'): d.line([(a-X0, b-Z0) for a, b in geom(e)], fill=1, width=2)
+# --- sea: flood from open water, stopped by the coastline
+im = Image.new('L', (NX, NZ)); d = ImageDraw.Draw(im)
+for e in load('coast'): d.line([((a-X0)/GR, (b-Z0)/GR) for a, b in geom(e)], fill=1, width=1)
 for e in roads:
     if e['tags'].get('man_made') in ('pier', 'breakwater'):
-        g = geom(e)
-        if len(g) > 3 and math.dist(g[0], g[-1]) < .1: d.polygon([(a-X0, b-Z0) for a, b in g], fill=1)
-        else: d.line([(a-X0, b-Z0) for a, b in g], fill=1, width=5)
-lab, _ = nd.label(np.array(im) == 0); sea = np.zeros((SZ, SZ), bool)
-for la, lo in [(64.1555, -21.915), (64.1300, -21.9640), (64.1205, -21.9500), (64.1530, -21.9645), (64.1516, -21.9380), (64.1495, -21.9080)]:
-    x, z = xz(la, lo); i, j = int(x-X0), int(z-Z0)
-    if 0 <= i < SZ and 0 <= j < SZ and lab[j, i]: sea |= lab == lab[j, i]
+        g = [((a-X0)/GR, (b-Z0)/GR) for a, b in geom(e)]
+        if len(g) > 3 and math.dist(g[0], g[-1]) < .1: d.polygon(g, fill=1)
+        else: d.line(g, fill=1, width=2)
+lab, _ = nd.label(np.array(im) == 0); sea = np.zeros((NZ, NX), bool)
+for la, lo in [(64.1555, -21.915), (64.1300, -21.9640), (64.1205, -21.9500), (64.1530, -21.9645), (64.1516, -21.9380), (64.1495, -21.9080), (64.1620, -21.9900), (64.1450, -22.0100), (64.1640, -22.0310), (64.1080, -21.9350), (64.1000, -21.9600), (64.1600, -21.8000)]:
+    x, z = xz(la, lo); i, j = int((x-X0)/GR), int((z-Z0)/GR)
+    if 0 <= i < NX and 0 <= j < NZ and lab[j, i]: sea |= lab == lab[j, i]
 print('sea share', sea.mean())
-sdf = nd.distance_transform_edt(~sea)-nd.distance_transform_edt(sea)      # + on land
-sdf4 = nd.uniform_filter(sdf, 4)[2::4, 2::4]
+sdf = ((nd.distance_transform_edt(~sea)-nd.distance_transform_edt(sea))*GR).astype(np.float32); sdf -= np.sign(sdf)*GR/2      # + on land
+sdf4 = nd.uniform_filter(sdf, 2)[1::2, 1::2]
 # --- bare ground from the surface model
 woods = poly_mask([r for e in areas if e['tags'].get('natural') in ('wood', 'scrub') or e['tags'].get('landuse') == 'forest' for r in rings(e)])
-seag = sea[1::2, 1::2]
-geoid = np.median(dsm[(sdf[1::2, 1::2] > 3) & (sdf[1::2, 1::2] < 9) & ~bm])-2.6
+seag = sea
+geoid = np.median(dsm[(sdf > 3) & (sdf < 9) & ~bm])-2.6
 print('geoid offset', geoid, 'sea dsm', np.median(dsm[seag]))
 dsm -= geoid
-ok = ~nd.binary_dilation(bm, iterations=3) & ~woods & ~seag & (dsm > -1) & (dsm < 90)
+ok = ~nd.binary_dilation(bm, iterations=3) & ~woods & ~seag & (dsm > -1) & (dsm < 200)
 low = nd.minimum_filter(np.where(ok, dsm, 1e3), 7); ok &= dsm < low+1.6+0*dsm      # drops cars, trees, walls
 def fill(ok):          # mean of the good cells, holes filled from coarser and coarser grids
     v, w = np.where(ok, dsm, 0).astype(np.float32), ok.astype(np.float32); pyr = [(v, w)]
-    while pyr[-1][0].shape[0] > 4:
-        a, b = pyr[-1]; n = a.shape[0]//2
-        a = a.reshape(n, 2, n, 2).sum((1, 3)); b = b.reshape(n, 2, n, 2).sum((1, 3)); s = np.where(b > 1, 1/np.maximum(b, 1e-6), 1); pyr.append((a*s, b*s))
+    while pyr[-1][0].shape[0] > 9:
+        a, b = pyr[-1]; n, m = a.shape[0]//2, a.shape[1]//2
+        a = a.reshape(n, 2, m, 2).sum((1, 3)); b = b.reshape(n, 2, m, 2).sum((1, 3)); s = np.where(b > 1, 1/np.maximum(b, 1e-6), 1); pyr.append((a*s, b*s))
     g = pyr[-1][0]/np.maximum(pyr[-1][1], 1e-6)
     for a, b in pyr[-2::-1]:
         g = nd.zoom(g, 2, order=1, grid_mode=True, mode='nearest'); g = a+g*(1-np.minimum(b, 1))
     return g
 def cone(ok, slope, n=30):      # the highest surface under the good cells that is nowhere steeper than a street
-    h = np.where(ok, dsm, 1e3).reshape(N//2, 2, N//2, 2).min((1, 3)); h = np.maximum(h, nd.rank_filter(h, 2, size=3))      # one low cell alone does not count
+    h = np.where(ok, dsm, 1e3).reshape(NZ//2, 2, NX//2, 2).min((1, 3)); h = np.maximum(h, nd.rank_filter(h, 2, size=3))      # one low cell alone does not count
     for _ in range(n): h = np.minimum(np.minimum(h, nd.minimum_filter(h, footprint=nd.generate_binary_structure(2, 1))+slope*4), nd.minimum_filter(h, 3)+slope*5.66)
     return h.repeat(2, 0).repeat(2, 1)
 # the surface model smears blocks of houses over yards and streets; among houses nothing may stand above the cone
@@ -112,7 +116,7 @@ ground2 = nd.gaussian_filter(g, 2.2)*(1-u)+nd.gaussian_filter(g, 5)*u
 ground = nd.uniform_filter(ground2, 2)[::2, ::2]
 land = np.clip(sdf4/14, 0, 1); ground = np.where(sdf4 > 0, np.maximum(ground, .4)*land+(1-land)*np.minimum(ground, 1.3), np.maximum(sdf4*.22, -7))
 print('ground', ground.min(), ground.max())
-for nme, la, lo in [('Hallgrimskirkja', 64.1418, -21.9268), ('Haskolinn', 64.1405, -21.9490), ('Tjornin', 64.1455, -21.9425), ('Perlan', 64.1292, -21.9190), ('Kringlan', 64.1305, -21.8950), ('Austurvollur', 64.1472, -21.9398), ('Landakot', 64.1476, -21.9490)]:
+for nme, la, lo in [('Hallgrimskirkja', 64.1418, -21.9268), ('Haskolinn', 64.1405, -21.9490), ('Tjornin', 64.1455, -21.9425), ('Perlan', 64.1292, -21.9190), ('Kringlan', 64.1305, -21.8950), ('Austurvollur', 64.1472, -21.9398), ('Landakot', 64.1476, -21.9490), ('Grotta', 64.1646, -22.0222), ('Valhusahaed', 64.1515, -21.9925), ('Mjodd', 64.1100, -21.8420), ('Upper Breidholt', 64.1010, -21.8130), ('Ellidaa', 64.1150, -21.8300), ('new crater', 64.12394, -21.83389)]:
     x, z = xz(la, lo); print(nme, round(float(ground[int((z-Z0)/4), int((x-X0)/4)]), 1))
 canopy = np.clip(np.where(bm, 0, dsm-rough), 0, 20); canopy[seag] = 0
 def gz(name, b): open(f'{OUT}/{name}', 'wb').write(gzip.compress(b, 9)); print(name, len(b), os.path.getsize(f'{OUT}/{name}'))
@@ -148,7 +152,6 @@ def building(e, ring):
     t = e['tags']; r = clean(ring)
     if not r or not inside(cen(r), 4) or abs(area(r)) < 5: return None
     if len(r) > 60: r = clean(ring, 1.2) or r
-    m = Image.new('L', (N, N)) if False else None
     xs = [p[0] for p in r]; zs = [p[1] for p in r]; i0, i1 = int((min(xs)-X0)/GR), int((max(xs)-X0)/GR)+2; j0, j1 = int((min(zs)-Z0)/GR), int((max(zs)-Z0)/GR)+2
     im = Image.new('L', (i1-i0, j1-j0)); ImageDraw.Draw(im).polygon([((a-X0)/GR-i0, (b-Z0)/GR-j0) for a, b in r], fill=1); mk = np.array(im, bool)
     ins = nd.binary_erosion(mk); ins = ins if ins.sum() >= 4 else mk
@@ -199,7 +202,13 @@ for nme in ('Hallgrímskirkja', 'Harpa', 'Perlan', 'Kringlan', 'Ráðhús Reykja
         if b['name'] == nme: print(nme, round(b['H'], 1), b['lev'], round(b['A']), b['id'])
 o = bytearray()
 def P(f, *a): o.extend(struct.pack('<'+f, *a))
-def pts(r): P('B', len(r)); [P('hh', q(a), q(b)) for a, b in r]
+def vi(v):
+    v = v*2 if v >= 0 else -v*2-1
+    while v > 127: o.append(v & 127 | 128); v >>= 7
+    o.append(v)
+def pts(r):          # the first corner whole, the others as steps
+    P('B', len(r)); x = y = 0
+    for a, b in r: a, b = q(a), q(b); vi(a-x); vi(b-y); x, y = a, b
 body = []
 P('I', len(B))
 for b in B:
@@ -272,10 +281,11 @@ for e in nodes:
     elif t.get('leisure') == 'picnic_table': k = 55
     elif t.get('barrier') in ('bollard', 'block'): k = 56
     elif t.get('amenity') == 'charging_station': k = 57
+    elif t.get('man_made') == 'lighthouse': k = 59
     elif t.get('man_made') == 'mast' or t.get('man_made') == 'antenna': k = 58
     if k: L.append((k, x, z, sid(n)))
 P('I', len(L))
-for k, x, z, n in L: P('BhhH', k, q(x), q(z), n)
+for k, x, z, n in L: P('B', k); vi(q(x)); vi(q(z)); P('H', n)
 print('distant houses'); L = []
 for e in load('far'):
     g = geom(e)
@@ -290,5 +300,5 @@ for e in load('far'):
 P('I', len(L))
 for x, z, w, dd, a, h in L: P('hhBBBB', int(x/2), int(z/2), min(255, int(w)), min(255, int(dd)), int((a % math.pi)/math.pi*255), min(255, int(h*3)))
 s = '\n'.join(x.replace('\n', ' ') for x in STR).encode(); hd = struct.pack('<I', len(s))+s
-gz('city.bin', hd+bytes(o)); print(len(STR), 'strings')
+gz('city.bin', hd+bytes(o)); print(len(STR), 'strings', len(B), 'buildings'); assert len(B) < 65535 and len(STR) < 65535
 Image.fromarray(np.clip(ground*4, 0, 255).astype(np.uint8)).save(f'{RAW}/ground_view.png')

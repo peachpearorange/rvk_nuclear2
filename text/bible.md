@@ -765,4 +765,46 @@ Hvert númer er ein upptaka. Hvíld á milli endurtekninga miðast við að fól
 Mælikvarði 1:1. Viðmiðunarpunktar eru hús, miðjur húsaþyrpinga eða hlutar svæðis þar sem ferðafólk á leið um. Tjörnin er merkt á austurbakka, Hljómskálagarður við skálann, Öskjuhlíð við Strók, höfnin á Ægisgarði og Landakot við spítalann. Gígurinn er í skurðpunkti miðlína brauta 13/31 og 19/01. Radíus mælir hvenær staður finnst. Skemmdir og innra skipulag árið 2076 eru skáldskapur. Landið austan og sunnan kortsins sést úr háum húsum. Við mörkin fara hestalestir úr augsýn, engin spilanleg úthverfi taka við.
 
 Kortagrunnur og staðsetningar © [þátttakendur í OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0, úr [Íslandsskrá Geofabrik](https://download.geofabrik.de/europe/iceland.html). Staðanöfn í leik miðast við það sem fólk kallar húsin, líka þegar búið er að skipta um skilti.
+## 11 · Upp eftir og út á Nes
 
+„Af hverju enginn á Hlemmi minnist á Aukapottinn? Sá sem nefnir hann fer næst eftir leir.“
+
+### Það sem gerðist við árnar
+
+Leirinn fer í kringum reykrörin á vögnunum. Hann er brúnn eins og allt annað í tvö hundruð metra út frá miðjum potti. Sjötíu metrar milli barma. Árvatnið tekur sveig fram hjá, tært yfir steinum. Í botninum stendur grænt vatn. Á tröppunni niður í það er far eftir hurð sem opnaðist út. Fólk hefur alltaf vitað að þarna sprakk líka. Í Fellunum segja þau að það hafi verið sú þriðja af fjórum. Amma hafði séð þristinn á járninu.
+
+**Handa okkur.** Sílóin frá 1989 komu í hlutum. Sama steypumót með átta eyrum fyrir skoðunarlúgur á öllum fjórum. V3 var geymd við árnar á meðan hægt var að flytja hana á völl. V1, V2 og V3 fóru úr landi 2024. V4 undir brautamótunum, hvít rönd ofan á, síðasta skoðun 12. júlí. Hvorki kassarnir hjá Möggu né kvittunin í Höfða segja til um hvað fór í tómt síló á eftir.
+
+Þangað fór sprengiefni fyrir gangagerð. Birgðir til tveggja vetra samkvæmt leigusamningi í Sundahöfn. Ofan á geymslunni stóð skúr með olíukyndingu. Þegar Hákon sprengdi kl. 16.42.08 fór skúrinn af sökklinum. Það logaði í olíunni í ellefu mínútur áður en birgðirnar sprungu. Loftið á sílóinu féll niður. Olía úr þró fór yfir bakkann og brann þar. Undir öskunni er enn olíumettuð möl. Þörungaskánina má fletta af pollinum. Hún krumpast upp við stigann í norðanátt.
+
+Við barminn sjást öll átta eyrun, beggja vegna á járninu eru rifur eftir skóflutennur og yfir þristinn er soðið LEIGT. Í Rafstöðinni frá 1921 eru tvö högg á pappír, á milli þeirra beiðni um slöngu. Á Vatnsenda er afrit af skeyti úr skúrnum. Enginn þessara staða segir hver lokaði vellinum. G01–12 standa óhögguð.
+
+### Fjara
+
+Á Valhúsahæð sjást ljós niðri í sjó vestur undir Gróttu. Af eiðinu má telja gluggana á heilli hæð í blokk. Þeir slokkna frá báðum endum. Síðast fer örlítið ljós í miðjunni sem fer á undan manni yfir á þurrt. Á flóði kl. 00–05 og 12–17 er sjór yfir eiðinu. Á fjöru kl. 06–11 og 18–23 liggja þangflyksur á ljósum ferningum í sandinum. Stundum er eins og kveikt sé undir vængjunum á kríunum.
+
+Við vörumóttökuna á Eiðistorgi fór fram talning þeirra sem komust vestur eftir seinna höggið. Fjörutíu glerrúður úr þakinu fóru í lok á gömul lendingarljós í fjörunni. Eitt fyrir hverja íbúð á hæð björgunarfólksins í Fellunum. Úr gamla athugunarbyrginu við kirkjuna var hægt að sjá hvaða perur þurfti að laga. Heimkomur voru tilkynntar um Vatnsenda. Það átti að slökkva hjá hverjum um sig þegar búið væri að svara að heiman. Miðljósið er á floti í löngu bandi.
+
+**Í dag.** Már í vitanum kveikir á öllum á hverju flóði og tekur út raðir eftir gömlum svarlista. Systir hans Halla í Fellunum heldur að enn vanti fólkið í miðíbúðinni. Sá reitur er merktur 0 á bakhlið listans. Þar bjó enginn. Það var herbergið við þvottahúsið þar sem tekið var á móti óskilabörnum. Sá sem sat yfir þeim átti að fá svar síðastur svo hann færi ekki heim. Már var fimmtán ára. Þau gleymdu að leysa hann af. Hann fór með síðasta barninu út í vita í leit að móður þess. Hann hefur fengið borgað fyrir næturvaktina úr hússjóði í 38 ár. Barnið sér nú um sjóðinn. Hún veit alveg hvað núllið þýðir.
+
+### Þrjú félög
+
+**Gangurinn · gangur.** Samfelld gata á jarðhæð í lengstu blokk landsins. Brotið í gegnum öll stigahúsin frá öðrum enda hússins til hins, um 350 metra. Fjórða hvert herbergi við götuna stendur opið. Það er fyrir alla, með gluggum og dyrum út. Íbúar á öllum fjórum hæðum. Selja hita, vinnu og gistingu í samkeppni við Hlemm. Vilja póstafgreiðsluna í Mjódd. Ullarpeysur, númer á öxl úr gömlum lyklakippum. Tala í dyrum, telja í stigahúsum. „Það er stutt í hann, hann er bara tveimur ruslarennum austar.“ Böruliðið fær að sofa í báða enda. Umboðið verður að fara út til að komast á milli.
+
+Húsfélagið keypti Burðarás af dánarbúi húsgagnaflutningamanns. Hann hafði samið um að bera píanó upp á fjórðu fyrir ekkju og fá að búa hjá henni. Hún dó á meðan hann var á leiðinni upp. Hann sat eftir í brynjunni með hljóðfærið á þriðju og beið þess að erfingjarnir kæmu sér saman um hvort hann mætti sleppa. Í dag ber brynjan fólk í bað. Það er hægt að spila á píanóið að neðan úr stiganum.
+
+**Stúkan · stuka.** Á Laugardalsvelli býr fólk í smáskúrum úr eldhússkápahurðum uppi á milli sætanna í vesturstúkunni. Þau vilja fá heita vatnið úr stóru lauginni í ofnana. Vesti úr fánum, derhúfur með raðnúmeri á skyggni. „Hjá okkur eru fjórir heima og einn í láni.“ Borga Hrossadeildinni fyrir áburð á völl sem þau leigja henni fyrir beit. Kaupa aldrei af Svölunum síðan þau keyptu sitt eigið þak.
+
+**Næturgestir · gestir.** Halda vöruhóteli í Sundahöfn, taka vörur úr húsum í gæslu og selja upp í skuld eftir eina nótt. Vilja fá allar innkeyrslur í Kópavogi undir sig. Olíukápur og gleraugu, hengilás í hnappagati. „Hvað ætlið þið að vera með hjólið lengi hjá okkur?“ Óttast vog Króksins. Telja Umboðið ódýrt þegar það þarf að sækja eitthvað þungt. Við ystu dyr má tala við fólk.
+
+### Heimilisfólk og erindi
+
+B1 Valdi í Rafstöðinni vill fá lokið mælt í eyrum. B2 Fríða á höfninni heimtar sönnun fyrir því að einhver hafi tekið við vörunni. B3 Ólöf á Vatnsenda þekkir ritvillu bróður síns í skeyti og vísar á talninguna á Eiðistorgi og byrgið. B4 Már fær loks kveðjuna frá Ólöfu. B5 Halla vísar á sjóðinn. Vera getur fellt vaktina niður og Már kemur heim eða fengið hana viðurkennda sem vitavörslu og haldið honum úti. Á báðum stöðum má spyrja eftir á.
+
+Á Ganginum selur Lóa af gluggakistunni. H20 Hún og Bogi í Stúkunni skiptast á ástabréfum í skó. H21 Geiri í brynjunni þarf fé fyrir baðferð út úr húsi. H22 Einar vill fá úr því skorið á bókasafninu í Gerðubergi hvar í stafrófinu skuli geyma Ægi, hundinn. Vera situr á sjóðnum í barnastól með bogann tekinn af.
+
+Í Stúkunni selur Bogi sæti sem snúa undan velli. H23 Díana dæmir leik við fjarstadda gesti. H24 Kári á í deilu við Svan í Vesturbæjarlaug um pott og aðgang fyrir sundbörn. Stúkan á bekkina við rennibrautirnar í Laugardalslaug, Svanur á tappann.
+
+H25 Miði í Mjódd er Bakfær í einkennisbúningi síðasta bílstjórans. Hann vill fá farangur sinn úr Smáralind. H26 Þura á Árbæjarsafni vill fá hús sitt af sýningarskrá. Það er búið í öllum húsunum, líka torfkirkjunni. H27 Leifur undir hvítu bogunum á Borgarholtinu rekur lit úr gleri upp í tuttugu hæða turninn við Smáratorg. H28 Yrsa í Gerðubergi eltir útlán í gamla læknishúsið í Nesi. H29 Þór á Eiðistorgi kaupir gler úr athugunarbyrgi.
+
+Á mörkum yfirráðasvæðis gesta stendur Selma við rennibrautina og Rögnvaldur í Smáralind. Hann hefur séð loftmyndina. Nína á tuttugustu hæð telur hús sem enn standa. Það eru næstum öll húsin. Á kvöldin sér hún þvert gegnum þau, út um eldhúsgluggann hjá fólki sem hún þekkti í sjón. Í grasagarðinum er grindverkið um húsdýrin á kafi í rabarbara.

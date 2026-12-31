@@ -1,5 +1,5 @@
 in vec3 vP;layout(location=0) out vec4 oC;uniform sampler2D tNo;uniform sampler2D tH;uniform vec4 uW;uniform vec4 uC;
-void main(){vec3 V=CAM-vP;float d=length(V);V/=d;vec2 gu=(vP.xz-vec2(-1900.,-1950.))/4096.;bool in_=all(greaterThan(gu,vec2(0)))&&all(lessThan(gu,vec2(1)));
+void main(){vec3 V=CAM-vP;float d=length(V);V/=d;vec2 gu=(vP.xz-MAPO)/MAPS;bool in_=all(greaterThan(gu,vec2(0)))&&all(lessThan(gu,vec2(1)));
   float bed=in_?texture(tH,gu).r:-7.;float dep=vP.y-bed;if(in_&&dep<-.02)discard;
   vec2 p=vP.xz;float am=uW.w>0.?.35:1.;vec2 n=vec2(0);float t=TIME;
   n+=(texture(tNo,p/23.+t*vec2(.013,.008)).gb-.5)*.55;n+=(texture(tNo,p/7.1-t*vec2(.021,-.017)).gb-.5)*.42;n+=(texture(tNo,p/91.+t*.004).gb-.5)*.6;n+=(texture(tNo,p/2.1+t*vec2(-.05,.03)).gb-.5)*.22;

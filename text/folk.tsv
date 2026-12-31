@@ -44,3 +44,24 @@ dori	Dóri	m	49	svalir	regn		12	1	0	0	0	3 skuggahverfi Work;6 hofdatorg Work;11 
 finnur	Finnur	m	75	ohad	lopi		3	.2	1	0	0	8 grettisgata Eat;10 kjallari_vestur Work;15 kjallari_austur Work;19 grettisgata Sit;21 grettisgata Lie
 solvi	Sölvi	m	41	ohad	ledur		13	.1	0	1	0	6 hlemmur Cook;9 hljomskalagardur Cook;14 norraena_husid Work;18 hlemmur Cook;22 hlemmur Lie
 dis	Dís	k	38	ohad	ulpa	h_der	5	.5	0	0	0	4 kjarvalsstadir Stand;8 hlemmur Stand;15 klambratun Lean;18 klambratun Stand;21 hlemmur Lie
+valdi	Valdi	m	71	ohad	galli		3	0.1	0.7	0	0.8	6 rafstodin Hammer;14 rafstodin Read;20 rafstodin Eat;23 rafstodin Lie
+frida	Fríða	k	54	gestir	regn		7	0.4	0.7	0	0	6 sundahofn Weigh;14 sundahofn Type;20 sundahofn Eat;23 sundahofn Lie
+olof	Ólöf	k	65	vakt	vakt	h_rad	8	0.7	0.7	0	0	6 vatnsendi Type;14 vatnsendi Lean;20 vatnsendi Eat;23 vatnsendi Lie
+mar	Már	m	53	ohad	sjo	h_sjo	12	0.1	0.7	0	0	6 grotta Work;14 grotta Sit;20 grotta Eat;23 grotta Lie
+halla	Halla	k	58	gangur	lopi		14	0.4	0.7	0	0	6 langa Read;14 langa Talk;20 langa Eat;23 langa Lie
+vera	Vera	k	40	gangur	vesti		5	0.7	0	0	0.8	6 langa Weigh;14 langa Read;20 langa Eat;23 langa Lie
+loa	Lóa	k	36	gangur	lopi		15	0.1	0	0	0	6 langa Work;14 langa Weigh;20 langa Eat;23 langa Lie
+geiri	Geiri	m	49	gangur	burdaras		0	0.4	0	1	0	6 langa Stand;14 langa Work;20 langa Eat;23 langa Lie
+einar	Einar	m	23	gangur	galli	h_der	1	0.7	0	2	0	6 langa Play;14 langa Cook;20 langa Eat;23 langa Lie
+bogi	Bogi	m	38	stuka	vesti		4	0.1	0	0	0	6 laugardalsvollur Weigh;14 laugardalsvollur Hammer;20 laugardalsvollur Eat;23 laugardalsvollur Lie
+diana	Díana	k	44	stuka	galli	h_der	2	0.4	0	0	0.8	6 laugardalsvollur Stand;14 laugardalsvollur Play;20 laugardalsvollur Eat;23 laugardalsvollur Lie
+kari	Kári	m	60	stuka	vesti		13	0.7	0.7	2	0	6 laugardalsvollur Hammer;14 laugardalsvollur Talk;20 laugardalsvollur Eat;23 laugardalsvollur Lie
+svanur	Svanur	m	67	ohad	sloppur		3	0.1	0.7	0	0	6 vesturbaejarlaug Sit;14 vesturbaejarlaug Work;20 vesturbaejarlaug Eat;23 vesturbaejarlaug Lie
+midi	Miði	m	52	stod	stod		0	0	0	0	0	6 mjodd Stand;14 mjodd Lean;20 mjodd Stand;23 mjodd Sit
+thura	Þura	k	64	ohad	kjoll		8	0.7	0.7	0	0	6 arbaejarsafn Cook;14 arbaejarsafn Hammer;20 arbaejarsafn Eat;23 arbaejarsafn Lie
+leifur	Leifur	m	31	ohad	ledur		12	0.1	0	0	0.8	6 kopavogskirkja Work;14 kopavogskirkja Crouch;20 kopavogskirkja Eat;23 kopavogskirkja Lie
+yrsa	Yrsa	k	42	ohad	jakkafot		14	0.4	0	0	0	6 gerduberg Read;14 gerduberg Type;20 gerduberg Eat;23 gerduberg Lie
+thor	Þór	m	28	krokur	sjo	h_der	5	0.7	0	2	0	6 eidistorg Hammer;14 eidistorg Weigh;20 eidistorg Eat;23 eidistorg Lie
+selma	Selma	k	33	gestir	galli	h_gler	15	0.1	0	0	0	6 laugardalslaug Lean;14 laugardalslaug Work;20 laugardalslaug Eat;23 laugardalslaug Lie
+rogn	Rögnvaldur	m	47	gestir	regn		0	0.4	0	1	0	6 smaralind Sit;14 smaralind Stand;20 smaralind Eat;23 smaralind Lie
+nina	Nína	k	56	svalir	svalir	h_gler	1	0.7	0.7	0	0.8	6 turninn_smara Crouch;14 turninn_smara Read;20 turninn_smara Eat;23 turninn_smara Lie

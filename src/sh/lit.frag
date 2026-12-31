@@ -1,6 +1,6 @@
 in vec3 vP;in vec3 vN;in vec4 vC;in vec2 vUV;flat in int vM;in vec3 vL;in vec4 vX;
 layout(location=0) out vec4 oC;
-uniform sampler2DArray tA;uniform sampler2DArray tN;uniform sampler2DArrayShadow tS;uniform sampler2D tG;uniform sampler2D tT;uniform sampler2D tH;uniform sampler2D tHR;uniform sampler2D tHE;uniform sampler2D tHA;uniform sampler2D tScr;
+uniform sampler2DArray tA;uniform sampler2DArray tN;uniform sampler2DArrayShadow tS;uniform sampler2D tG;uniform sampler2D tC;uniform sampler2D tT;uniform sampler2D tH;uniform sampler2D tHR;uniform sampler2D tHE;uniform sampler2D tHA;uniform sampler2D tScr;
 uniform vec4 uO; // x: opacity mode, y: outline/hit glow, z: hologram, w: head texture present
 const float SC[32]=float[32](2.,2.,1.6,2.5,1.6,1.6,1.8,1.6,1.2,1.2,1.,.8,1.2,1.2,.35,.4,2.4,1.,1.,1.,.3,.6,2.2,1.,1.,.4,.4,2.5,1.,1.,1.,2.);
 float vx(vec2 p){return vn(p);}
@@ -22,8 +22,8 @@ void main(){
   vec3 alb=vC.rgb*vC.rgb;float rough=.8,ao=1.,metal=0.,sky=max(vC.a,0.),alpha=1.,sss=0.,micro=1.;vec3 emi=vec3(0);int m=vM;
   vec3 dpx=dFdx(vP),dpy=dFdy(vP);
 #ifdef TERRAIN
-  vec2 uw=vP.xz;vec2 gu=(uw-vec2(-1900.,-1950.))/4096.;vec2 jit=(vec2(vn(uw*1.7),vn(uw*1.7+31.))-.5)*1.6+(vec2(vn(uw*7.),vn(uw*7.+3.))-.5)*.7;
-  vec4 g=texture(tG,gu);vec4 gj=texelFetch(tG,ivec2(gu*4096.+jit),0);
+  vec2 uw=vP.xz;vec2 gu=uw-MAPO;vec2 jit=(vec2(vn(uw*1.7),vn(uw*1.7+31.))-.5)*1.6+(vec2(vn(uw*7.),vn(uw*7.+3.))-.5)*.7;
+  bool wide=uO.x>.5;vec4 g=wide?texture(tC,gu/MAPS):texture(tG,gu/2048.);vec4 gj=wide?texelFetch(tC,clamp(ivec2(gu/4.+jit),ivec2(0),ivec2(MAPS/4.)-1),0):texelFetch(tG,ivec2(gu+jit)&2047,0);
   if(g.a>.93)discard;
   vec3 gn=cross(dpx,dpy);if(dot(gn,CAM-vP)*sign(gn.y)<0.)discard; // the ground is never seen from below, as in a cellar
   float road=(g.r-.5)*16.,path=(g.g-.5)*16.;int cls=int(gj.b*255.+.5);float rub=clamp(g.a*1.25,0.,1.);
@@ -48,8 +48,8 @@ void main(){
   if(road<0.){col*=.82+.3*vn(uw*.37);float cr=abs(vn(uw*.55)-.5)+abs(vn(uw*2.1)-.5)*.35;col*=mix(.32,1.,sst(.0,.035,cr));col*=mix(.62,1.,sst(0.,.55,-road));}
   if(la==4)col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,mix(.62,.5,w))*vec3(.86,.93,.95);
   if(la!=3&&la!=0)col*=.75+.5*vn(uw*.05);
+  if(cls==17&&road>0.)col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,.38)*(.34+.75*vn(uw*.021)*vn(uw*.09+9.)+.28*n2);
   alb=col*2.4;ao=nt.a;vec2 nn=(nt.rg*2.-1.)*(1.-sst(60.,300.,dist)*.6);N=normalize(N+vec3(nn.x,0,nn.y)*1.1);
-  float shore=(texture(tH,(vP.xz-vec2(-1900.,-1950.))/4096.).r);
   if(vP.y<1.1){float k=sst(1.1,.35,vP.y+n2*.4);alb*=mix(1.,.42,k);rough=mix(rough,.35,k);}
   {vec3 L=SUND;float h0=nt.b;vec2 o=L.xz/max(L.y,.25)*.022;float h1=texture(tN,vec3((uw+o)/SC[w>.5?lb:la],w>.5?lb:la)).b;micro=1.-clamp((h1-h0-.06)*3.,0.,.75)*(1.-sst(12.,40.,dist));}
 #else
@@ -90,7 +90,7 @@ void main(){
   vec3 amb=mix(GND,mix(HOR,ZEN,.45),N.y*.5+.5)*vis;
   amb+=F[8].rgb*(.6+.4*N.y); // light that leaks into rooms
   vec3 c=dif*amb*ao;
-  float sh=(ndl>0.||sss>0.)&&sky>.02?shad(vP,normalize(vN),max(ndl,0.)):0.;
+  float sh=(ndl>0.||sss>0.)&&sky>.02?shad(vP,normalize(vN)*(gl_FrontFacing||m==28?1.:-1.),max(ndl,0.)):0.;
   if(sss>0.){vec3 wr=vec3(.42,.16,.08)*sss;vec3 dd=clamp((ndl+wr)/(1.+wr),0.,1.);c+=dif*SUNC*dd*sh*micro;if(m>=28&&m<=30)c+=dif*SUNC*vec3(.7,.9,.3)*pow(max(dot(-V,L),0.),3.)*.8*sh;}
   else c+=dif*SUNC*max(ndl,0.)*sh*micro;
   if(sh>.004&&ndl>0.)c+=ggx(N,V,L,rough,f0)*SUNC*sh*micro;
@@ -101,7 +101,7 @@ void main(){
   if(F[9].w>0.&&m!=42){vec3 l=F[9].xyz-vP;float d2=dot(l,l);float d=sqrt(d2);l/=d;float ca=dot(-l,F[10].xyz);float sp=sst(.90,.985,ca)*(.72+.28*sst(.93,.99,ca))+.05*sst(.6,.95,ca);sp*=F[9].w*2.6/(1.+d2*.028);vec3 lc=vec3(1.,.93,.80)*sp;float nl=max(dot(N,l),0.);c+=(dif*nl+ggx(N,V,l,rough,f0)*.7)*lc*mix(ao,1.,.3);}
   c+=emi;
   if(uO.y>0.)c=mix(c,vec3(.35,1.,.5)*(.25+pow(1.-abs(dot(N,V)),2.)*1.2),uO.y*.55);
-  if(uO.z>0.){float ln=.75+.25*sin(gl_FragCoord.y*1.6+TIME*3.);float f=pow(1.-abs(dot(N,V)),1.6);c=vec3(.12,1.,.42)*(.18+f*1.5+dot(alb,vec3(.35)))*ln*1.6;if(uO.z>1.5){float y=vP.y;float sl=1.-N.y;bool ter=uO.z<2.5;vec3 gn=normalize(vN);sl=1.-gn.y;float fy=y/4.,ct=1.-sst(0.,1.4,abs(fract(fy)-.5)/max(fwidth(fy),.004));vec2 gr=abs(fract(vP.xz/256.)-.5)/max(fwidth(vP.xz/256.),vec2(1e-4));float gl=1.-sst(0.,1.2,min(gr.x,gr.y));vec4 mg=texture(tG,(vP.xz-vec2(-1900.,-1950.))/4096.);float mr=ter?1.-sst(-.3,.5,(mg.r-.5)*16.):0.;c=ter?vec3(.03,.42,.17)*(.05+ct*.35+sl*1.2+gl*.18+mr*.75):vec3(.10,.95,.42)*(.10+.62*max(dot(gn,normalize(vec3(.6,.5,.5))),0.)+.16*gn.y);if(ter&&y<.25)c=vec3(.02,.16,.13)*(.35+.3*step(.92,fract(vP.z/24.)));oC=vec4(c,1.);return;}oC=vec4(c,.8);return;}
+  if(uO.z>0.){float ln=.75+.25*sin(gl_FragCoord.y*1.6+TIME*3.);float f=pow(1.-abs(dot(N,V)),1.6);c=vec3(.12,1.,.42)*(.18+f*1.5+dot(alb,vec3(.35)))*ln*1.6;if(uO.z>1.5){float y=vP.y;float sl=1.-N.y;bool ter=uO.z<2.5;vec3 gn=normalize(vN);sl=1.-gn.y;float fy=y/4.,ct=1.-sst(0.,1.4,abs(fract(fy)-.5)/max(fwidth(fy),.004));vec2 gr=abs(fract(vP.xz/256.)-.5)/max(fwidth(vP.xz/256.),vec2(1e-4));float gl=1.-sst(0.,1.2,min(gr.x,gr.y));vec4 mg=texture(tC,(vP.xz-MAPO)/MAPS);float mr=ter?1.-sst(-.3,.5,(mg.r-.5)*16.):0.;c=ter?vec3(.03,.42,.17)*(.05+ct*.35+sl*1.2+gl*.18+mr*.75):vec3(.10,.95,.42)*(.10+.62*max(dot(gn,normalize(vec3(.6,.5,.5))),0.)+.16*gn.y);if(ter&&y<.25)c=vec3(.02,.16,.13)*(.35+.3*step(.92,fract(vP.z/24.)));oC=vec4(c,1.);return;}oC=vec4(c,.8);return;}
 #ifndef NOFOG
   c=fog(c,vP);
 #endif

@@ -122,3 +122,74 @@
 20 | Fá Völu til að leita að barnamiða frá desember eða gá í skápinn með Dís um hádegi. | vala
 30 | Fylgja Dís að svefnvagninum og ákveða hvort ýta eigi á bjölluna. | hlemmur
 100 | Dís kann nú skil á fyrstu ferð sinni upp á Hlemm.
+@B1 Átta eyru
+10 | Skoða skiltið á barmi Aukapottsins og taka kalkið úr stiganum til Valda í Rafstöðinni. | holan
+20 | Lesa tímana á rúllunni í tölvu Rafstöðvarinnar og bera þá undir Valda. | rafstodin
+100 | Á milli högganna komst kona alla leið upp á veg á sokkunum.
+@B2 Fullt hús
+10 | Spyrja Fríðu á vöruhótelinu í Sundahöfn um skóna. | frida
+20 | Sækja afhendingarbókina og lesa disklinginn með leigusamningnum í Sundahöfn. Sýna Fríðu bókina. | sundahofn
+30 | Lesa næturpóst vigtarinnar á tölvunni og segja Fríðu hvað bílarnir vógu. | frida
+100 | Tómt síló fékk nýjan leigjanda. Vörurnar hafa verið í geymslu síðan, samkvæmt bókum Fríðu.
+@B3 Með ái
+10 | Spyrja Ólöfu á Vatnsenda um síðasta skeytið úr skúrnum. | olof
+20 | Lesa disklinginn á Vatnsenda og athuga hvernig Óli skrifaði slöngu. Tala við Ólöfu. | vatnsendi
+30 | Lesa talninguna á Eiðistorgi og töfluna í tölvunni í byrginu á Valhúsahæð. Fara aftur til Ólafar. | eidistorg
+100 | Eldurinn úr skúrnum komst í sprengiefnið. Óli komst í mjólkurbíl.
+@B4 Ljós í núlli
+10 | Skila kveðju til Más í Gróttu. Eiðið er fært kl. 06–11 og 18–23. | mar
+20 | Ná í vaktspjaldið undir stiganum og lesa vaktbókina í vitanum. Spyrja Má um herbergið við þvottahúsið. | grotta
+30 | Spyrja hver gætti barnanna. | mar
+100 | Már bíður enn eftir afleysingu.
+@B5 Ein nótt
+10 | Skila til Höllu á Ganginum í Fellunum að klukkan sé sex. | halla
+20 | Sýna Höllu spjaldið. | halla
+30 | Biðja Veru gjaldkera um afritin. | vera
+40 | Lesa greiðsluna í tölvunni á Ganginum og nefna barnið við Veru. | langa
+50 | Á Halla að leysa Má af eða á að ráða hann til að gæta vitans? Vera þarf spjaldið. | vera
+100 | Barnið sem Már beið með sá um að hann fengi borgað fyrir nóttina.
+@H20 Í sokkaleistum
+10 | Fara með vinstri skó Lóu til Boga í Stúkunni. Bíða eftir að hann lesi svarið. | bogi
+20 | Færa Lóu reimina og boð frá Boga. | loa
+30 | Á Lóa að fara í Stúkuna eða Bogi að flytja inn á Ganginn? | loa
+100 | Þau komust loksins úr skónum á sama stað.
+@H21 Tveir í bað
+10 | Sækja baðmiða Dísar í Mjódd og fara með hann til Geira á Ganginum. | mjodd
+20 | Farið kostar 160 krónur fyrir bæði. Fyrir miðann fást áttatíu. | geiri
+100 | Geiri gerði upp fyrir þau bæði.
+@H22 Á eftir Ægi
+10 | Lesa um stafrófið í tölvu Gerðubergs og sækja spjald Ægis í skúffuna. Einar bíður á Ganginum. | gerduberg
+20 | Finna hundinum stað í stafrófinu þar sem hann kemst ekki að Öglu. | einar
+100 | Jón Sigurðsson skilur hundana að.
+@H23 Bæði lið á heimavelli
+10 | Lesa auglýsingu um leikinn á vegg í Mjódd. Sækja flautuna og tala við Díönu í Stúkunni. | mjodd
+20 | Segja Díönu hvað margir eru inni á. | diana
+30 | Fá úrskurð hjá dómara. | diana
+100 | Útimörkin réðu úrslitum í báðum heimaleikjum.
+@H24 Grunni endinn
+10 | Biðja Svan í Vesturbæjarlaug um að sýna tappann og fá hann lánaðan. | svanur
+20 | Sýna Kára í Stúkunni hver á pottinn. | kari
+30 | Lesa reglurnar við rennibrautina í Laugardalslaug. Ákveða hjá Kára hvor laugin fær pottinn. | laugardalslaug
+40 | Skila tappa í Vesturbæjarlaug á undan pottinum. | svanur
+100 | Börnin fá að halda tímunum sínum.
+@H25 Eigin farangur
+10 | Lesa diskling í óskilamunum Smáralindar. Fara með tösku Miða til hans í Mjódd. | smaralind
+20 | Afhenda Miða sjálfum sér. | midi
+100 | Einn fótur afgangs við afhendingu.
+@H26 Til heimilisnota
+10 | Taka númerið af gólfinu á Árbæjarsafni og lesa safnskrána á disklingi í Gerðubergi. Finna Þuru aftur. | gerduberg
+20 | Fá Þuru að láni svo hún geti borðað í friði. | thura
+100 | Þura er í láni næstu þrjátíu árin.
+@H27 Gult að láni
+10 | Sækja gula tígulinn í Háhúsið við Smáratorg. Lesa miðann og sýna Leifi í Kópavogskirkju glerið. | turninn_smara
+20 | Á Leifur að setja í gluggann eða á Nína að fá að lesa áfram? | leifur
+30 | Færa Nínu glerið í Háhúsið. | nina
+100 | Glerið dugði í einn glugga eða yfir eina blaðsíðu.
+@H28 Móðurættin
+10 | Sækja bók um meðgöngu í Nesstofu. Lesa bréfið á borðinu og tala við Yrsu í Gerðubergi. | nesstofa
+20 | Skila bókinni til Yrsu svo hún geti fært inn tvö börn. | yrsa
+100 | Tvö ný nöfn í bókinni og fjögur eyru.
+@H29 Hitt augað
+10 | Lesa á kassann í byrginu á Valhúsahæð og sækja augnglerið handa Þór á Eiðistorgi. | seltjarnarneskirkja
+20 | Skila Þór báðum glerjunum. | thor
+100 | Pabbi fylgist með peningunum.

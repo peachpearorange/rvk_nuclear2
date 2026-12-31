@@ -1,4 +1,6 @@
 #version 300 es
+#define MAPO vec2(-5228.,-3230.)
+#define MAPS vec2(12288.,9216.)
 precision highp float; precision highp int; precision highp sampler2D; precision highp sampler2DArray; precision highp sampler2DArrayShadow;
 // smoothstep that is also defined when the edges run backwards
 float sst(float a,float b,float x){x=clamp((x-a)/(b-a),0.,1.);return x*x*(3.-2.*x);}
