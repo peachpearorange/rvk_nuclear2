@@ -1,7 +1,7 @@
 //! The saved game: plain lines of text in the browser's own storage.
 use crate::{beast::{self, Sp}, game::*, gl, item::*, m::*, mob::*, player::*};
 use std::fmt::Write;
-fn key(i: u16) -> &'static str { it(i).id } fn known(s: &str) -> Option<u16> { db().ix.get(s).copied() }
+pub fn key(i: u16) -> &'static str { it(i).id } fn known(s: &str) -> Option<u16> { db().ix.get(s).copied() }
 impl Game {
     pub fn save(&mut self) {
         self.p.sync(); let p = &self.p; let mut s = String::from("rvk1\n"); let w = &mut s; let f = |v: &[f32]| v.iter().map(|x| format!("{x:.3}")).collect::<Vec<_>>().join(" ");
