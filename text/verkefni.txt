@@ -1,6 +1,6 @@
 @A1 Röng stærð
 10 | Sækja sogskipti hjá Sollu á Hlemmi. Innan á lokinu stendur að stóri stúturinn passi ekki. | solla
-20 | Litli sogskiptirinn á að vera í óskilamunum undir BSÍ-spjaldinu á Hlemmi. Dís fer með varahlutinn austur. | dis
+20 | Litli sogskiptirinn á að vera í óskilamunum undir BSÍ-spjaldinu á Hlemmi. Dís fer með varahlutinn austur. | litli dis
 30 | Stóri fór austur og stóð út úr. Spyrja Dís um svar klukkan átta. | dis
 40 | „Hún gerði þetta líka síðast.“ Taka tvær skrúfur með til Sollu. | solla
 50 | Dís vill sjá farangursmerkið sem Solla tók af sogskiptinum. | dis

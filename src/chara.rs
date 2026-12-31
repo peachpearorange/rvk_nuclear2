@@ -79,7 +79,7 @@ impl Heads {
     /// go on with the face that is wanted most, for so many milliseconds
     pub fn work(&mut self, ms: f64) {
         let t0 = crate::gl::now(); loop {
-            if self.wip.is_none() { let Some((_, key, cut, f)) = self.want.take() else { return }; let hi = self.h.get(&key).map_or(0, |h| h.hi + 1); self.wip = Some(Wip { key, cut, f, hi, l: vec![], sk: vec![], rl: vec![] }) }
+            if self.wip.is_none() { let Some((_, key, cut, f)) = self.want.take() else { return }; let hi = self.h.get(&key).map_or(0, |h| h.hi + 1); if hi > 2 { continue } /* asked for again while the last step was being made */ self.wip = Some(Wip { key, cut, f, hi, l: vec![], sk: vec![], rl: vec![] }) }
             let done = { let w = self.wip.as_mut().unwrap(); let n = if w.hi == 0 { 256 } else { 512 }; let row = n * 4; let k = 2048 / n;
                 if w.hi == 0 && w.l.len() < 3 { let i = w.l.len() as u8; w.l.push(face::build(&w.f, i)); false }
                 else if w.hi != 2 && w.sk.len() < n * row { let r = w.sk.len() / row; w.sk.extend(face::skin_rows(&w.f, n, r, r + k)); false }

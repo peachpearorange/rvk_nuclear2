@@ -26,6 +26,16 @@ for r in tsv('hlutir_verk.tsv'):
 def item(k,c):
     if k not in q and k not in items: err('item',k,c)
 kinds=collections.Counter()
+names={r[0] for r in tsv('hlutir.tsv')}|q; ui={r[0] for r in tsv('vidmot.tsv')}
+for r in tsv('db_hlutir.tsv'):
+    if r[0] not in names and not r[0].startswith('#'): err('no name',r[0])
+import glob
+for f in glob.glob(T+'../src/*.rs'):
+    s=open(f,encoding='utf-8').read()
+    for n in re.findall(r'self\.voice\((\d+)\)',s):
+        if 'radd'+n not in ui: err('no remark',n)
+    for k in re.findall(r'\btx\("([^"]+)"\)',s):
+        if k not in ui: err('no text',k)
 for e in list(eff):
     m=re.match(r'([+-]hlutur|kort|opna|fylgd|kveðja|hverfa|drepa|faerist):(.*)',e)
     if m and 'hlutur' in m[1]: item(m[2].split('*')[0],e)
