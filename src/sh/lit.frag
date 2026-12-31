@@ -28,7 +28,7 @@ void main(){
   vec3 gn=cross(dpx,dpy);if(dot(gn,CAM-vP)*sign(gn.y)<0.)discard; // the ground is never seen from below, as in a cellar
   float road=(g.r-.5)*16.,path=(g.g-.5)*16.;int cls=int(gj.b*255.+.5);float rub=clamp(g.a*1.25,0.,1.);
   float n1=vn(uw*.13),n2=vn(uw*.9),n3=vn(uw*4.);
-  int la=4,lb=5;float w=sst(.45,.75,n1*.6+n2*.5);vec3 ta=vec3(.70,.76,.66),tb=vec3(.66,.66,.67);
+  int la=4,lb=5;float w=sst(.62,.9,n1*.6+n2*.5);vec3 ta=vec3(.70,.76,.66),tb=vec3(.66,.66,.67);
   if(cls==4||cls==13||cls==16){la=3;lb=6;w=sst(.62,.8,n2*.7+n1*.4);ta=vec3(1.05);}
   else if(cls==15){la=0;lb=5;w=sst(.62,.86,n2*.45+n1*.35+n3*.3);ta=vec3(.50,.505,.52);}
   else if(cls==9){la=16;lb=4;w=sst(.5,.7,n1);ta=vec3(1);}
@@ -37,25 +37,33 @@ void main(){
   else if(cls==5||cls==6||cls==11){la=5;lb=4;w=sst(.3,.6,n2*.6+n1*.4);ta=vec3(.8,.82,.7);}
   else if(cls==7){la=5;lb=6;w=.5*n2;ta=vec3(.5,.52,.48);}
   else if(cls==17){la=5;lb=26;w=sst(.55,.75,n1*.5+n2*.5);ta=vec3(.55,.52,.5);tb=vec3(.4);} // scorched
-  if(path<.12){la=0;lb=5;w=sst(.62,.78,n2*.6+n3*.25+n1*.25);ta=vec3(.54,.565,.60);}
-  if(road<0.){la=3;lb=6;w=sst(.68,.82,n2*.55+n1*.5);ta=vec3(1.);tb=vec3(.7);}
+  bool slab=vn(uw*.0055)<.56,walk=path<.12&&road>0.&&road<2.6; // the old quarters lay slabs, the newer ones pour a strip
+  if(path<.12){la=0;lb=5;w=sst(.7,.84,n2*.6+n3*.25+n1*.25);ta=slab?vec3(.50,.505,.50):vec3(.54,.54,.53);if(!walk){la=3;ta=vec3(1.02);}}
+  if(road<0.){la=3;lb=6;w=sst(.86,.96,n2*.5+n1*.4+n3*.1);ta=vec3(.945,.94,.915);tb=vec3(.7);}
   if(rub>.12){float k=sst(.12,.5,rub+n3*.25-.1);if(k>w||k>.5){lb=22;w=k;tb=vec3(1);}}
-  vec2 ua=uw/SC[la],ub=uw/SC[lb];vec4 A=texture(tA,vec3(ua,la)),A2=texture(tA,vec3(ub,lb));vec4 nA=texture(tN,vec3(ua,la)),nB=texture(tN,vec3(ub,lb));
+  float sa=la==3?1.15:SC[la];vec2 ua=uw/sa,ub=uw/SC[lb];vec4 A=texture(tA,vec3(ua,la)),A2=texture(tA,vec3(ub,lb));if(la==3||la==4)A.rgb*=textureLod(tA,vec3(ua,la),11.).rgb/max(textureLod(tA,vec3(ua,la),6.).rgb,.05);vec4 nA=texture(tN,vec3(ua,la)),nB=texture(tN,vec3(ub,lb));
   w=clamp((w-.5)*2.+(nB.b-nA.b)*1.2+.5,0.,1.);
   vec3 col=mix(A.rgb*A.rgb*ta*ta,A2.rgb*A2.rgb*tb*tb,w);rough=mix(A.a,A2.a,w);vec4 nt=mix(nA,nB,w);
   // paving slabs, kerb shade, road wear, tyre-dark lanes, cracks
-  if(path<.12&&road>0.&&w<.6){vec2 s=uw/vec2(.6);s.x+=.5*floor(mod(s.y,2.));vec2 f=abs(fract(s)-.5);float j=sst(.485,.47,max(f.x,f.y));col*=mix(.45,1.,j)*(.86+.28*h12(floor(s)));}
-  if(road<0.){col*=.82+.3*vn(uw*.37);float cr=abs(vn(uw*.55)-.5)+abs(vn(uw*2.1)-.5)*.35;col*=mix(.32,1.,sst(.0,.035,cr));col*=mix(.62,1.,sst(0.,.55,-road));}
+  if(walk&&w<.6){vec2 z=slab?vec2(.6,.4):vec2(3.1);vec2 s=uw/z;if(slab)s.x+=.5*floor(mod(s.y,2.));vec2 f=(.5-abs(fract(s)-.5))*z;float j=sst(.006,.02+dist*.0015,min(f.x,f.y));col*=mix(mix(.55,1.,sst(10.,50.,dist)*.6),1.,j)*(slab?.84+.32*h12(floor(s)):.9+.2*h12(floor(s)));
+    float k=sst(.2,.17,road);col=mix(col,vec3(.115,.115,.112)*(.8+.4*n3),k);col*=mix(.55,1.,sst(.0,.05,abs(road-.2)));}
+  if(road<0.){col*=.82+.3*vn(uw*.37);float cr=abs(vn(uw*.55)-.5)+abs(vn(uw*2.1)-.5)*.35;col*=mix(mix(.42,1.,sst(.4,.6,vn(uw*.045+3.))),1.,sst(.0,.03,cr));col*=mix(.66,1.,sst(0.,.35,-road));
+    float d=-road,z=vn(uw*.028+7.);vec2 e=vec2(d-1.05,d-1.95);float tr=step(0.,-e.x*e.y)*step(.52,z);col*=mix(1.,.70,tr); // a trench dug for pipes and closed again
+    col*=mix(.6,1.,max(sst(.0,.05,min(abs(e.x),abs(e.y))),1.-step(.52,z)));
+    vec2 q=mat2(.94,.34,-.34,.94)*uw/vec2(6.7,9.3),c=floor(q);float id=h12(c+.5);vec2 sz=vec2(.08+.14*fract(id*7.),.05+.16*fract(id*13.)),b=abs(q-c-.5)-sz;float in_=max(b.x,b.y);if(id<.2){col*=mix(1.,id<.14?.72:1.18,step(in_,0.));col*=mix(.55,1.,sst(0.,.008,abs(in_)));}
+    vec2 m0=uw/14.3,mc=floor(m0);float mr=length((m0-mc-.25-.5*h22(mc+3.))*14.3);if(d>.7){col=mix(col,vec3(.035,.032,.03)*(1.+.5*step(.5,fract(mr*14.))),step(mr,.31));col*=mix(.5,1.,sst(0.,.03,abs(mr-.33)));}}
   if(la==4)col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,mix(.62,.5,w))*vec3(.86,.93,.95);
   if(la!=3&&la!=0)col*=.75+.5*vn(uw*.05);
   if(cls==17&&road>0.)col=mix(vec3(dot(col,vec3(.3,.6,.1))),col,.38)*(.34+.75*vn(uw*.021)*vn(uw*.09+9.)+.28*n2);
   alb=col*2.4;ao=nt.a;vec2 nn=(nt.rg*2.-1.)*(1.-sst(60.,300.,dist)*.6);N=normalize(N+vec3(nn.x,0,nn.y)*1.1);
   if(vP.y<1.1){float k=sst(1.1,.35,vP.y+n2*.4);alb*=mix(1.,.42,k);rough=mix(rough,.35,k);}
-  {vec3 L=SUND;float h0=nt.b;vec2 o=L.xz/max(L.y,.25)*.022;float h1=texture(tN,vec3((uw+o)/SC[w>.5?lb:la],w>.5?lb:la)).b;micro=1.-clamp((h1-h0-.06)*3.,0.,.75)*(1.-sst(12.,40.,dist));}
+  {vec3 L=SUND;float h0=nt.b;vec2 o=L.xz/max(L.y,.25)*.022;float h1=texture(tN,vec3((uw+o)/(w>.5?SC[lb]:sa),w>.5?lb:la)).b;micro=1.-clamp((h1-h0-.06)*3.,0.,.75)*(1.-sst(12.,40.,dist));}
 #else
+  bool peb=m==33;if(peb)m=1;
   if(m<32){
     vec2 uv=vUV/SC[m];vec4 A=texture(tA,vec3(uv,m)),nt=texture(tN,vec3(uv,m));
     if(m>=28&&m<=30){alpha=A.a;rough=.75;sss=.6;if(alpha<.42)discard;}else rough=A.a;
+    if(peb){vec2 q=vUV/.5;vec4 P=texture(tA,vec3(q,6));P.rgb*=.40/max(textureLod(tA,vec3(q,6),5.).rgb,.05);nt=texture(tN,vec3(q,6));A.rgb=mix(vec3(.50),P.rgb*1.3,.7);rough=.9;}
     alb*=A.rgb*A.rgb*4.;if(m<2||m==27)alb*=.80;if(m==7)alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.62);ao=nt.a;metal=m==9?.35:m==8?.12:0.;
     // tangent frame from derivatives
     vec2 d1=dFdx(vUV),d2=dFdy(vUV);vec3 q1=cross(dpy,N),q2=cross(N,dpx);vec3 T=q1*d1.x+q2*d2.x,Bt=q1*d1.y+q2*d2.y;float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-20));mat3 TB=mat3(T*iv,Bt*iv,N);
@@ -63,8 +71,8 @@ void main(){
     vec3 Lt=SUND*TB;if(Lt.z>.05&&dist<30.&&m<28){float h1=texture(tN,vec3(uv+Lt.xy/max(Lt.z,.3)*.014/SC[m],m)).b;micro=1.-clamp((h1-nt.b-.05)*3.2,0.,.8)*(1.-sst(10.,30.,dist));}
     if(m==0||m==1||m==2||m==10||m==27||m==23||m==24){ // weather stains, streaks and hairline cracks on built things
       vec2 s=abs(Ng.y)>.7?vP.xz:vec2(dot(vP,normalize(cross(vec3(0,1,0),Ng)+1e-5)),vP.y);float st=fbm(s*.35),dr=vn(vec2(s.x*3.1,s.y*.22))*vn(vec2(s.x*.7,s.y*.6));
-      alb*=mix(1.,.62,sst(.45,.8,st)*.6);alb*=mix(1.,.72,sst(.34,.7,dr)*(1.-abs(Ng.y)));
-      if(m<2){float k=sst(.42,.6,vn(s*.21+5.));if(k>0.&&dist<60.){float c=abs(vx(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(1.,mix(.4,1.,sst(.0,.010+dist*.0004,c)),k*sst(60.,40.,dist));}}
+      float wz=.45+.9*vn(vP.xz*.021+11.);alb*=mix(1.,.66,sst(.47,.82,st)*.55*wz);alb*=mix(1.,.72,sst(.36,.72,dr)*(1.-abs(Ng.y))*wz);
+      if(m<2&&!peb){float k=sst(.56,.72,vn(s*.21+5.))*wz;if(k>0.&&dist<60.){float c=abs(vx(s*.6+fbm(s*1.3)*1.6)-.5);alb*=mix(1.,mix(.4,1.,sst(.0,.010+dist*.0004,c)),k*sst(60.,40.,dist));}}
       float moss=sst(.55,.8,fbm(s*.8+7.))*sst(.2,.9,Ng.y)*sst(.55,.9,sky);alb=mix(alb,vec3(.055,.065,.03),moss*.8);
     }
   }else if(m==40){emi=alb*vX.x*24.;alb*=.1;rough=.3;}

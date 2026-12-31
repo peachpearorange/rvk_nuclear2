@@ -9,5 +9,6 @@
 - `check_text.py` looks for mistakes in `text/`; `quests.py` walks through every quest and answer and fails if a stage can't be reached.
 - `bake.py RAW` makes `data/*.bin`. RAW holds
   - `osm/*.json`: Overpass answers (`out geom`) for buildings, streets, land use, water, shops and statues for the city from Grótta to Breiðholt, with the heath and hills around only as far ground;
+  - `lukr/*.json`: the city's survey, fetched with `lukr.py RAW` (houses with floor area, volume and year; plots; lamp posts; hydrants). Without it `bake.py` estimates heights and leaves the rest out;
   - `dem_city.png`, `dem_far.png`: terrarium tiles from `elevation-tiles-prod`, stitched, each with a `.txt` holding zoom, first tile x and y, and the tile counts;
   - `sat.png`: an aerial mosaic with a `.txt` in the same form, used only for average roof colours.

@@ -118,7 +118,7 @@ land = np.clip(sdf4/14, 0, 1); ground = np.where(sdf4 > 0, np.maximum(ground, .4
 print('ground', ground.min(), ground.max())
 for nme, la, lo in [('Hallgrimskirkja', 64.1418, -21.9268), ('Haskolinn', 64.1405, -21.9490), ('Tjornin', 64.1455, -21.9425), ('Perlan', 64.1292, -21.9190), ('Kringlan', 64.1305, -21.8950), ('Austurvollur', 64.1472, -21.9398), ('Landakot', 64.1476, -21.9490), ('Grotta', 64.1646, -22.0222), ('Valhusahaed', 64.1515, -21.9925), ('Mjodd', 64.1100, -21.8420), ('Upper Breidholt', 64.1010, -21.8130), ('Ellidaa', 64.1150, -21.8300), ('new crater', 64.12394, -21.83389)]:
     x, z = xz(la, lo); print(nme, round(float(ground[int((z-Z0)/4), int((x-X0)/4)]), 1))
-canopy = np.clip(np.where(bm, 0, dsm-rough), 0, 20); canopy[seag] = 0
+canopy = np.clip(np.where(bm, 0, dsm-rough), 0, 20); canopy[seag] = 0; canopy2 = canopy
 def gz(name, b): open(f'{OUT}/{name}', 'wb').write(gzip.compress(b, 9)); print(name, len(b), os.path.getsize(f'{OUT}/{name}'))
 def planes(a):          # 16 bit values, delta coded per row, split in low and high bytes: packs well
     a = a.astype(np.int32); dl = np.diff(a, axis=1, prepend=0); dl[:, 0] = np.diff(a[:, 0], prepend=0); u = ((dl << 1) ^ (dl >> 31)).astype(np.uint32)
@@ -148,6 +148,22 @@ AM = dict(kindergarten='kindergarten', school='school', university='university',
 def num(s, dflt=0):
     try: return float(str(s).replace(',', '.').split(';')[0].replace('m', '').strip())
     except ValueError: return dflt
+# The city's own survey (LUKR): floor area, volume and year of every house, plots, lamp posts, hydrants
+def lukr(n):
+    f = f'{RAW}/lukr/{n}.json'; return json.load(open(f)) if os.path.exists(f) else []
+def lring(g): return [xz(b, a) for a, b in g['rings'][0]]
+LH = [(a, lring(g)) for a, g in lukr('hus') if g and g.get('rings')]; tot = {}
+for a, r in LH: k = (a['LANDNR'], a['MHLNR']); tot[k] = tot.get(k, 0)+abs(area(r))
+im = Image.new('I', (NX, NZ)); d = ImageDraw.Draw(im); LV = [(0, 0, 0)]
+for a, r in LH:
+    A = tot[(a['LANDNR'], a['MHLNR'])]; LV.append(((a['BRFLM'] or 0)/A if A > 8 else 0, (a['BRRUM'] or 0)/A if A > 8 else 0, a['BYGGAR'] or 0)); d.polygon([((x-X0)/GR, (z-Z0)/GR) for x, z in r], fill=len(LV)-1)
+LI = np.array(im); LV = np.array(LV); LO = LV[:, 0]*0; print('survey', len(LH), 'houses,', int((LV[:, 1] > 0).sum()), 'with volume')
+def survey(mk, i0, j0):     # storeys incl. cellar, mean height, year
+    v = LI[j0:j0+mk.shape[0], i0:i0+mk.shape[1]][mk]; v = v[v > 0]
+    if len(v) < mk.sum()*.4 or not len(v): return 0, 0, 0
+    w = LV[v]; ok = (w[:, 0] > .75) & (w[:, 1] > 2.2) & (w[:, 1]/np.maximum(w[:, 0], .1) > 2) & (w[:, 1]/np.maximum(w[:, 0], .1) < 14); y = w[:, 2][w[:, 2] > 0]
+    y = int(np.median(y)) if len(y) else 0
+    return (0, 0, y) if ok.sum() < len(v)*.5 else (float(np.median(w[ok, 0])), float(np.median(w[ok, 1])), y)
 def building(e, ring):
     t = e['tags']; r = clean(ring)
     if not r or not inside(cen(r), 4) or abs(area(r)) < 5: return None
@@ -164,6 +180,14 @@ def building(e, ring):
     if kind == 'roof': hs = min(hs, 5)
     dflt = {'house': 6.5, 'garage': 2.8, 'shed': 2.6, 'apartments': 11, 'church': 9, 'hangar': 9, 'roof': 3.6, 'service': 3}.get(kind, 8)
     H = ht or (max(hs, lev*2.9) if hs > lev*2.2 and hs > 2.3 and (not lev or hs < lev*3+7) else lev*3+rl*2.2+.6 if lev else hs if hs > 2.3 else dflt)
+    fl, vol, yr = survey(mk, i0, j0); dwell = kind in ('house', 'apartments'); semi = 0; ys = t.get('start_date', '')[:4]; yr = int(ys) if ys.isdigit() else yr
+    if fl and not ht:        # half sunk cellars are the rule in what was built before 1975
+        if dwell: semi = int(fl-lev > .75 if lev else fl > 2.25 and (not yr or yr < 1976) or 1.7 < fl <= 2.25 and 0 < yr < 1950); lev = lev or max(1, round(fl-.12)-semi)
+        else: lev = lev or max(1, min(round(fl), round(vol/2.9)))
+        H = max(2.4, vol-2.35*semi)
+        if dwell: H = min(max(H, lev*2.62), lev*3.4+2)
+    elif not ht and not lev and kind != 'roof' and not (kind == 'garage' and A < 60): H = hs*1.25+1.9 if hs > 1.2 else dflt      # the elevation model flattens houses in narrow streets; this is what it takes to put them right again
+    if dwell and not fl and yr and yr < 1970 and A > 60: semi = int(e['id'] % 5 < 3)
     H = max(2.4, min(H, 80)); lev = lev or max(1, round((H-.8)/3.05))
     # roof colour from the aerial picture, brightest-saturation-robust median
     px, py = sat.px([p[0] for p in r], [p[1] for p in r]); a0, a1, b0, b1 = int(px.min()), int(px.max())+1, int(py.min()), int(py.max())+1
@@ -173,9 +197,9 @@ def building(e, ring):
     if pitched is None:
         pitched = 0 if kind not in ('house', 'apartments', 'shed') or A > 420 or H > 15 else 1
         if pitched and ins.sum() > 8: pitched = 1 if float(np.std(D[ins])) > .55 or A < 200 else 0
-    y = t.get('start_date', '')[:4]; y = int(y) if y.isdigit() else 0
+    y = yr
     adr = t.get('addr:street', ''); hn = str(t.get('addr:housenumber', ''))[:7]
-    return dict(r=r, kind=kind, H=H, lev=int(lev), mh=num(t.get('min_height')) or num(t.get('building:min_level'))*3, col=[int(c) for c in col], roof=pitched, year=y, name=t.get('name', ''), adr=(adr+' '+hn).strip(), id=e['id'], A=A, base=base, part='building' not in t)
+    return dict(r=r, kind=kind, H=H, lev=int(lev), mh=num(t.get('min_height')) or num(t.get('building:min_level'))*3, col=[int(c) for c in col], roof=pitched | semi*16, year=y, name=t.get('name', ''), adr=(adr+' '+hn).strip(), id=e['id'], A=A, base=base, part='building' not in t)
 whole, parts = [], []
 for e in blds:
     if e.get('tags', {}).get('location') == 'underground' or e['tags'].get('building') == 'no': continue
@@ -253,6 +277,69 @@ for e in roads+areas:
     if k is None: continue
     g = simp(geom(e), .15)
     if len(g) > 1 and any(inside(p) for p in g): L.append((k, num(e['tags'].get('height')) or [1.1, 1.3, 1.4, .8, 6][k], g[:250]))
+print('gardens'); GT = []; Q0 = q
+im = Image.new('I', (NX, NZ)); d = ImageDraw.Draw(im); pl = [None]
+for a, g in lukr('lodir'):
+    if not g or not g.get('rings'): continue
+    c = clean(lring(g), .3)
+    if c and 90 < abs(area(c)) < 6000 and any(inside(p, 4) for p in c): pl.append(c); d.polygon([((x-X0)/GR, (z-Z0)/GR) for x, z in c], fill=len(pl)-1)
+PI = np.array(im); im = Image.new('I', (NX, NZ)); d = ImageDraw.Draw(im)
+for i, b in enumerate(B): d.polygon([((x-X0)/GR, (z-Z0)/GR) for x, z in b['r']], fill=i+1)
+BI = np.array(im); im = Image.new('L', (NX, NZ)); d = ImageDraw.Draw(im)
+for e in roads:
+    k = RK.get(e['tags'].get('highway'))
+    if k is not None and k <= 4: d.line([((x-X0)/GR, (z-Z0)/GR) for x, z in geom(e)], fill=1, width=int((W[k]+16)/GR))
+RD = np.array(im, bool); near = nd.binary_dilation(BI > 0, iterations=1); own = {}
+at = lambda A, p: A[min(max(int((p[1]-Z0)/GR), 0), NZ-1), min(max(int((p[0]-X0)/GR), 0), NX-1)]
+import random; have = [g for _, _, g in L]; hv = np.zeros_like(near); im = Image.new('L', (NX, NZ)); d = ImageDraw.Draw(im)
+for g in have: d.line([((x-X0)/GR, (z-Z0)/GR) for x, z in g], fill=1, width=2)
+hv = np.array(im, bool)
+def cut(p, q, a, b): f = lambda t: (p[0]+(q[0]-p[0])*t, p[1]+(q[1]-p[1])*t); return f(a), f(b)
+def put(k, h, p, q):
+    l = math.dist(p, q)
+    if l < .8 or at(hv, ((p[0]+q[0])/2, (p[1]+q[1])/2)): return
+    n = int(l)+1; run = None
+    for i in range(n+1):     # not right under a house
+        ok = i < n and not at(near, cut(p, q, (i+.5)/n, 1)[0])
+        if ok and run is None: run = i
+        if not ok and run is not None:
+            if i-run > 1: L.append((k, h, list(cut(p, q, run/n, i/n))))
+            run = None
+bx = nd.find_objects(PI); n0 = len(L)
+for i in range(1, len(pl)):
+    if i > len(bx) or bx[i-1] is None: continue
+    sl = bx[i-1]; me = PI[sl] == i; bs = BI[sl][me]; bs = bs[bs > 0]
+    if not len(bs): continue
+    b = B[np.bincount(bs).argmax()-1]; R = random.Random(i*7+1)
+    if b['kind'] not in ('house', 'apartments'): continue
+    y = b['year'] or 1955; big = b['A'] > 260 or b['lev'] > 3; u = R.random(); w = R.random()
+    fr = (5 if u < .4 else 2 if u < .55 else 0 if u < .7 else None) if y < 1930 else (5 if u < .25 else 0 if u < .48 else 2 if u < .8 else None) if y < 1966 else (2 if u < .25 else 1 if u < .42 else 6 if u < .54 else None)
+    sd = 2 if w < .24 else 1 if w < .46 else None
+    if big: fr = fr if u < .5 else None; sd = sd if w < .3 else None
+    own[i] = sd; c = pl[i]; E = []
+    for j in range(len(c)):
+        p, q = c[j-1], c[j]; l = math.dist(p, q)
+        if l < 1.2: continue
+        m = ((p[0]+q[0])/2, (p[1]+q[1])/2); nn = ((q[1]-p[1])/l, -(q[0]-p[0])/l); s = 1 if at(PI, (m[0]+nn[0]*3, m[1]+nn[1]*3)) != i else -1; E.append((l, p, q, at(PI, (m[0]+nn[0]*s*3, m[1]+nn[1]*s*3)), at(RD, m), (nn[0]*-s, nn[1]*-s)))
+    fe = [e for e in E if e[3] == 0 and e[4]]; mx = max(fe, key=lambda e: e[0], default=None)
+    for e in E:
+        l, p, q, ot, rd, inn = e
+        if ot == 0:
+            if fr is None or not rd and R.random() < .5: continue
+            off = .35 if fr != 2 else .8; p, q = (p[0]+inn[0]*off, p[1]+inn[1]*off), (q[0]+inn[0]*off, q[1]+inn[1]*off); h = {0: .7+.1*R.randrange(5), 1: 1.1, 2: 1.3, 5: 1.1, 6: 1.0}[fr]
+            if e is mx and l > 6: a = (.12 if R.random() < .5 else .86-3.4/l) if l > 9 else .3; a = max(.02, a); put(fr, h, *cut(p, q, 0, a)); put(fr, h, *cut(p, q, min(1, a+3.4/l), 1))
+            else: put(fr, h, p, q)
+        elif ot not in own and sd is not None: put(sd, 1.5 if sd == 1 else 1.4, p, q)
+    # trees: where the elevation model stands above the ground in the garden, else one now and then
+    cn = np.where(me & ~near[sl], canopy2[sl], 0); k = 0
+    while k < (4 if big else 3):
+        j = np.unravel_index(cn.argmax(), cn.shape); v = cn[j]
+        if v < 2.6: break
+        GT.append((v, X0+(sl[1].start+j[1]+.5)*GR+R.uniform(-.7, .7), Z0+(sl[0].start+j[0]+.5)*GR+R.uniform(-.7, .7), R.random())); k += 1; a, z = j; cn[max(0, a-2):a+3, max(0, z-2):z+3] = 0
+    f = np.argwhere(me & ~near[sl])
+    for _ in range(max(0, min(3, len(f)//25)-k)):
+        if R.random() < .7: j = f[R.randrange(len(f))]; GT.append((R.uniform(2.5, 9.5), X0+(sl[1].start+j[1]+.5)*GR, Z0+(sl[0].start+j[0]+.5)*GR, R.random()))
+q = Q0; print(len(pl), 'plots', len(L)-n0, 'walls, fences and hedges', len(GT), 'trees')
 P('I', len(L))
 for k, h, g in L: P('BB', k, min(255, int(h*10))); pts(g)
 print('points'); L = []
@@ -284,6 +371,29 @@ for e in nodes:
     elif t.get('man_made') == 'lighthouse': k = 59
     elif t.get('man_made') == 'mast' or t.get('man_made') == 'antenna': k = 58
     if k: L.append((k, x, z, sid(n)))
+st = lukr('staurar')
+if st:
+    zs = {(int(x//60), int(z//60)) for _, x, z in ((0, *xz(g['y'], g['x'])) for _, g in st if g)}; L = [p for p in L if p[0] != 1 or (int(p[1]//60), int(p[2]//60)) not in zs]; pre = 0
+    for a, g in st:
+        if not g or a['AUDKENNI'] not in ('Járnstaur', 'Timburstaur', None): continue
+        x, z = xz(g['y'], g['x']); h = num(a['STOLPA_HAED']) or 5
+        if inside((x, z), 2) and h < 21: L.append((61 if h < 5.6 else 62 if h < 9 else 63, x, z, 0)); pre += 1
+    print(pre, 'lamp posts')
+# along streets nobody has counted the lamps of
+gl = {(int(p[1]//40), int(p[2]//40)) for p in L if p[0] in (1, 61, 62, 63)}
+for e in roads:
+    k = RK.get(e['tags'].get('highway'))
+    if k is None or k > 3: continue
+    g = geom(e); run = 12.
+    for p, q_ in zip(g, g[1:]):
+        l = math.dist(p, q_)
+        while run < l:
+            t = run/l; x, z = p[0]+(q_[0]-p[0])*t, p[1]+(q_[1]-p[1])*t; ou = W[k]/2+2.4; x, z = x-(q_[1]-p[1])/l*ou, z+(q_[0]-p[0])/l*ou; run += 34
+            if inside((x, z), 2) and not any((int(x//40)+i, int(z//40)+j) in gl for i in (-1, 0, 1) for j in (-1, 0, 1)) and at(BI, (x, z)) == 0: L.append((61 if k == 3 else 62, x, z, 0))
+        run -= l
+for a, g in lukr('hanar'):
+    if g and inside(xz(g['y'], g['x']), 2): L.append((64, *xz(g['y'], g['x']), 0))
+for v, x, z, u in GT: L.append((70+3*((2 if u < .4 else 3 if u < .75 else 1) if v > 8 else 2 if u < .14 else 0 if u < .5 else 1 if u < .78 else 4)+(0 if v < 4.5 else 1 if v < 8 else 2), x, z, 0))
 P('I', len(L))
 for k, x, z, n in L: P('B', k); vi(q(x)); vi(q(z)); P('H', n)
 print('distant houses'); L = []

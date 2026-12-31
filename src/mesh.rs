@@ -5,7 +5,7 @@ pub struct Vx { pub p: [f32; 3], pub n: [i8; 4], pub c: [u8; 4], pub uv: [i16; 2
 /// Texture layers (0..32) and special surfaces (40..)
 #[allow(non_upper_case_globals)] pub mod mat {
     pub const CONC: u8 = 0; pub const PLASTER: u8 = 1; pub const CORR: u8 = 2; pub const ASPH: u8 = 3; pub const GRASS: u8 = 4; pub const DIRT: u8 = 5; pub const GRAVEL: u8 = 6; pub const WOOD: u8 = 7; pub const RUST: u8 = 8; pub const METAL: u8 = 9; pub const BRICK: u8 = 10; pub const CARPET: u8 = 11; pub const LINO: u8 = 12; pub const WALLP: u8 = 13; pub const CLOTH: u8 = 14; pub const LEATHER: u8 = 15; pub const ROCK: u8 = 16; pub const BARK: u8 = 17; pub const PAPER: u8 = 18; pub const PLASTIC: u8 = 19; pub const SKIN: u8 = 20; pub const FLESH: u8 = 21; pub const RUBBLE: u8 = 22; pub const BROKEN: u8 = 23; pub const TILE: u8 = 24; pub const FUR: u8 = 25; pub const CHITIN: u8 = 26; pub const TAR: u8 = 27; pub const LEAF: u8 = 28; pub const GCARD: u8 = 29; pub const NEEDLE: u8 = 30; pub const GRIME: u8 = 31;
-    pub const EMIT: u8 = 40; pub const TEXT: u8 = 41; pub const SCREEN: u8 = 42; pub const GLASS: u8 = 43; pub const HEAD: u8 = 44; pub const HAIR: u8 = 45; pub const EYE: u8 = 46; pub const CHROME: u8 = 47; pub const HOLO: u8 = 48; pub const PLAIN: u8 = 49; pub const TEXTGLOW: u8 = 50;
+    pub const STEIN: u8 = 33; pub const EMIT: u8 = 40; pub const TEXT: u8 = 41; pub const SCREEN: u8 = 42; pub const GLASS: u8 = 43; pub const HEAD: u8 = 44; pub const HAIR: u8 = 45; pub const EYE: u8 = 46; pub const CHROME: u8 = 47; pub const HOLO: u8 = 48; pub const PLAIN: u8 = 49; pub const TEXTGLOW: u8 = 50;
 }
 pub const N3: u32 = 0x808080;
 #[derive(Clone, Default)]

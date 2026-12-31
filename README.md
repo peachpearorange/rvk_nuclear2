@@ -23,6 +23,7 @@ See `CLAUDE.md` for a map of the code and `tools/README.md` for the map data.
 ## Sources
 
 - Buildings, streets, paths, shops, statues and shoreline: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). `data/city.bin` is derived from it and under the same licence.
+- Heights, storeys and years of houses, lamp posts, hydrants and plot boundaries: Reykjavíkurborg, the public map service behind [Borgarvefsjá](https://borgarvefsja.reykjavik.is).
 - Ground heights: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), which for Iceland build on ArcticDEM (Polar Geospatial Center, University of Minnesota).
 - Average roof colours were read from Esri World Imagery; no pictures are included.
 - Fonts: Barlow Condensed, VT323, Caveat, Alfa Slab One (SIL Open Font License 1.1) and Permanent Marker (Apache 2.0); licences beside the files in `web/fonts`.
