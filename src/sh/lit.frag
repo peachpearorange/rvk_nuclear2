@@ -62,7 +62,7 @@ void main(){
   bool peb=m==33;if(peb)m=1;
   if(m<32){
     vec2 uv=vUV/SC[m];vec4 A=texture(tA,vec3(uv,m)),nt=texture(tN,vec3(uv,m));
-    if(m>=28&&m<=30){alpha=A.a;rough=.75;sss=.6;if(alpha<.42)discard;}else rough=A.a;
+    if(m>=28&&m<=30){alpha=A.a;alb=mix(alb,vec3(dot(alb,vec3(.3,.59,.11)))*vec3(.98,1.02,.90),m==29?.42:.22);rough=.75;sss=.6;if(alpha<.42)discard;}else rough=A.a;
     if(peb){vec2 q=vUV/.5;vec4 P=texture(tA,vec3(q,6));P.rgb*=.40/max(textureLod(tA,vec3(q,6),5.).rgb,.05);nt=texture(tN,vec3(q,6));A.rgb=mix(vec3(.50),P.rgb*1.3,.7);rough=.9;}
     alb*=A.rgb*A.rgb*4.;if(m<2||m==27)alb*=.80;if(m==7)alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.62);ao=nt.a;metal=m==9?.35:m==8?.12:0.;
     // tangent frame from derivatives
@@ -99,7 +99,7 @@ void main(){
   amb+=F[8].rgb*(.6+.4*N.y); // light that leaks into rooms
   vec3 c=dif*amb*ao;
   float sh=(ndl>0.||sss>0.)&&sky>.02?shad(vP,normalize(vN)*(gl_FrontFacing||m==28?1.:-1.),max(ndl,0.)):0.;
-  if(sss>0.){vec3 wr=vec3(.42,.16,.08)*sss;vec3 dd=clamp((ndl+wr)/(1.+wr),0.,1.);c+=dif*SUNC*dd*sh*micro;if(m>=28&&m<=30)c+=dif*SUNC*vec3(.7,.9,.3)*pow(max(dot(-V,L),0.),3.)*.8*sh;}
+  if(sss>0.){vec3 wr=vec3(.42,.16,.08)*sss;vec3 dd=clamp((ndl+wr)/(1.+wr),0.,1.);c+=dif*SUNC*dd*sh*micro;if(m>=28&&m<=30)c+=dif*SUNC*vec3(.72,.86,.42)*pow(max(dot(-V,L),0.),3.)*.8*sh;}
   else c+=dif*SUNC*max(ndl,0.)*sh*micro;
   if(sh>.004&&ndl>0.)c+=ggx(N,V,L,rough,f0)*SUNC*sh*micro;
   vec3 R=reflect(-V,N);float fr=pow(1.-max(dot(N,V),0.),5.);vec3 rf=f0+(max(vec3(1.-rough),f0)-f0)*fr;
