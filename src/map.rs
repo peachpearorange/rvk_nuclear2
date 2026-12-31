@@ -37,6 +37,8 @@ fn planes(d: &[u8], w: usize, h: usize) -> Vec<u16> { let n = w * h; let mut o =
 #[inline] fn tile_at(x: f32, z: f32) -> usize { (((z - Z0) / 256.).clamp(0., TZ as f32 - 1.)) as usize * TX + (((x - X0) / 256.).clamp(0., TX as f32 - 1.)) as usize }
 /// tiles touched by a box
 fn tiles_in(a: V2, b: V2, mut f: impl FnMut(usize)) { let t = |v: f32, o: f32, n: usize| ((v - o) / 256.).floor().clamp(-1., n as f32) as i32; for j in t(a.y, Z0, TZ).max(0)..=t(b.y, Z0, TZ).min(TZ as i32 - 1) { for i in t(a.x, X0, TX).max(0)..=t(b.x, X0, TX).min(TX as i32 - 1) { f(j as usize * TX + i as usize) } } }
+impl Bld { /// whether the ground is taken away inside it; the house must then have a floor everywhere
+    pub fn cut(&self) -> bool { !(self.flat || self.kind == Kind::Roof || matches!(self.land, 27 | 28 | 255)) } }
 impl Map {
     pub fn load(city: &[u8], ground: &[u8], far: &[u8]) -> Map {
         let isl: std::collections::HashMap<&str, &str> = include_str!("../text/skilti_kort.tsv").lines().filter_map(|l| l.split_once('\t')).collect(); // foreign names on the map get Icelandic signs
@@ -122,7 +124,7 @@ impl Map {
                 let lee = 0.5 - 0.5 * (p - b.c).norm().dot(b.dir); let n = noise2(p.x * 0.11 + 7., p.y * 0.11) * 0.5 + 0.5; let q = hh * (1. - d / e).powf(1.3) * (0.25 + 0.9 * lee) * sat(n * 1.9 - 0.45); let q = q * (0.22 + 0.78 * sstep(-2.2, 1.5, rd(p))); acc[k] = acc[k].max(q) } } }
         let rub: Vec<u8> = acc.iter().map(|a| (a * 64.).min(255.) as u8).collect();
         for j in 0..TS { for i in 0..TS { g[(j * TS + i) * 4 + 3] = (rub[(j / 2 + 1) * RN + i / 2 + 1] as f32 * 1.6).min(225.) as u8 } }
-        for &n in &self.bt[t] { let b = &self.b[n as usize]; if b.flat || b.kind == Kind::Roof || b.land == 255 { continue } let c = |v: f32, o: f32| (v - o).clamp(0., 256.) as usize; for j in c(b.c.y - b.rad, o.y)..c(b.c.y + b.rad + 1., o.y) { for i in c(b.c.x - b.rad, o.x)..c(b.c.x + b.rad + 1., o.x) { let p = o + v2(i as f32 + 0.5, j as f32 + 0.5); if poly_in(&b.r, p) && poly_dist(&b.r, p) > 0.95 { g[(j * TS + i) * 4 + 3] = 255 } } } }
+        for &n in &self.bt[t] { let b = &self.b[n as usize]; if !b.cut() { continue } let c = |v: f32, o: f32| (v - o).clamp(0., 256.) as usize; for j in c(b.c.y - b.rad, o.y)..c(b.c.y + b.rad + 1., o.y) { for i in c(b.c.x - b.rad, o.x)..c(b.c.x + b.rad + 1., o.x) { let p = o + v2(i as f32 + 0.5, j as f32 + 0.5); if poly_in(&b.r, p) && poly_dist(&b.r, p) > 0.95 { g[(j * TS + i) * 4 + 3] = 255 } } } }
         Gt { g, rub, bi }
     }
     /// distance to the nearest hole, in its own radii
@@ -219,4 +221,18 @@ let y = base - deep * 0.44; let mut l = std::collections::HashMap::new(); for j 
             let k = cur.v.len() as u32; for (a, (u, v)) in [(0., 0.), (s, 0.), (s, s), (0., s)].iter().enumerate() { let (px, pz) = (x + u, z + v); let inn = px > X0 && px < X0 + WX as f32 && pz > Z0 && pz < Z0 + WZ as f32; let y = if inn { self.bil(px, pz).min(h[a]) - 2.5 } else { h[a] }; cur.vert(v3(px, y, pz), UP, v2(0., 0.)); } cur.i.extend([k, k + 3, k + 2, k, k + 2, k + 1]) } } if !cur.i.is_empty() { g.farm.push(upload(&cur)) } } }
         let mut e = Mb::new(); for j in 0..256 { for i in 0..512 { let y = self.eh[j * 2 * 1024 + i * 2]; e.vert(v3(-7000. + (i as f32 * 2. + 0.5) * 20., y, -18500. + (j as f32 * 2. + 0.5) * 20.), UP, v2(0., 0.)); } } for j in 0..255u32 { for i in 0..511u32 { let a = j * 512 + i; if (0..4).all(|k| e.v[(a + (k & 1) + (k >> 1) * 512) as usize].p[1] < -3.) { continue } e.i.extend([a, a + 512, a + 513, a, a + 513, a + 1]) } } g.fare = upload(&e);
     } }
+}
+#[cfg(test)] mod test {
+    use super::*; use crate::bld;
+    /// no house may have a hole in its lowest floor: the ground is cut away there and one would see into nothing
+    #[test] fn no_holes() {
+        let m = Map::load(&unz("city"), &unz("ground"), &unz("far")); let mut bad = vec![]; let mut n = 0;
+        for (i, b) in m.b.iter().enumerate() { if !b.cut() || b.land == 0 && i % 29 != 0 { continue } n += 1; let pl = bld::plan(&m, i);
+            for lod in 0..if b.land == 0 { 1 } else { 3 } { let g = bld::build(&m, i, &pl, lod); let (w, h) = ((b.rad * 2.) as usize + 2, (b.rad * 2.) as usize + 2); let o = b.c - v2(b.rad, b.rad); let mut ok = vec![false; w * h];
+                for t in g.m.i.chunks_exact(3) { let [p, q, r] = [t[0], t[1], t[2]].map(|k| { let v = g.m.v[k as usize].p; v3(v[0], v[1], v[2]) }); if p.y.min(q.y).min(r.y) > b.y0 + 0.3 { continue } let (a, c, e) = (p.xz() - o, q.xz() - o, r.xz() - o); let f = |a: V2, b: V2, p: V2| (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x); if f(a, c, e).abs() < 1e-4 { continue }
+                    let k = |v: f32, n: usize| v.clamp(0., n as f32 - 1.) as usize; for y in k(a.y.min(c.y).min(e.y) - 1., h)..=k(a.y.max(c.y).max(e.y), h) { for x in k(a.x.min(c.x).min(e.x) - 1., w)..=k(a.x.max(c.x).max(e.x), w) { let s = v2(x as f32 + 0.5, y as f32 + 0.5); let (u, v, z) = (f(a, c, s), f(c, e, s), f(e, a, s)); if u >= -1e-3 && v >= -1e-3 && z >= -1e-3 || u <= 1e-3 && v <= 1e-3 && z <= 1e-3 { ok[y * w + x] = true } } } }
+                let mut k = 0; let mut at = v2(0., 0.); for y in 0..h { for x in 0..w { let p = o + v2(x as f32 + 0.5, y as f32 + 0.5); if !ok[y * w + x] && poly_in(&b.r, p) && poly_dist(&b.r, p) > 1. { k += 1; at = p } } } if k > 0 { bad.push(format!("{i} {} land {} lod {lod}: {k} m2 open, one at {:.0} {:.0}", b.name, b.land, at.x, at.y)) } } }
+        assert!(bad.is_empty(), "{n} looked at, {} bad\n{}", bad.len(), bad.join("\n"));
+    }
+    fn unz(n: &str) -> Vec<u8> { let o = std::process::Command::new("gzip").args(["-dc", &format!("data/{n}.bin")]).output().unwrap(); assert!(o.status.success()); o.stdout }
 }
