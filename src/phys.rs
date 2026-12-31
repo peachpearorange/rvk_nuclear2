@@ -23,7 +23,7 @@ impl ColSet {
     }
 }
 #[derive(Clone, Copy, Debug)] pub struct Hit { pub t: f32, pub n: V3, pub m: u8, pub p: V3, pub glass: bool }
-#[derive(Default)] pub struct Phys { pub sets: Vec<(u64, ColSet)>, pub dynb: Vec<Obb> }
+#[derive(Default)] pub struct Phys { pub sets: Vec<(u64, ColSet)>, pub dynb: Vec<Obb>, /* a room under the ground, where the ground does not count */ pub pit: Option<(V3, V3)> }
 impl Moved { /// how much of a rise was a step up or down and not the slope of the ground
     pub fn jolt(&self, was: V3) -> f32 { let d = self.p - was; if self.n.y < 0.5 { return 0. } d.y + (self.n.x * d.x + self.n.z * d.z) / self.n.y } }
 impl Phys {
@@ -35,7 +35,7 @@ impl Phys {
         let mut best: Option<(f32, u8, V3)> = None; let o = v3(x, top, z); let d = v3(0., -1., 0.); let mut f = |b: &Obb| { if b.k == 3 { return } if let Some((t, n)) = b.ray(o, d, depth) { let y = top - t; if n.y > 0.35 && best.is_none_or(|q| y > q.0) { best = Some((y, b.m, n)) } } };
         for (_, s) in &self.sets { if x < s.lo.x || x > s.hi.x || z < s.lo.z || z > s.hi.z || s.lo.y > top || s.hi.y < top - depth { continue } s.cells(v3(x, s.lo.y.max(top - depth), z), 0.01, &mut f) } for b in &self.dynb { f(b) }
         if !self.hole(map, x, z, top) { let y = map.height(x, z); if y <= top && y > top - depth && best.is_none_or(|q| y > q.0) { let m = map.tread(x, z); best = Some((y, m, map.normal(x, z))) } } best }
-    pub fn hole(&self, map: &Map, x: f32, z: f32, _y: f32) -> bool { map.inside(x, z) || map.bld_at(v2(x, z)).is_some_and(|b| !map.b[b].flat && map.b[b].kind != crate::map::Kind::Roof && map.b[b].land == 0 && poly_dist(&map.b[b].r, v2(x, z)) > 0.25 && self.sets.iter().any(|s| s.0 == b as u64)) }
+    pub fn hole(&self, map: &Map, x: f32, z: f32, y: f32) -> bool { self.pit.is_some_and(|(a, c)| y > a.y && y < c.y && x > a.x && x < c.x && z > a.z && z < c.z) || map.inside(x, z) || map.bld_at(v2(x, z)).is_some_and(|b| !map.b[b].flat && map.b[b].kind != crate::map::Kind::Roof && map.b[b].land == 0 && poly_dist(&map.b[b].r, v2(x, z)) > 0.25 && self.sets.iter().any(|s| s.0 == b as u64)) }
     pub fn ray(&self, map: Option<&Map>, o: V3, d: V3, max: f32, sight: bool) -> Option<Hit> {
         let mut h = None; let mut m = max; for (_, s) in &self.sets { m = s.ray(o, d, m, sight, &mut h) } for b in &self.dynb { if sight && b.k != 0 { continue } if let Some((t, n)) = b.ray(o, d, m) { m = t; h = Some(Hit { t, n, m: b.m, p: o + d * t, glass: b.k == 2 }) } }
         if let Some(map) = map { let mut t = 0.; let mut pt = 0.; while t < m { let p = o + d * t; let g = map.height(p.x, p.z); if p.y < g && !self.hole(map, p.x, p.z, p.y) { let (mut a, mut b) = (pt, t); for _ in 0..7 { let c = (a + b) / 2.; let q = o + d * c; if q.y < map.height(q.x, q.z) { b = c } else { a = c } } let p = o + d * b; let mt = map.tread(p.x, p.z); return Some(Hit { t: b, n: map.normal(p.x, p.z), m: mt, p, glass: false }) } pt = t; t += (0.4 + (p.y - g).max(0.) * 0.35).min(6.) } } h }

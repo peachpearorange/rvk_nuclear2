@@ -13,7 +13,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `street.rs` `camp.rs` | statues, crossings, cars, plants; settlements, raider bases, cellar workshops |
 | `props.rs` `item.rs` `itemmod.rs` `cloth.rs` | models of things, items, weapon parts, clothes and armour |
 | `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
-| `vault.rs` | the bank vault machines (`Vit`: one lives, one repeats itself) and their test room, `?do=salur` |
+| `bank.rs` `vault.rs` | the vault under the central bank: lift house, rooms, lift, story flags, where the machines may go (`Nav`); the machines who live there (`Vit`). `?do=salur` starts inside |
 | `phys.rs` | boxes, walking, rays |
 | `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
 | `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk, crafting, Kubbur, everything on screen |

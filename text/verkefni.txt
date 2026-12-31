@@ -193,3 +193,10 @@
 10 | Lesa á kassann í byrginu á Valhúsahæð og sækja augnglerið handa Þór á Eiðistorgi. | seltjarnarneskirkja
 20 | Skila Þór báðum glerjunum. | thor
 100 | Pabbi fylgist með peningunum.
+
+@H30 Hjálmur Hallgríms
+10 | Taka lyftuna niður í Geymsluna og tala við Vörð. | sedlabanki
+20 | Tala við fólkið í Geymslunni og komast að því hver opnaði hjálm Hallgríms Ásmundssonar að kvöldi 16. ágúst. | sedlabanki
+30 | Spyrja Ragnheiði um vaxsteypuna undir borðdúknum í herbergi hennar. | sedlabanki
+40 | Ákveða með Verði hvað fólkið í Geymslunni fær að vita. | sedlabanki
+100 | Vörður hefur gert fólkinu í Geymslunni grein fyrir afdrifum Hallgríms samkvæmt því sem við ákváðum.

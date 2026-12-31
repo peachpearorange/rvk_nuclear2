@@ -27,6 +27,9 @@ for f in folk + list(talk):
     vals['dauður:' + f].add(1)
 for l in rd('places.tsv')[1:]: vals['kom_' + l.split('\t')[0]].add(1)
 vals['mannat_etid'].add(1)
+# the bank vault: set by src/bank.rs
+for k in ('ragnheidur', 'herdis', 'ludvik', 'hallgrimur', 'hallmar', 'sigridur', 'bergthor', 'thorunn'): vals['hv_opid_' + k].add(1)
+vals['hv_slokkt'].add(1); vals['H30'].add(30)
 def eff(e):
     for x in (y.strip() for y in e.split(',')):
         if not x: continue

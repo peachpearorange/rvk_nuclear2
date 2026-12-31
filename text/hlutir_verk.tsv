@@ -66,3 +66,6 @@ u_nr	sýningarnúmer Þuru	sýningarnúmer Þuru	Öryggisnæla að aftan og á h
 u_gult	gult gler	gult gler	Grátt hár í miðjum tíglinum. Það stækkar töluvert í beygjunni.	turninn_smara	hilla	
 u_med	Meðgangan	Meðgönguna	Síðasta örkin er þreföld að þykkt eftir að farið var að líma inn myndir.	nesstofa	borð	
 u_linsa	augngler	augngler	Það bláa snýr að manni hvernig sem maður heldur á því.	seltjarnarneskirkja	skápur	
+u_hjalmlykill	hjálmlykill	hjálmlykil	Tveir stuttir pinnar á enda lykilsins falla í götin sitt hvorum megin við lokuna á hjálminum.	sedlabanki	borð	
+u_vax	vaxsteypa	vaxsteypu	Á neðri hlið heilans sést hvar hvítt vaxið hefur verið skorið frá með hníf.	sedlabanki	borð	{+hv_vax}
+u_dyrasimi	segulspóla úr dyrasímanum	segulspólu úr dyrasímanum	Á miðanum stendur með blýanti „11. nóv. 2038, kl. 15.20–16.00“.	sedlabanki	borð	

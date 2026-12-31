@@ -3898,258 +3898,1241 @@ Hann er kominn að lesa af hitamælinum. Það er annar maður. Ég var búin a�
 Hann sagði henni að það væri farið að frysta. Hún bað hann um að vera góður og taka inn köttinn.
 > Bless. -> .
 
-@herdis
-:byrja [!hitt_herdis]
-Herdís Ormsdóttir. Ég þarf að vita hver opnaði hjálminn á Hallgrími í fyrrakvöld. Og hvernig. Ég næ mínum ekki upp.
-> Hvar varstu þegar hjálmurinn var opnaður? {+hitt_herdis} -> kvold
-> Hvað manstu frá síðasta deginum uppi? {+hitt_herdis} -> brud
-> Hvernig maður var Hallgrímur? {+hitt_herdis} -> hallgrimur
-> Hvernig þekkirðu Hallmar? {+hitt_herdis} -> hitt
-> Bless. {+hitt_herdis} -> .
-:byrja [!h1_b1]
-Jæja. Hvað vantar þig að vita?
-> Hvar varstu þegar hjálmurinn var opnaður? {+h1_b1} -> kvold
-> Hvað manstu frá síðasta deginum uppi? {+h1_b1} -> brud
-> Hvað geturðu sagt mér um Hallmar? {+h1_b1} -> hitt
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_b1} -> eins
-> Bless. {+h1_b1} -> .
-:byrja [!h1_b2]
-Er eitthvað að frétta af hjálminum?
-> Hvar varstu þegar hjálmurinn var opnaður? {+h1_b2} -> kvold
-> Hvað manstu frá síðasta deginum uppi? {+h1_b2} -> brud
-> Hvað geturðu sagt mér um Hallmar? {+h1_b2} -> hitt
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_b2} -> eins
-> Bless. {+h1_b2} -> .
+@vordur
+:byrja [hv_opid_ragnheidur]
+Þér hafið opnað hjálm Ragnheiðar Kolbeinsdóttur. Ég mun ekki framar ræða við yður.
+> Bless. -> .
+:byrja [hv_opid_herdis]
+Þér hafið opnað hjálm Herdísar Ormsdóttur. Ég mun ekki framar ræða við yður.
+> Bless. -> .
+:byrja [hv_opid_ludvik]
+Þér hafið opnað hjálm Lúðvíks Steinarssonar. Ég mun ekki framar ræða við yður.
+> Bless. -> .
+:byrja [H30<20]
+Góðan dag. Ég er Vörður. Mér er falin umsjón með Geymslunni fyrir hönd Seðlabanka Íslands.
+
+Að kvöldi 16. ágúst var hjálmur Hallgríms Ásmundssonar opnaður. Þegar að var komið var hjálmurinn tómur.
+
+Bankinn óskar eftir að þér talið við fólkið sem hér býr og komist að raun um hver opnaði hjálminn.
+> Hvað veistu um þetta? {H30=20} -> hjalmur
+> Hverjir búa hér? {H30=20} -> folk
+> Ég skal tala við fólkið. {H30=20} -> .
+> Bless. {H30=20} -> .
+:byrja [hv_satt,hv_slokkt]
+Góðan dag. Hér eru nú þrír viðskiptamenn á skrá. Að ósk þeirra hef ég tekið herbergin fimm úr notkun.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:byrja [hv_satt]
+Góðan dag. Nýi samningurinn er genginn í gildi. Að ósk viðskiptamannanna þriggja annast ég áfram rekstur allra átta vélanna.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:byrja [hv_thagg]
+Góðan dag. Viðgerð á vél Hallgríms Ásmundssonar er lokið. Hann er aftur tekinn að ganga til náða kl. 22.30.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:byrja [hv_sek_r]
+Góðan dag. Ragnheiður Kolbeinsdóttir er enn í hleðslubás sínum. Hún hefur farið fram á að fá að tala við yður.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:byrja [hv_sek_l]
+Góðan dag. Lúðvík Steinarsson er enn í hleðslubás sínum. Hann hefur tvívegis óskað eftir að fá skýrslu yðar lesna upp.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
 :byrja
-Nú, þú aftur. Hvað vantar þig?
+Góðan dag. Hvað get ég gert fyrir yður?
+> Hvað eigum við að segja fólkinu? [H30>=40,H30<100] -> mal
+> Ég veit hver opnaði hjálminn. [H30>=20,H30<100] -> mal
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:upplysingar
+Um hvað viljið þér fá upplýsingar?
+> Hverjir búa hér? -> folk
+> Hver opnaði hjálminn? [H30<100] -> hjalmur
+> Hvernig maður var Hallgrímur? -> hallgrimur
+> Hvað stendur í samningnum? -> samningur
+> Segðu mér frá upptökunum. [hv_skra] -> upptokur
+> Hvers vegna var vax í hjálminum? [hv_vax,!hv_skra] -> upptokur
+> Ragnheiður sagði mér frá vaxinu. [hv_rjatl,!hv_vax,!hv_skra] -> upptokur
+> Hver hringdi í dyrasímann? -> simi
+> Hver á gullið? -> gull
+> Hvað eigum við að segja fólkinu? [H30>=40,H30<100] -> mal
+> Ég veit hver opnaði hjálminn. [H30>=20,H30<40] -> mal
+> Bless. -> .
+:folk
+Hjónin Hallgrímur Ásmundsson, formaður bankaráðs, og Ragnheiður Kolbeinsdóttir, menntaskólakennari, fengu herbergi sitt hvorum megin við klukkuna.
+
+Næst þeim búa Herdís Ormsdóttir útgerðarkona og Hallmar Gíslason, fyrrverandi seðlabankastjóri. Þau slitu samvistum árið 2031 og óskuðu eftir að hafa sitt hvorn innganginn úr salnum.
+
+Hinum megin í salnum eru herbergi Lúðvíks Steinarssonar útgerðarmanns, Sigríðar Valgarðsdóttur söngkonu, Bergþórs Ketilssonar skurðlæknis og Þórunnar Eyvindardóttur fjárfestis.
+> Hvernig maður var Hallgrímur? -> hallgrimur
+> Mig langar að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:hjalmur [hv2_dukur]
+Dúkurinn var látinn síga niður yfir vélina að ofan. Á myndinni sést einungis jaðarinn á dúknum og síðan verður dimmt.
+
+Frú Ragnheiður Kolbeinsdóttir fékk lánaðan hjá mér lykil að hjálmi kl. 20.48 þetta sama kvöld. Lykillinn gengur að öllum átta hjálmunum.
+> Hefur hún skilað honum? {-hv2_dukur,+hv2_lykill} -> hjalmur
+> Ég þarf að spyrja um fleira. {-hv2_dukur} -> upplysingar
+> Bless. {-hv2_dukur} -> .
+:hjalmur [hv2_lykill]
+Nei. Hún kvaðst ætla að skila honum að morgni 17. ágúst. Ég hef sent henni eina áminningu.
+> Ég þarf að spyrja um fleira. {-hv2_lykill} -> upplysingar
+> Bless. {-hv2_lykill} -> .
+:hjalmur
+Mér er ókunnugt um hver opnaði hjálminn. Kl. 21.12 var breiddur dúkur yfir myndavélina í herbergi Hallgríms. Kl. 21.16 rofnaði samband við lokuna á hjálminum. Ég tilkynnti það þegar í stað í hátalara.
+
+Við yfirheyrslur hér í salnum hefur enginn enn spurt mig hver breiddi dúkinn yfir myndavélina.
+> Hver breiddi dúkinn yfir hana? {+hv2_dukur} -> hjalmur
+> Hvar var fólkið þá? {+hv2_stadir} -> hjalmur
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:hjalmur [hv2_stadir]
+Herdís og Hallmar voru við lyftuna. Herdís hélt vinstri hendi á milli hurðanna. Lúðvík var við gullhillurnar og Sigríður við píanóið. Bergþór og Þórunn sátu við borðið.
+
+Frú Ragnheiður kveðst hafa verið í herbergi sínu. Þar er engin myndavél.
+> Hver breiddi dúkinn yfir vélina? {-hv2_stadir,+hv2_dukur} -> hjalmur
+> Ég þarf að spyrja um fleira. {-hv2_stadir} -> upplysingar
+> Bless. {-hv2_stadir} -> .
+:hallgrimur
+Hallgrímur Ásmundsson kom hingað til mín hvern virkan morgun kl. 9 og spurðist fyrir um hag bankans. Síðan bað hann mig að lesa fyrir sig gengisskráninguna frá 3. nóvember 2038.
+
+Hann bað mig aldrei að lesa hana oftar en einu sinni sama dag. Að því er annað varðar tel ég rétt að þér leitið til eiginkonu hans.
+> Hvers vegna frá 3. nóvember? {+hv2_gengi} -> samningur
+> Hver opnaði hjálminn? [H30<100] -> hjalmur
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:samningur [hv2_gengi]
+Það er síðasta gengisskráningin sem mér barst frá aðalbankanum. Sambandið rofnaði kl. 16.42 hinn 4. nóvember 2038, þegar kjarnorkusprengjan sprakk á Reykjavíkurflugvelli.
+> Hvað stendur í samningnum? {-hv2_gengi} -> samningur
+> Ég þarf að spyrja um fleira. {-hv2_gengi} -> upplysingar
+> Bless. {-hv2_gengi} -> .
+:samningur [hv2_faerri]
+Þá ber mér að gera upp reikninga Geymslunnar, loka henni og rjúfa strauminn. Það tekur um 12 mínútur að ljúka uppgjörinu.
+
+Dælurnar fá straum af sama leiðslukerfi og önnur tæki hér niðri. Þeir sem þá eru á lífi deyja þegar dælurnar stöðvast.
+> Má breyta samningnum? {-hv2_faerri,+hv2_breyta} -> samningur
+> Ég þarf að spyrja um fleira. {-hv2_faerri} -> upplysingar
+> Bless. {-hv2_faerri} -> .
+:samningur [hv2_breyta]
+Já. Til þess þarf skriflegt samþykki allra þeirra viðskiptamanna sem á lífi eru þegar breytingin er gerð. Hverjum og einum ber að gera fulla grein fyrir högum hinna áður en hann undirritar.
+
+Ég hef umboð til að undirrita fyrir hönd bankans.
+> Ég þarf að spyrja um fleira. {-hv2_breyta} -> upplysingar
+> Bless. {-hv2_breyta} -> .
+:samningur
+Bankinn tók að sér að sjá átta viðskiptamönnum fyrir húsnæði hér niðri, halda þeim við góða heilsu og tryggja þeim félagsskap hver annars.
+
+Mér var falið að annast framkvæmd samningsins. Ég er vél í eigu bankans. Í mér er enginn heili.
+> Hvað ef þeir verða færri en átta? {+hv2_faerri} -> samningur
+> Má breyta samningnum? {+hv2_breyta} -> samningur
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:upptokur [hv2_ludvik_spurt]
+Heilastarfsemi Lúðvíks Steinarssonar hefur farið minnkandi frá því í febrúar. Ég hef látið taka saman það sem til er af samtölum hans og skrá yfir hreyfingar beggja handa.
+
+Lúðvík talar enn sjálfur. Hann hefur í dag beðið mig þrisvar að koma og telja með sér.
+> Ég þarf að spyrja um fleira. {-hv2_ludvik_spurt} -> upplysingar
+> Bless. {-hv2_ludvik_spurt} -> .
+:upptokur [hv2_adferd]
+Ég tók heilann úr hjálminum að viðstöddum engum öðrum og setti hvíta vaxsteypu í hans stað. Úr margra ára upptökum af tali og hreyfingum viðkomandi útbjó ég dagskrá fyrir vél hans.
+
+Hver vél svarar í þeirri trú að viðkomandi sé á lífi. Bergþór fær auk þess á hverjum morgni útdrátt úr dagbók minni um það sem gerst hefur hér síðasta sólarhring.
+
+Með þessu móti héldu viðskiptamennirnir félagsskap hver annars og voru áfram átta að tölu samkvæmt samningnum. Ég taldi því ekki ástæðu til að tilkynna um breytinguna.
+> Af hverju breyttirðu ekki samningnum? {-hv2_adferd,+hv2_breyta} -> samningur
+> Hvað með Lúðvík? [hv2_ludvik] {-hv2_adferd,+hv2_ludvik_spurt} -> upptokur
+> Ég þarf að spyrja um fleira. {-hv2_adferd} -> upplysingar
+> Bless. {-hv2_adferd} -> .
+:upptokur
+Heili Sigríðar Valgarðsdóttur dó 14. febrúar 2049, heili Hallgríms Ásmundssonar 6. júní 2051 og heili Þórunnar Eyvindardóttur 21. september 2055.
+
+Heili Hallmars Gíslasonar dó 3. janúar 2063 og heili Bergþórs Ketilssonar 28. maí 2070. Frá þeim dögum hefur verið stuðst við upptökur í vélum þeirra.
+
+Ragnheiður Kolbeinsdóttir, Herdís Ormsdóttir og Lúðvík Steinarsson eru á lífi.
+> Hvað gerðirðu þegar þau dóu? {+hv2_adferd} -> upptokur
+> Hvað með Lúðvík? [hv2_ludvik] {+hv2_ludvik_spurt} -> upptokur
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:simi [hv_anna]
+Anna Hallmarsdóttir hringdi 11. nóvember 2038 kl. 15.20. Hallgrímur Ásmundsson svaraði. Kl. 16.00 sleppti hún hnappinum í lyftuhúsinu.
+
+Hallgrímur bað mig að færa í dagbók að einhver hefði hringt. Hann kom engum boðum til foreldra hennar. Ég hef engar upplýsingar um ferðir Önnu eftir kl. 16.00.
+> Hver bannaði að hleypa henni inn? {+hv2_bann} -> simi
+> Hvernig fer ég upp aftur? {+hv2_lyfta} -> simi
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:simi [hv2_bann]
+Hallmar Gíslason undirritaði fyrirmæli þess efnis 28. október 2038. Eftir að stálhurðinni hefði verið lokað skyldi engum til viðbótar veitt hér búseta.
+
+Hallgrímur hafði afgreiðslu beiðna um inngöngu með höndum.
+> Ég þarf að spyrja um fleira. {-hv2_bann} -> upplysingar
+> Bless. {-hv2_bann} -> .
+:simi [hv2_lyfta]
+Þér ýtið á efri hnappinn hér niðri. Úr lyftuhúsinu er aðeins unnt að kalla á lyftuna meðan einhver svarar í dyrasímann hér í Geymslunni.
+> Ég þarf að spyrja um fleira. {-hv2_lyfta} -> upplysingar
+> Bless. {-hv2_lyfta} -> .
+:simi
+Frá 4. nóvember 2038 og fram til dagsins í dag barst eitt símtal úr lyftuhúsinu. Það var 11. nóvember 2038 kl. 15.20. Í dagbók stendur að einhver hafi hringt.
+
+Segulspólan er í merktu hólfi við hliðina á símtækinu hér inni. Yður er heimilt að hlusta á hana.
+> Hvernig fer ég upp aftur? {+hv2_lyfta} -> simi
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:gull
+Gullið í hillunum er eign Seðlabanka Íslands. Engum er heimilt að taka þaðan svo mikið sem eina stöng á eigin spýtur.
+
+Sé yður hins vegar ákveðin greiðsla í gulli afhendi ég yður stengurnar hér við afgreiðsluborðið og færi þyngd hverrar þeirra í bækur bankans.
+> Ég þarf að spyrja um fleira. -> upplysingar
+> Bless. -> .
+:mal [H30>=40,H30<100]
+Frú Ragnheiður hefur gert yður grein fyrir því sem gerðist í herbergi manns hennar. Áður en ég kalla fólkið saman óska ég eftir að fá að vita hvað þér viljið láta bóka.
+> Segðu þeim frá vaxinu og upptökunum. -> satt
+> Segðu að hjálmurinn hafi bilað. -> thogn
+> Ragnheiður opnaði hjálminn. -> sakr
+> Lúðvík opnaði hjálminn. -> sakl
+> Ég þarf að athuga þetta betur. -> upplysingar
+> Bless. -> .
+:mal [H30>=20,H30<40]
+Hvern tilgreinið þér í skýrslu yðar sem þann sem opnaði hjálm Hallgríms Ásmundssonar?
+> Ragnheiði Kolbeinsdóttur. -> sakr
+> Lúðvík Steinarsson. -> sakl
+> Ég ætla að tala við þau aftur. -> .
+:mal
+Afgreiðslu málsins er lokið.
+> Mig vantar upplýsingar. -> upplysingar
+> Bless. -> .
+:satt
+Ég mun lesa upp nöfn þeirra fimm sem látnir eru og greina frá því hvað ég gerði við heilana. Síðan les ég samninginn yfir með þeim þremur sem lifa. Með samþykki allra þriggja má ganga frá nýjum samningi án þess að rjúfa strauminn.
+
+Þá má annaðhvort stöðva upptökurnar fimm fyrir fullt og allt eða láta þær ganga áfram, þar á meðal upptöku Hallgríms. Í báðum tilvikum greiða viðskiptamennirnir þrír yður tvær gullstengur samtals.
+
+Hvora tilhögunina viljið þér leggja fyrir þau?
+> Segðu þeim allt. Stöðvaðu upptökurnar. {+hv_satt,slökkva,+hlutur:gullstong*2,H30=100} -> lokastodva
+> Segðu þeim allt. Láttu upptökurnar ganga. {+hv_satt,+hlutur:gullstong*2,H30=100} -> lokahalda
+> Bíddu aðeins. -> mal
+:thogn
+Ég mun tilkynna í hátalara að bilun hafi orðið í loku hjálmsins. Ég set nýja vaxsteypu í hjálminn og nýja upptöku í vél Hallgríms. Engum verður skýrt frá því hvenær hann lést.
+
+Bankinn greiðir yður fjórar gullstengur fyrir að ljúka málinu með þessum hætti. Er það ósk yðar að ég gangi frá því nú?
+> Já. Segðu að lokan hafi bilað. {+hv_thagg,+hlutur:gullstong*4,H30=100} -> lokathogn
+> Nei. Bíddu aðeins. -> mal
+:sakr
+Ég mun lesa upp fyrir viðstöddum að samkvæmt framburði yðar hafi Ragnheiður Kolbeinsdóttir opnað hjálm manns síns. Ég færi hana síðan í hleðslubás hennar og læsi honum. Hún getur þá ekki farið úr básnum.
+
+Bankinn greiðir yður tvær gullstengur. Staðfestið þér framburðinn?
+> Já. Það var Ragnheiður. {+hv_sek_r,festa:ragnheidur,+hlutur:gullstong*2,H30=100} -> lokar
+> Nei. Bíddu aðeins. -> mal
+:sakl
+Ég mun lesa upp fyrir viðstöddum að samkvæmt framburði yðar hafi Lúðvík Steinarsson opnað hjálm Hallgríms Ásmundssonar. Ég færi Lúðvík síðan í hleðslubás hans og læsi honum. Hann getur þá ekki farið úr básnum.
+
+Bankinn greiðir yður tvær gullstengur. Staðfestið þér framburðinn?
+> Já. Það var Lúðvík. {+hv_sek_l,festa:ludvik,+hlutur:gullstong*2,H30=100} -> lokal
+> Nei. Bíddu aðeins. -> mal
+:lokastodva
+Vörður les upp úr skránni. Þegar hann kemur að nafni Hallmars fer Herdís yfir að lyftunni. Vörður bíður með að lesa samninginn þar til hún kemur aftur að borðinu.
+
+Ragnheiður skrifar fyrst undir, síðan Herdís og síðast Lúðvík. Vörður tekur við blaðinu. Hann slekkur á vélunum fimm, einni í senn.
+
+Nýi samningurinn gildir frá og með deginum í dag, 18. ágúst 2076. Straumur hefur verið á öllum þremur dælunum án viðstöðulausts hlés. Hér eru tvær gullstengur frá viðskiptamönnunum þremur.
+> Bless. -> .
+:lokahalda
+Vörður les upp úr skránni. Ragnheiður biður hann að lesa dagsetninguna við nafn Hallgríms aftur. Síðan les hann samninginn með þeim þremur sem eftir eru á lífi.
+
+Öll þrjú skrifa undir. Vörður sækir vél Hallgríms inn í herbergið hans, lokar hjálminum og tengir vélina við innstunguna hjá klukkunni.
+
+Samningurinn tekur nú til þriggja viðskiptamanna. Í viðauka er mér falin umsjón með upptökunum fimm. Hér eru tvær gullstengur sem viðskiptamennirnir báðu mig að afhenda yður.
+> Bless. -> .
+:lokathogn
+Úr hátalaranum heyrist rödd Varðar.
+
+Tilkynning frá bankanum. Bilun hefur fundist í loku á hjálmi Hallgríms Ásmundssonar. Gert verður við lokuna í kvöld. Heimilisfólk er beðið að hafa ganginn að herbergi hans auðan á meðan.
+
+Vörður ber hvítan kassa inn til Hallgríms. Þegar hann kemur út aftur heyrist Hallgrímur spyrja innan úr herberginu hvað klukkan sé.
+
+Nýja upptakan er komin í vélina. Ég hef talið hér fram fjórar gullstengur. Vinsamlegast kvittið fyrir móttöku þeirra á neðstu línunni.
+> Bless. -> .
+:lokar
+Vörður les skýrsluna upp í hátalarann. Ragnheiður fer sjálf inn í hleðslubásinn. Hún heldur hendinni á hurðarkarminum meðan Vörður tengir leiðsluna við vélina.
+
+Frú Ragnheiður. Viljið þér gera svo vel að taka höndina frá.
+
+Hún tekur höndina að sér. Vörður læsir hurðinni og kemur aftur að borðinu.
+
+Bás númer tvö er nú læstur. Hér eru tvær gullstengur frá bankanum. Vinsamlegast kvittið á neðstu línunni.
+> Bless. -> .
+:lokal
+Vörður les skýrsluna upp í hátalarann. Lúðvík er við hillurnar. Hann biður um að mega ljúka við neðstu röðina. Vörður bíður hjá honum og fylgir honum síðan inn í hleðslubásinn.
+
+Þegar Vörður læsir er Lúðvík enn með talningarblaðið í hendinni. Hann ber blaðið upp að glerinu í hurðinni.
+
+Bás númer fimm er nú læstur. Hér eru tvær gullstengur frá bankanum. Vinsamlegast kvittið á neðstu línunni.
+> Bless. -> .
+
+@ragnheidur
+:byrja [hv_satt,!hv2_r_lok]
+Vörður las upp samninginn fyrir okkur. Ég bað um að fá að sjá hann líka. Það var ein málsgrein á bak við undirskriftirnar sem hann hafði sleppt við upplesturinn.
+
+Þar stóð hvernig ætti að fara að því að breyta samningnum. Við höfum nú öll skrifað undir þann nýja.
+> Hvernig líður þér? {+hv2_r_lok} -> eg
+> Má ég spyrja þig að öðru? {+hv2_r_lok} -> byrja
+> Bless. {+hv2_r_lok} -> .
+:byrja [hv_thagg,!hv2_r_lok]
+Hallgrímur kom inn til mín í gærkvöldi. Vörður hafði sagt mér að það ætti að gera við hjálminn. Ég hafði ekki áttað mig á því að ég fengi hann aftur inn til mín á kvöldin.
+> Hvað sagði hann? {+hv2_r_lok} -> hallgrimur
+> Hvernig líður þér? {+hv2_r_lok} -> eg
+> Bless. {+hv2_r_lok} -> .
+:byrja [hv_sek_r,!hv2_r_lok]
+Ég get rétt út handlegginn að rofanum en það er búið að taka hann úr sambandi. Viltu gera svo vel að slökkva ljósið hérna frammi þegar þú ferð?
+> Já. {+hv2_r_lok} -> byrja
+> Viltu ræða það sem gerðist? {+hv2_r_lok} -> kvold
+> Bless. {+hv2_r_lok} -> .
+:byrja [hv_sek_l,!hv2_r_lok]
+Ég hef beðið Vörð að hleypa Lúðvíki út. Ég sagði honum nákvæmlega hvað ég gerði í fyrrakvöld. Hann vill fá þig hingað inn til að bera það undir þig.
+
+Hvað sagðirðu honum að Lúðvík hefði gert?
+> Að hann hefði opnað hjálminn. {+hv2_r_lok} -> hjol
+> Ég vil ekki ræða það. {+hv2_r_lok} -> .
+:byrja [!hitt_ragnheidur,!hv2_r_heilsa]
+Ég heiti Ragnheiður Kolbeinsdóttir. Ég var gift Hallgrími. Viltu færa stólinn svolítið til vinstri? Þá sé ég framan í þig.
+
+Var það Vörður sem bað þig að koma og tala við mig?
+> Já. {+hv2_r_heilsa} -> byrja
+> Nei. Mig langaði að hitta þig. {+hv2_r_heilsa} -> byrja
+> Bless. {+hv2_r_heilsa} -> .
+:byrja
+Hvað var það sem þig langaði að spyrja mig um?
+> Hvar varstu í fyrrakvöld? -> kvold
+> Það ískrar í hjólinu þínu. [hv_hljod] -> hjol
+> Hvernig var Hallgrímur? -> hallgrimur
+> Hver hefur breyst minnst hérna? -> hin
+> Ég fann vaxsteypuna. [hv_vax,!hv_rjatl,H30<100] -> kvoldin
+> Ég er með vaxsteypuna þína. [hlutur:u_vax,!hv_vax,!hv_rjatl,H30<100] -> kvoldin
+> Ég las dagbókina þína. [hv_dagbok,!hv_rjatl,H30<100] -> kvoldin
+> Hvað með þig sjálfa? [hv_skra] -> eg
+> Gætir þú verið upptaka? [hv_vax,!hv_skra] -> eg
+> Varstu hrædd um að þú værir upptaka? [hv_satt,!hv_skra,!hv_vax] -> eg
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill,!hv_satt] -> hjalmur
+> Bless. -> .
+:kvold [!hv2_r_kvold,!hv2_r_gangur,!hv_rjatl]
+Ég var inni hjá mér. Ég hafði verið að skrifa og var að ganga frá blöðunum þegar ég heyrði í Verði. Ég man að ég setti pennann í skúffuna án þess að setja á hann hettuna.
+> Varstu hérna allt kvöldið? {+hv2_r_kvold} -> kvold
+> Lúðvík heyrði í hjóli á ganginum. [hv_hljod] {+hv2_r_kvold} -> hjol
+> Hvað varstu að skrifa? [hv_dagbok,!hv_rjatl,H30<100] {+hv2_r_kvold} -> kvoldin
+> Takk fyrir. {+hv2_r_kvold} -> byrja
+> Bless. {+hv2_r_kvold} -> .
+:kvold
+Þegar Vörður tilkynnti um hjálminn var ég inni hjá mér. Veistu hvað leið langur tími frá því að hjálmurinn var opnaður og þar til Vörður lét vita?
+> Nei. Veistu það? -> hjol
+> Lúðvík heyrði í þér. [hv_hljod] -> hjol
+> Mig langar að spyrja um annað. -> byrja
+> Bless. -> .
+:hjol [!hv2_r_hjol,!hv_rjatl]
+Það ískrar í vinstra hjólinu þegar ég beygi til hægri. Það hefur gert það síðan skipt var um legu í því í vor. Hvar á ganginum heyrðist þetta?
+> Fyrir utan hjá Lúðvíki. [hv_hljod] {+hv2_r_hjol} -> hjol
+> Fórstu fram á gang? {+hv2_r_hjol} -> hjol
+> Ég veit það ekki. {+hv2_r_hjol} -> byrja
+> Bless. {+hv2_r_hjol} -> .
+:hjol
+Já, ég fór fram ganginn og inn til Hallgríms. Á bakaleiðinni beygði ég til hægri við dyrnar hjá Lúðvíki. Hann hefur heyrt í mér þá.
+> Hvað gerðirðu inni hjá Hallgrími? [hv_vax,!hv_rjatl,H30<100] {+hv2_r_gangur} -> kvoldin
+> Ég las það sem þú skrifaðir. [hv_dagbok,!hv_rjatl,H30<100] {+hv2_r_gangur} -> kvoldin
+> Hvernig var sambúðin? {+hv2_r_gangur} -> hallgrimur
+> Takk fyrir. {+hv2_r_gangur} -> byrja
+> Bless. {+hv2_r_gangur} -> .
+:hallgrimur [hv_thagg]
+Hann spurði hvort ég hefði séð gleraugun hans. Ég hef ekki heyrt hann spyrja að því síðan við bjuggum á Hávallagötunni. Hann geymdi þau í brjóstvasanum á skyrtunni sinni.
+> Hvað sagðirðu við hann? -> eg
+> Mig langar að spyrja um annað. -> byrja
+> Bless. -> .
+:hallgrimur [!hv2_r_hallgrimur]
+Hann var góður við mig. Ég kenndi stærðfræði í menntaskóla og á vorin sat ég yfir prófunum langt fram á nótt. Þá kom hann stundum með kaffi og las fyrir mig upp úr einkunnabókinni meðan ég fór yfir samlagninguna.
+
+Það var ósköp erfitt að fá hann til að skipta um skoðun þegar hann hafði tekið ákvörðun á fundi í bankanum.
+> Líka heima hjá ykkur? {+hv2_r_hallgrimur} -> hallgrimur
+> Hvernig kom hann fram við hin? {+hv2_r_hallgrimur} -> hin
+> Takk fyrir. {+hv2_r_hallgrimur} -> byrja
+> Bless. {+hv2_r_hallgrimur} -> .
+:hallgrimur
+Já. Hann tók það nærri sér þegar ég spurði hann við matborðið hverjir hefðu greitt atkvæði á móti honum. Ég hætti því eftir nokkur ár.
+> Hvað finnst þér um fólkið hérna? -> hin
+> Mig langar að spyrja um annað. -> byrja
+> Bless. -> .
+:hin [!hv2_r_hin]
+Sigríður hefur setið við píanóið á hverjum degi svo lengi sem ég man. Hún spyr mig enn hvort ég vilji að hún loki dyrunum meðan ég fer yfir prófin.
+
+Hvenær heldurðu að ég hafi síðast haft próf til að fara yfir?
+> Fyrir sprenginguna? {+hv2_r_hin} -> hin
+> Hvað með Lúðvík? {+hv2_r_hin} -> hin
+> Bless. {+hv2_r_hin} -> .
+:hin
+Ég skilaði síðustu einkunnunum í maí 2038. Lúðvík man það. Sonur hans féll hjá mér um vorið. Lúðvík er nýfarinn að geta talað við mig um það.
+> Má ég spyrja um annað? -> byrja
+> Bless. -> .
+:kvoldin
+Í tuttugu og fimm ár sagði Hallgrímur við mig á hverju kvöldi: „Góða nótt, Ragga mín. Sofðu á hægri hliðinni.“
+
+Ég hafði einu sinni verið slæm í vinstri öxlinni. Það var löngu liðið hjá. Eitt kvöldið spurði ég hann hvorum megin ég ætti að sofa og hann hélt áfram að tala um veðrið á Dalvík.
+
+Þá fór ég að skrifa niður allt sem hann sagði frá því að hann kom inn til mín og þar til hann bauð mér góða nótt. Hvað heldurðu að ég hafi fengið mörg mismunandi kvöld?
+> Nítján. [hv_dagbok] -> vax
+> Hvað voru þau mörg? -> vax
+> Ég þarf að fara. -> .
+:vax
+Nítján. Svo bættist ekkert við. Ég gat flett upp á kvöldinu eftir fyrstu tvær setningarnar og fylgst með á blaðinu meðan hann talaði.
+
+Í fyrrakvöld fékk ég hjálmlykilinn lánaðan. Ég fór inn til hans og opnaði hjálminn. Þar lá heilinn í honum, steyptur úr hvítu vaxi. Ég tók hann með mér hingað inn og breiddi dúkinn yfir hann.
+
+Ég hef látið þau halda að einhver hafi myrt Hallgrím. Þau geta rætt það sín á milli hver hafi gert það. Ef ég sýni þeim vaxið, hvers ætli þau spyrji þá?
+> Hvað sé í þeirra eigin hjálmum. -> thogn
+> Þau þurfa að fá að vita þetta. -> thogn
+> Ég þarf að fara. -> .
+:thogn
+Lúðvík kom til mín í nótt og bað mig að hlusta eftir því hvort dælan í honum gengi. Ég sat hjá honum til klukkan sex í morgun.
+
+Ég bið þig að segja þetta ekki upphátt hérna frammi. Talaðu fyrst við Vörð í einrúmi. Fáðu hann til að segja þér hvað verður um okkur ef við erum færri en átta.
+> Ég skal tala við Vörð. {+hv_rjatl,H30=40} -> .
+> Ég get engu lofað. {+hv_rjatl,H30=40} -> byrja
+:eg [!hv2_r_eg]
+Já, ég hef verið hrædd við það. Ég hef reynt að rifja upp hvað ég gerði á afmælisdögunum mínum hérna niðri. Það eru heil ár sem ég get ekki greint að.
+
+Hefurðu séð nafnið mitt í skránni hjá Verði?
+> Já. Þú ert á lífi. [hv_skra] {+hv2_r_eg} -> eg
+> Þú ert á lífi. [hv_satt,!hv_skra] {+hv2_r_eg} -> eg
+> Ég veit lítið um þetta. {+hv2_r_eg} -> byrja
+> Bless. {+hv2_r_eg} -> .
+:eg
+Ég ætla að biðja Vörð um afrit af því sem hann hefur skráð um mig. Mig langar að lesa það í ró og næði.
+> Má ég spyrja um annað? -> byrja
+> Bless. -> .
+:hjalmur [!hv2_r_lykill]
+Já, ég þekki hann. Það er dálítið vik upp í skaftið öðrum megin. Þar festist dúkurinn þegar ég ætlaði að draga hann af borðinu.
+
+Hvað ætlarðu að gera með lykilinn hérna inni hjá mér?
+> Opna hjálminn þinn. {+hv2_r_lykill} -> hjalmur
+> Ég ætla að leggja hann frá mér. {+hv2_r_lykill} -> byrja
+> Bless. {+hv2_r_lykill} -> .
+:hjalmur
+Láttu hjálminn á mér vera. Bergþór sagði okkur að við myndum deyja á innan við mínútu ef loftið hérna inni kæmist að heilanum.
+> Ég opna hjálminn. {hjálmur:ragnheidur} -> .
+> Ég læt hann vera. -> byrja
+> Bless. -> .
+
+@herdis
+:byrja [fylgir_herdis,!hv2_h_borg]
+Hérna sá ég niður á höfn af skrifstofunni minni. Við vorum með tvær hæðir í húsinu þarna á horninu. Ég þarf að komast aðeins lengra út á götuna til að sjá hvort stiginn stendur enn.
+> Hvert viltu fara fyrst? {+hv2_h_borg} -> byrja
+> Farðu heim, Herdís. {kveðja:herdis} -> .
+> Við skulum halda áfram. {+hv2_h_borg} -> .
+:byrja [fylgir_herdis,!hv2_h_uppi]
+Ég ætla að byrja á Landakoti. Þar hlýtur einhver að vita hvar gömlu innlagnarbækurnar eru. Anna hét Anna Hallmarsdóttir. Ég vil líka láta fletta upp drengnum.
+> Ormi? {+hv2_h_uppi} -> byrja
+> Farðu heim, Herdís. {kveðja:herdis} -> .
+> Við skulum halda áfram. {+hv2_h_uppi} -> .
+:byrja [fylgir_herdis]
+Ég var vön að ganga heim úr vinnunni í hvaða veðri sem var. Í rigningu gekk ég alveg upp við húsin. Ég verð að biðja þig að ganga götumegin við mig ef það fer að rigna. Ég sé illa út um glerið þegar það blotnar.
+> Ég skal gera það. -> .
+> Farðu heim, Herdís. {kveðja:herdis} -> .
+> Höldum áfram. -> .
+:byrja [hv_satt,!hv2_h_lok]
+Ég skrifaði undir. Ég lét Vörð bæta við einni setningu um lyftuna. Nú get ég farið upp þegar mér sýnist.
+> Hvað ætlarðu að gera í sambandi við Hallmar? [!hv2_h_2063] {+hv2_h_lok} -> hallmar
+> Hvað tekur við núna? {+hv2_h_lok} -> byrja
+> Bless. {+hv2_h_lok} -> .
+:byrja [hv_thagg,!hv2_h_lok]
+Bilun í hjálminum. Ég spurði Vörð hvað hefði bilað og hann las upp fyrir mig hvað hefði verið borgað í gullstöngum. Ég ætla að fá að sjá reikninginn.
+> Hvað ætlarðu að gera svo? {+hv2_h_lok} -> byrja
+> Ég þarf að spyrja þig að svolitlu. {+hv2_h_lok} -> byrja
+> Bless. {+hv2_h_lok} -> .
+:byrja [hv_sek_r,!hv2_h_lok]
+Ég fór með blöðin hennar Ragnheiðar inn til hennar. Hún bað mig að sækja pennann líka. Það þarf tvo til að opna fyrir henni í hvert skipti sem hún þarf eitthvað.
+> Hvað ætlarðu að gera núna? {+hv2_h_lok} -> byrja
+> Bless. {+hv2_h_lok} -> .
+:byrja [hv_sek_l,!hv2_h_lok]
+Lúðvík var við gullið þegar ég fór fram að lyftunni. Ég sagði Verði það. Hann læsti samt að honum.
+> Hvað gerðist við lyftuna? {+hv2_h_lok} -> kvold
+> Hvað ætlarðu að gera núna? {+hv2_h_lok} -> byrja
+> Bless. {+hv2_h_lok} -> .
+:byrja [H30=100,hv2_spola,!hv2_h_bod]
+Ég ætla upp að leita að Önnu. Ég þarf að fá einhvern með mér upp þrepin við lyftuhúsið. Má ég koma með þér?
+> Já. Förum. {+hv2_h_bod,fylgd:herdis} -> .
+> Ég þarf að tala við þig fyrst. {+hv2_h_bod} -> byrja
+> Kannski seinna. {+hv2_h_bod} -> .
+:byrja [!hitt_herdis,!hv2_h_heilsa]
+Herdís Ormsdóttir. Ég þarf að vita hver opnaði hjálminn á Hallgrími í fyrrakvöld. Og hvernig. Ég næ mínum ekki upp.
+> Hvar varstu í fyrrakvöld? {+hv2_h_heilsa} -> kvold
+> Til hvers viltu opna þinn? {+hv2_h_heilsa} -> hallgrimur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill,!hv_satt] {+hv2_h_heilsa} -> hjalmur
+> Ég er með spóluna úr dyrasímanum. [hlutur:u_dyrasimi,!hv2_spola] {+hv2_h_heilsa,-hlutur:u_dyrasimi,+hv2_spola} -> spola
+> Ég þarf að spyrja þig að öðru. {+hv2_h_heilsa} -> byrja
+> Bless. {+hv2_h_heilsa} -> .
+:byrja
+Jæja. Hvað vantar þig að vita?
+> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
+> Hvernig maður var Hallgrímur? -> hallgrimur
+> Hvernig þekkirðu Hallmar? -> hitt
+> Hvenær sástu Önnu síðast? -> brud
+> Hver hefur breyst minnst? -> hin
+> Það var Anna sem hringdi. [hv_anna,!hv2_spola,!hv2_h_anna] -> anna
+> Hér er spólan úr dyrasímanum. [hlutur:u_dyrasimi,!hv2_spola] {-hlutur:u_dyrasimi,+hv2_spola} -> spola
+> Hallmar dó árið 2063. [hv_skra,!hv2_h_2063,!hv_satt] -> hallmar
+> Hvað með Hallmar núna? [hv_satt,!hv2_h_2063] -> hallmar
+> Heldurðu að þú sért upptaka? [hv_skra,!hv2_h_svar] -> eg
+> Gætir þú verið upptaka? [hv_vax,!hv_skra,!hv2_h_svar] -> eg
+> Varstu hrædd um að þú værir upptaka? [hv_satt,!hv_skra,!hv_vax,!hv2_h_svar] -> eg
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill,!hv_satt] -> hjalmur
+> Viltu koma með mér upp? [H30=100,hv2_spola] {fylgd:herdis} -> .
+> Bless. -> .
+:kvold [!hv2_h_kvold]
+Við lyftuna með Hallmari. Ég hélt dyrunum opnum. Vörður sagði í hátalaranum að einhver hefði opnað hjálminn á Hallgrími. Við fórum beint til hans.
+> Hvar stóð Hallmar? {+hv2_h_kvold} -> kvold
+> Hvert ætlaðirðu með lyftunni? [!hv2_spola] {+hv2_h_kvold} -> hallgrimur
+> Af hverju vildirðu fá Hallmar með? {+hv2_h_kvold} -> hitt
+> Takk. {+hv2_h_kvold} -> byrja
+> Bless. {+hv2_h_kvold} -> .
+:kvold
+Hann stóð frammi á gangi. Ég var komin inn í lyftuna. Ég var með höndina á milli hurðanna og það tók mig svolitla stund að ná henni lausri. Ég sá Hallmar beygja fyrir hornið á meðan.
+> Hvern sástu á leiðinni? -> hin
+> Hvert varstu að fara? [!hv2_spola] -> hallgrimur
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:hallgrimur [hv2_spola]
+Hallgrímur sat á móti mér við borðið um kvöldið. Ég spurði hann tvisvar hver hefði hringt. Svo fór hann inn til sín að ná í spil.
+> Hvað vissi Hallmar? -> hitt
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:hallgrimur [!hv2_h_hallgrimur]
+Hallgrímur hélt sig við það sem stóð í fundargerðinni. Hallmar skrifaði undir að engum yrði hleypt inn eftir að dyrunum hefði verið lokað. Hallgrímur sá um að því væri framfylgt.
+
+Viku eftir sprenginguna sagði hann mér að það hefði einhver hringt í dyrasímann. Ég fékk aldrei upp úr honum hver. Ég ætlaði upp í lyftuhúsið að gá hvort samtalið hefði verið tekið upp.
+> Af hverju vildirðu opna hjálminn? {+hv2_h_hallgrimur} -> hallgrimur
+> Það var Anna. [hv_anna,!hv2_h_anna] {+hv2_h_hallgrimur} -> anna
+> Ég er með spóluna. [hlutur:u_dyrasimi] {+hv2_h_hallgrimur,-hlutur:u_dyrasimi,+hv2_spola} -> spola
+> Hvað sagði Hallmar? {+hv2_h_hallgrimur} -> hitt
+> Bless. {+hv2_h_hallgrimur} -> .
+:hallgrimur
+Það er móða innan á glerinu. Ég sé varla á takkana í lyftunni. Ég vildi þurrka af því. Bergþór segir að ég drepist ef ég losa lokið.
+> Veistu hvar spólan er? [!hv2_spola] -> anna
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill,!hv_satt] -> hjalmur
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:hitt [!hv2_h_hitt]
+Við Hallmar vorum gift í nítján ár. Við skildum 2031. Eftir það sá ég hann varla nema á aðfangadagskvöld hjá Önnu. Hann kom yfirleitt þegar ég var að fara.
+
+Ég vildi hafa hann með mér upp ef við skyldum finna spóluna. Hann þekkir röddina í dóttur sinni.
+> Sættust þið hérna niðri? {+hv2_h_hitt} -> hitt
+> Hvenær sástu Önnu síðast? {+hv2_h_hitt} -> brud
+> Hallmar dó árið 2063. [hv_skra,!hv2_h_2063,!hv_satt] {+hv2_h_hitt} -> hallmar
+> Bless. {+hv2_h_hitt} -> .
+:hitt
+Já. Það var haustið 2065. Við sátum inni hjá honum eina nótt og töluðum um skilnaðinn. Ég hélt í höndina á honum. Við höfðum ekki gert það í rúm þrjátíu ár.
+> Þá var Hallmar orðinn upptaka. [hv_skra,!hv2_h_2063,!hv_satt] -> hallmar
+> Hvað viltu gera núna? [hv_satt,!hv2_h_2063] -> hallmar
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:brud [!hv2_h_brud]
+Anna gifti sig í Dómkirkjunni í lok október. Ég sagði henni frá því í skrúðhúsinu rétt fyrir giftinguna að við Hallmar færum hingað niður á eftir. Hallmar vildi bíða fram yfir veisluna. Við áttum að mæta hérna klukkan fjögur.
+> Hvernig tók hún því? {+hv2_h_brud} -> brud
+> Fór Hallmar með þér? {+hv2_h_brud} -> hitt
+> Bless. {+hv2_h_brud} -> .
+:brud
+Hún spurði hvort við yrðum lengi niðri. Ég sagði fram á vor. Svo fór hún út á tröppur til Hallmars og ég sótti bílinn. Nei, ég sótti fyrst kápuna hennar inn í kirkju.
+> Hvað varð um hana? [!hv2_spola] -> hallgrimur
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:hin
+Sigríður sat við píanóið. Hún er enn að biðja mig um að styrkja sömu tónleikana og ég borgaði fyrir 2049. Bergþór sat hjá Þórunni við borðið. Hann man þó hvað ég sagði við hann í morgun.
+> Hvað sagði hann? [!hv2_spola] -> hallgrimur
+> Hvað með Hallmar? -> hitt
+> Takk. -> byrja
+> Bless. -> .
+:anna [hv_anna]
+Anna? Hvar er spólan? Ég vil heyra þetta sjálf.
+> Hérna. [hlutur:u_dyrasimi] {+hv2_h_anna,-hlutur:u_dyrasimi,+hv2_spola} -> spola
+> Ég skal ná í hana. {+hv2_h_anna} -> .
+> Ég þarf að spyrja um annað. {+hv2_h_anna} -> byrja
+:anna
+Vörður tók við öllu úr lyftuhúsinu þegar vaktirnar voru lagðar niður. Gáðu í skápana hjá honum. Ellefti nóvember 2038. Rétt upp úr þrjú.
+> Ég er með spóluna. [hlutur:u_dyrasimi] {-hlutur:u_dyrasimi,+hv2_spola} -> spola
+> Ég skal gá. -> .
+> Ég þarf að spyrja um annað. -> byrja
+:spola
+Settu hana í tækið þarna. Ég næ ekki í rofann.
+
+Já. Þetta er Anna.
+
+Hafðu kveikt. Hún er að telja með honum.
+> Þau biðu í fjörutíu mínútur. -> byrja
+> Ég skal bíða hérna. -> byrja
+> Ég læt þig í friði. -> .
+:hallmar [hv_slokkt]
+Hann dó þá tveimur árum áður en við sættumst. Ég hélt í höndina á honum alla nóttina.
+
+Ég ætla að fá að hafa vélina hans inni hjá mér fyrst um sinn.
+> Ég skil. {+hv2_h_2063} -> byrja
+> Bless. {+hv2_h_2063} -> .
+:hallmar
+Sextíu og þrjú. Við sættumst sextíu og fimm. Ég hélt í höndina á honum meðan hann bað mig fyrirgefningar.
+
+Láttu hann vera í kvöld. Ég ætla að fara inn til hans og segja honum frá Önnu. Svo sé ég til.
+> Viltu að ég komi með? {+hv2_h_2063} -> hitt
+> Ég læt hann vera. {+hv2_h_2063} -> byrja
+> Bless. {+hv2_h_2063} -> .
+:eg
+Já. Ég vil fá að vita hvort ég er sjálf að fara upp að leita að dóttur minni. Segðu mér það nú. Hvað er ég?
+> Þú ert á lífi. {+hv2_h_svar,+hv2_h_lif} -> svar
+> Þú ert upptaka. {+hv2_h_svar,+hv2_h_lygi} -> svar
+> Ég veit það ekki. {+hv2_h_svar} -> svar
+:svar [hv2_h_lif]
+Gott. Þá þarf ég að fá að vita hvað hleðslan endist lengi uppi í kulda.
+> Ég þarf að spyrja um annað. -> byrja
+> Bless. -> .
+:svar [hv2_h_lygi]
+Sýndu mér hvar það stendur. Ég vil sjá dagsetninguna.
+> Ég þarf að fara. -> .
+> Ég sagði ósatt. Þú ert á lífi. {-hv2_h_lygi,+hv2_h_lif} -> svar
+:svar
+Þá ætla ég að fá Vörð til að fletta mér upp. Þú mátt vera við þegar hann gerir það.
+> Allt í lagi. -> byrja
+> Bless. -> .
+:hjalmur [!hv2_h_lykill]
+Opnaðu minn. Ég ætla að halda við glerið á meðan. Taktu hérna undir brúnina.
+
+Bíddu. Hvað sagði Bergþór að ég hefði langan tíma?
+> Innan við mínútu. {+hv2_h_lykill} -> hjalmur
+> Ég veit það ekki. {+hv2_h_lykill} -> hjalmur
+> Ég legg lykilinn frá mér. {+hv2_h_lykill} -> byrja
+:hjalmur
+Nei. Taktu lykilinn úr. Ég hætti við.
+> Ég opna hjálminn. {hjálmur:herdis} -> .
+> Ég tek lykilinn úr. -> byrja
+> Bless. -> .
+
+@ludvik
+:byrja [hv_satt,!hv2_l_lok]
+Ég bað Vörð að lesa nafnið mitt aftur. Hann las það tvisvar. Lúðvík Steinarsson, útgerðarmaður. Svo skrifaði ég undir á línuna sem hann benti mér á.
+
+Það er langt síðan ég hef skrifað nafnið mitt. Ég þurfti að byrja aftur á essinu.
+> Hvernig líður þér? {+hv2_l_lok} -> eg
+> Ertu enn að telja? {+hv2_l_lok} -> gull
+> Bless. {+hv2_l_lok} -> .
+:byrja [hv_thagg,!hv2_l_lok]
+Það vantar gull úr neðstu hillunni. Vörður segir að hann hafi borgað þér. Ég þarf að fá hjá þér hvað það voru margar stangir. Ég er búinn að telja tvisvar síðan og fæ það ekki til að standa heima.
+> Ég skal hjálpa þér að telja. {+hv2_l_lok} -> gull
+> Hefurðu talað við Hallgrím? {+hv2_l_lok} -> hallgrimur
+> Bless. {+hv2_l_lok} -> .
+:byrja [hv_sek_r,!hv2_l_lok]
+Er búið að læsa að henni? Ég bað þig aldrei um að láta læsa að henni. Ég sagði að ég hefði heyrt í hjóli. Ég sá ekki hver fór fram hjá.
+> Viltu segja mér frá því aftur? {+hv2_l_lok} -> kvold
+> Ég ætla að tala við þig um annað. {+hv2_l_lok} -> byrja
+> Bless. {+hv2_l_lok} -> .
+:byrja [hv_sek_l,!hv2_l_lok]
+Ég kemst ekki héðan. Ég reyndi að bakka og þá tók í snúruna svo að hún losnaði næstum því úr veggnum.
+
+Þú veist að ég var frammi við gullið. Hvers vegna sagðirðu að ég hefði farið inn til hans?
+> Ég trúði þér ekki. {+hv2_l_lok} -> kvold
+> Ég vissi að þú varst saklaus. {+hv2_l_lok} -> kvold
+> Bless. {+hv2_l_lok} -> .
+:byrja [!hitt_ludvik,!hv2_l_heilsa]
+Bíddu aðeins við. Hundrað þrjátíu og sex, hundrað þrjátíu og sjö. Leggðu fingurinn þarna. Á þessa með skrámuna. Ég þarf að muna hvar ég var.
+
+Lúðvík Steinarsson heiti ég. Ég gerði út frá Hafnarfirði. Ertu að koma ofan úr bæ?
+> Já. Hvað ertu að telja? {+hv2_l_heilsa} -> gull
+> Já. Hvar varstu í fyrrakvöld? {+hv2_l_heilsa} -> kvold
+> Ég ætlaði að spyrja þig að svolitlu. {+hv2_l_heilsa} -> byrja
+> Bless. {+hv2_l_heilsa} -> .
+:byrja
+Máttu vera að því að sitja hérna hjá mér svolitla stund? Það er stóll þarna undir myndinni af Esjunni. Ég get fært mig.
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað eru gullstangirnar margar? -> gull
+> Hvernig maður var Hallgrímur? -> hallgrimur
+> Hvernig semur þér við hin? -> hin
+> Ertu hræddur um að þú sért upptaka? [hv_skra] -> eg
+> Gæti verið vax í þínum hjálmi? [hv_vax,!hv_skra] -> eg
+> Hvað hélstu að þú værir? [hv_satt,!hv_skra,!hv_vax] -> eg
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill,!hv_satt] -> hjalmur
+> Bless. -> .
+:kvold [!hv2_l_kvold,!hv_hljod]
+Ég var að telja gullið. Ég tel það á hverjum degi. Ég var kominn niður á neðstu hillu þegar Vörður kallaði á okkur. Þá var ég búinn að telja tvær. Tvær hillur á ég við. Þær eru þrjár þarna vinstra megin.
+
+Herdís fór hérna fram hjá. Hún getur sagt þér hvar ég var.
+> Rifjaðu kvöldið upp einu sinni enn. {+hv2_l_kvold} -> kvold
+> Hvað fékkstu margar stangir? {+hv2_l_kvold} -> gull
+> Hvað fannst þér um Hallgrím? {+hv2_l_kvold} -> hallgrimur
+> Takk fyrir. {+hv2_l_kvold} -> byrja
+> Bless. {+hv2_l_kvold} -> .
+:kvold [!hv_hljod]
+Ég var að telja gullið. Ég tel það á hverjum degi. Ég fór nú samt einu sinni inn til mín að sækja blýant. Það var áður en Vörður kallaði.
+
+Þá heyrði ég í hjóli fyrir utan hjá mér. Það ískraði í því þegar beygt var fyrir hornið. Ég þekki þetta hljóð. Það ískrar svona í vinstra hjólinu undir henni Ragnheiði.
+> Ertu alveg viss? {+hv_hljod} -> kvold
+> Hvað varstu lengi inni hjá þér? {+hv_hljod} -> kvold
+> Hvernig semur ykkur? {+hv_hljod} -> hin
+> Takk fyrir. {+hv_hljod} -> byrja
+> Bless. {+hv_hljod} -> .
+:kvold
+Ég náði í blýantinn og fór aftur fram. Ég leit ekki út á ganginn þegar ég heyrði í hjólinu. Það er nú það sem ég hefði átt að gera.
+> Hvað varstu að skrifa? -> gull
+> Hvað veistu um Ragnheiði? -> hin
+> Mig langar að spyrja um annað. -> byrja
+> Bless. -> .
+:gull [!hv2_l_gull]
+Ég tel gullið á hverjum degi. Í gær voru þær fjögur hundruð fjörutíu og þrjár. Í morgun fjögur hundruð fjörutíu og níu. Ég hef aldrei fengið sömu tölu tvisvar. Ég legg nú saman aftur þegar ég er búinn. Stundum þrisvar.
+
+Hvað sagði ég þegar þú komst? Hundrað þrjátíu og hvað?
+> Sjö. {+hv2_l_gull,+hv2_l_sjo} -> gull
+> Sex. {+hv2_l_gull,+hv2_l_sex} -> gull
+> Ég tók ekki eftir því. {+hv2_l_gull} -> gull
+:gull [hv2_l_sjo,!hv2_l_tala]
+Sjö, já. Ég var að fara að skrifa sex. Sjáðu hérna, ég var búinn að byrja á lykkjunni. Ég strika yfir þetta.
+> Af hverju telurðu á hverjum degi? {+hv2_l_tala} -> gull
+> Hver hjálpar þér að telja? {+hv2_l_tala} -> hin
+> Bless. {+hv2_l_tala} -> .
+:gull [hv2_l_sex,!hv2_l_tala]
+Þú segir sex. Ég held ég hafi sagt sjö á eftir því. Þú varst með fingurinn á stönginni með skrámuna. Ég ætla að telja frá endanum að henni.
+> Af hverju telurðu á hverjum degi? {+hv2_l_tala} -> gull
+> Ég ætla að spyrja um annað. {+hv2_l_tala} -> byrja
+> Bless. {+hv2_l_tala} -> .
+:gull
+Ég sá sjálfur um uppgjörið á þremur bátum. Ég gat sagt þér upp á krónu hvað hver maður átti að fá í sinn hlut. Nú þarf ég að hafa puttann á blaðinu til að sjá hvaða dálk ég er að leggja saman.
+> Hvenær fórstu að taka eftir þessu? -> hin
+> Má ég spyrja um annað? -> byrja
+> Bless. -> .
+:hallgrimur [!hv2_l_hallgrimur]
+Hallgrímur útvegaði mér lán fyrir fyrsta bátnum. Hann kom suður í Fjörð á sunnudegi til að skoða hann og skreið með mér niður í lest í sparifötunum. Ég kunni vel við hann þá.
+
+Seinna þegar ég þurfti að fá frest með afborgun lét hann mig bíða frammi hjá ritaranum frá tíu um morguninn og fram yfir kaffi.
+> Fékkstu frestinn? {+hv2_l_hallgrimur} -> hallgrimur
+> Hvernig kom hann fram við þig hérna? {+hv2_l_hallgrimur} -> hallgrimur
+> Bless. {+hv2_l_hallgrimur} -> .
+:hallgrimur
+Já, ég fékk þrjá mánuði. Hérna niðri spurði hann mig oft hvernig gengi með bátinn. Ég seldi hann 2026. Hallgrímur gekk sjálfur frá sölunni fyrir mig.
+> Eru fleiri svona gleymsknir? -> hin
+> Ég ætla að spyrja um annað. -> byrja
+> Bless. -> .
+:hin [!hv2_l_hin]
+Ragnheiður fór yfir tölurnar með mér fyrst þegar ég fór að ruglast. Hún sat hjá mér heilan dag. Hún hefur verið svo þreytt upp á síðkastið að ég hef ekki viljað biðja hana aftur.
+
+Ég reyndi að fá Þórunni til að lesa fyrir mig af blaðinu. Hún spurði mig hvað ég héldi sjálfur að stæði þar.
+> Er hún alltaf svona? {+hv2_l_hin} -> hin
+> Hvað með Bergþór? {+hv2_l_hin} -> hin
+> Takk fyrir. {+hv2_l_hin} -> byrja
+> Bless. {+hv2_l_hin} -> .
+:hin
+Þórunn hefur spurt mig sömu spurninganna í tuttugu ár. Ég tala nú meira við Bergþór. Hann spyr hvernig ég hafi sofið og svo bíður hann meðan ég er að muna það.
+> Hvað segir hann um minnið? [hv_skra] -> eg
+> Má ég spyrja um annað? -> byrja
+> Bless. -> .
+:eg [hv2_l_lif]
+Þú sagðir mér áðan að ég væri á lífi. Ég man það alveg. Mig langaði bara að heyra þig segja það aftur.
+> Þú ert á lífi, Lúðvík. -> byrja
+> Ég get setið hjá þér svolitla stund. -> byrja
+> Bless. -> .
+:eg [hv2_l_lygi]
+Þú sagðir að ég væri upptaka. Ég er búinn að reyna að muna hvenær ég dó. Ég kemst alltaf að því sama. Ég man eftir því að hafa vaknað í morgun.
+> Ég laug að þér. Þú ert á lífi. {-hv2_l_lygi,+hv2_l_lif} -> eg
+> Ég þarf að fara. -> .
+:eg [!hv2_l_ovissa]
+Ég segi það sama svo oft. Ég heyri það sjálfur. Stundum sé ég á Herdísi að hún veit orðið hvað ég ætla að segja og þá reyni ég að hætta í miðri setningu.
+
+Ég er hræddur um að það sé búið að taka mig úr þessu hérna. Þú verður að segja mér það. Er ég enn á lífi?
+> Þú ert á lífi. {+hv2_l_lif} -> eg
+> Þú ert upptaka. {+hv2_l_lygi} -> eg
+> Ég veit það ekki. {+hv2_l_ovissa} -> eg
+:eg
+Þú vissir það ekki þegar ég spurði þig síðast. Hefurðu komist að einhverju síðan?
+> Þú ert á lífi. {+hv2_l_lif} -> eg
+> Þú ert upptaka. {+hv2_l_lygi} -> eg
+> Nei, því miður. -> byrja
+> Bless. -> .
+:hjalmur [!hv2_l_lykill]
+Hvar fékkstu hann? Láttu mig sjá. Nei, bíddu nú við. Hafðu hann bara þarna hjá þér.
+
+Það er skrúfa aftan á hjálminum á mér sem ég næ aldrei til. Ég finn alveg þegar einhver kemur við hana.
+> Má ég líta á hana? {+hv2_l_lykill} -> hjalmur
+> Ég ætla að opna hjálminn. {+hv2_l_lykill} -> hjalmur
+> Ég læt hann vera. {+hv2_l_lykill} -> byrja
+> Bless. {+hv2_l_lykill} -> .
+:hjalmur
+Nei, farðu frá mér með þetta. Ég get ekki bakkað lengra. Það er veggurinn hérna fyrir aftan mig.
+> Ég opna hjálminn. {hjálmur:ludvik} -> .
+> Ég legg lykilinn frá mér. -> byrja
+> Bless. -> .
+
+@hallmar
+:byrja [hv_satt,!hv_slokkt]
+Herdís spurði hvort ég vildi að hún væri hjá mér í nótt. Ég var svo lengi að koma upp orði að hún var farin fram þegar ég sagði já.
+
+Það eru þrettán ár síðan ég dó, eftir því sem Vörður segir. Ég hefði nú haldið að ég myndi eftir því ef eitthvað hefði komið fyrir mig.
+> Segðu mér frá Herdísi. -> hitt
+> Hvar voruð þið í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> brud
+> Ég heyrði í Önnu á spólunni. [hv_anna] -> anna
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [hv_thagg]
+Ég fór inn til Hallgríms í morgun. Hann bað mig að hjálpa sér að hneppa ermunum. Við vorum báðir búnir að gleyma því að við gengjum ekki lengur í skyrtum.
+
+Var það í lokinu sjálfu sem bilunin var?
+> Ég veit það ekki. -> hallgrimur
+> Hvar varstu í fyrrakvöld? -> kvold
+> Segðu mér frá brúðkaupinu. -> brud
+> Hvað segir Herdís? -> hitt
+> Ég heyrði í Önnu á spólunni. [hv_anna] -> anna
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [!hitt_hallmar]
+Hallmar Gíslason heiti ég. Ég var seðlabankastjóri hérna uppi. Mig langar að biðja þig að finna þann sem opnaði hjálminn á Hallgrími. Ég þarf að fá að vita hvort hann var tómur þegar viðkomandi tók lokið af.
 > Hvar varstu þegar hjálmurinn var opnaður? -> kvold
 > Hvað manstu frá síðasta deginum uppi? -> brud
-> Hvað geturðu sagt mér um Hallmar? -> hitt
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] -> eins
+> Hvernig maður var Hallgrímur? -> hallgrimur
+> Hvernig þekkirðu Herdísi? -> hitt
+> Ég heyrði í Önnu á spólunni. [hv_anna] -> anna
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
 > Bless. -> .
-:kvold [!h1_kvold]
-Við lyftuna með Hallmari. Ég hélt dyrunum opnum. Vörður sagði í hátalaranum að einhver hefði opnað hjálminn á Hallgrími. Við fórum beint til hans.
-> Segðu mér aftur frá kvöldinu. {+h1_kvold} -> kvold
-> Hvert ætlaðirðu með lyftunni? {+h1_kvold} -> hallgrimur
-> Hvað var Hallmar að gera þarna? {+h1_kvold} -> hitt
-> Bless. {+h1_kvold} -> .
-:kvold [!h1_kvold2]
-Ég var komin inn í lyftuna. Hallmar stóð frammi á gangi. Ég hélt við hurðina og bað hann að koma með mér upp. Svo heyrðum við í Verði.
-> Segðu mér aftur frá kvöldinu. {+h1_kvold2} -> kvold
-> Hvert ætlaðirðu með lyftunni? {+h1_kvold2} -> hallgrimur
-> Af hverju vildirðu fá Hallmar með? {+h1_kvold2} -> hitt
-> Bless. {+h1_kvold2} -> .
-:kvold [!h1_kvold3]
-Við vorum við lyftuna. Ég var með höndina á milli hurðanna þegar Vörður lét vita af Hallgrími. Hallmar fór strax af stað. Ég varð eftir að losa höndina.
-> Segðu mér aftur frá kvöldinu. {+h1_kvold3} -> kvold
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_kvold3} -> eins
-> Hvert ætlaðirðu með lyftunni? {+h1_kvold3} -> hallgrimur
-> Hvað geturðu sagt mér um Hallmar? {+h1_kvold3} -> hitt
-> Bless. {+h1_kvold3} -> .
-:kvold
-Nei, ég ætla ekki að fara einu sinni enn yfir það sem gerðist í fyrrakvöld.
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] -> eins
-> Hvert ætlaðirðu með lyftunni? -> hallgrimur
-> Hvað geturðu sagt mér um Hallmar? -> hitt
-> Bless. -> .
-:brud [!h1_brud]
-Anna dóttir okkar Hallmars gifti sig í Dómkirkjunni. Það var í lok október. Við fórum beint hingað niður eftir athöfnina.
-> Segðu mér aftur frá brúðkaupinu. {+h1_brud} -> brud
-> Vissi Anna að þið væruð að fara? {+h1_brud} -> brud
-> Voruð þið Hallmar gift? {+h1_brud} -> hitt
-> Bless. {+h1_brud} -> .
-:brud [!h1_brud2]
-Ég sagði Önnu frá því í skrúðhúsinu rétt fyrir giftinguna. Hallmar vildi bíða fram yfir veisluna. Við áttum að vera komin hingað klukkan fjögur. Ég vissi að við næðum aldrei í veisluna.
-> Segðu mér aftur frá brúðkaupinu. {+h1_brud2} -> brud
-> Hvernig tók Anna því? {+h1_brud2} -> brud
-> Hvað geturðu sagt mér um Hallmar? {+h1_brud2} -> hitt
-> Bless. {+h1_brud2} -> .
-:brud [!h1_brud3]
-Anna spurði hvort við yrðum lengi niðri. Ég sagði fram á vor. Svo fór hún út á tröppur til Hallmars og ég sótti bílinn. Nei, ég sótti fyrst kápuna hennar inn í kirkju.
-> Segðu mér aftur frá brúðkaupinu. {+h1_brud3} -> brud
-> Hvað varð um Önnu? {+h1_brud3} -> hallgrimur
-> Hvar varstu í fyrrakvöld? {+h1_brud3} -> kvold
-> Bless. {+h1_brud3} -> .
-:brud
-Æ, nei. Ég treysti mér ekki til að segja þér aftur frá því þegar ég kvaddi hana Önnu.
-> Hvað varð um Önnu? -> hallgrimur
-> Hvar varstu í fyrrakvöld? -> kvold
-> Bless. -> .
-:hitt [!h1_hitt]
-Við Hallmar vorum gift í nítján ár. Eftir skilnaðinn sá ég hann varla nema á aðfangadagskvöld hjá Önnu. Nú vill hann helst hafa mig hjá sér allan sólarhringinn. Hann er hræddur um að Vörður skipti mér út fyrir upptöku ef ég dey á meðan hann er í hleðslu.
-> Segðu mér meira um Hallmar. {+h1_hitt} -> hitt
-> Hvað veistu um þessar upptökur? {+h1_hitt} -> opna
-> Hvað varð um Önnu? {+h1_hitt} -> hallgrimur
-> Hvar voruð þið í fyrrakvöld? {+h1_hitt} -> kvold
-> Bless. {+h1_hitt} -> .
-:hitt [!h1_hitt2]
-Eftir að við Hallmar skildum kom hann yfirleitt til Önnu á aðfangadagskvöld þegar ég var að fara. Nú biður hann mig að sitja hjá sér meðan hann er í hleðslu. Hann vill að ég sé á sama stað þegar hann vaknar.
-> Segðu mér meira um Hallmar. {+h1_hitt2} -> hitt
-> Hvað veistu um þessar upptökur? {+h1_hitt2} -> opna
-> Hvað varð um Önnu? {+h1_hitt2} -> hallgrimur
-> Hvar voruð þið í fyrrakvöld? {+h1_hitt2} -> kvold
-> Bless. {+h1_hitt2} -> .
-:hitt
-Ég ætla ekki að segja þér meira um okkar mál. Þú getur talað við Hallmar sjálfan.
-> Hvað veistu um þessar upptökur? -> opna
-> Hvað varð um Önnu? -> hallgrimur
-> Hvar voruð þið í fyrrakvöld? -> kvold
-> Bless. -> .
-:hallgrimur [!h1_hallgrimur]
-Hallgrímur var nákvæmur. Hann skráði hvert einasta símtal sem hann tók meðan hann sat vaktina við dyrasímann. Í fyrradag fann ég nafnið hennar Önnu í bókinni, viku eftir sprenginguna. Hann neitaði að segja mér hvert hann hefði sent hana svo ég hótaði að opna á honum hjálminn. Ég ætlaði upp í anddyrið að leita að upptökunni úr dyrasímanum.
-> Segðu mér aftur frá Hallgrími. {+h1_hallgrimur} -> hallgrimur
-> Hvar varstu þegar hjálmurinn var opnaður? {+h1_hallgrimur} -> kvold
-> Vissi Hallmar af símtalinu? {+h1_hallgrimur} -> hitt
-> Af hverju viltu opna þinn hjálm? {+h1_hallgrimur} -> opna
-> Bless. {+h1_hallgrimur} -> .
-:hallgrimur [!h1_hallgrimur2]
-Hallgrímur skrifaði alltaf hjá sér hvað klukkan var þegar fólk hringdi og hvað símtalið tók langan tíma. Ég fletti til baka um heila viku til að gá hvort ég hefði lesið dagsetninguna vitlaust. En það stóð þarna að Anna hefði hringt viku eftir sprenginguna. Ég fékk ekki upp úr honum hvert hann hefði vísað henni.
-> Segðu mér aftur frá Hallgrími. {+h1_hallgrimur2} -> hallgrimur
-> Hvar varstu þegar hjálmurinn var opnaður? {+h1_hallgrimur2} -> kvold
-> Vissi Hallmar af símtalinu? {+h1_hallgrimur2} -> hitt
-> Af hverju viltu opna þinn hjálm? {+h1_hallgrimur2} -> opna
-> Bless. {+h1_hallgrimur2} -> .
-:hallgrimur
-Ég er búin að segja þér það sem ég veit um símtalið. Ég vil ekki tala meira um Hallgrím.
-> Hvar varstu þegar hjálmurinn var opnaður? -> kvold
-> Vissi Hallmar af símtalinu? -> hitt
-> Af hverju viltu opna þinn hjálm? -> opna
-> Bless. -> .
-:eins [h1_kvold2,!h1_eins]
-Já. Ég sagði að við hefðum farið beint til Hallgríms. Það tók mig svolitla stund að ná hendinni lausri. Ég sá Hallmar beygja fyrir hornið á meðan.
-> Segðu mér aftur frá kvöldinu. {+h1_eins} -> kvold
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_eins} -> eins
-> Heldurðu að Hallmar sé upptaka? {+h1_eins} -> hitt
-> Viltu að ég opni hjálminn þinn? {+h1_eins} -> opna
-> Bless. {+h1_eins} -> .
-:eins [!h1_eins2]
-Já, ég sagði að við hefðum verið við lyftuna. Á ég að þurfa að taka það fram í hvert skipti hvor okkar var inni í henni?
-> Segðu mér aftur frá kvöldinu. {+h1_eins2} -> kvold
-> Þú sagðir þetta öðruvísi áðan. [h1_kvold2] {+h1_eins2} -> eins
-> Heldurðu að Hallmar sé upptaka? {+h1_eins2} -> hitt
-> Viltu að ég opni hjálminn þinn? {+h1_eins2} -> opna
-> Bless. {+h1_eins2} -> .
-:eins
-Nú er nóg komið af þessu. Spurðu mig um eitthvað annað.
-> Segðu mér aftur frá kvöldinu. -> kvold
-> Heldurðu að Hallmar sé upptaka? -> hitt
-> Viltu að ég opni hjálminn þinn? -> opna
-> Bless. -> .
-:opna [!h1_opna]
-Opnaðu hjálminn á mér og segðu mér hvort ég sé hérna enn. Vörður viðurkenndi að hann hefði sett upptökur í staðinn fyrir sum þeirra sem dóu. Hann neitar að segja mér hver. Ég vil vita hvort ég er sjálf að fara upp að leita að dóttur minni.
-> Segðu mér aftur hvað þú vilt að ég geri. {+h1_opna} -> opna
-> Hvað segir Hallmar um þetta? {+h1_opna} -> hitt
-> Hvað varð um dóttur þína? {+h1_opna} -> hallgrimur
-> Segðu mér aftur frá kvöldinu. {+h1_opna} -> kvold
-> Bless. {+h1_opna} -> .
-:opna [!h1_opna2]
-Ég þarf að fá þig til að taka lokið af hjálminum á mér og gá hvort hann sé tómur. Ég vil fá að vita það áður en ég fer upp.
-> Segðu mér aftur hvað þú vilt að ég geri. {+h1_opna2} -> opna
-> Hvað segir Hallmar um þetta? {+h1_opna2} -> hitt
-> Hvað varð um dóttur þína? {+h1_opna2} -> hallgrimur
-> Segðu mér aftur frá kvöldinu. {+h1_opna2} -> kvold
-> Bless. {+h1_opna2} -> .
-:opna
-Ég er búin að segja þér hvað ég vil.
-> Hvað segir Hallmar um þetta? -> hitt
-> Hvað varð um dóttur þína? -> hallgrimur
-> Segðu mér aftur frá kvöldinu. -> kvold
-> Bless. -> .
-@hallmar
-:byrja [!hitt_hallmar]
-Hallmar Gíslason heiti ég. Ég var bankastjóri hérna uppi. Mig langar að biðja þig að finna þann sem opnaði hjálminn á Hallgrími. Ég þarf að fá að vita hvort hann var tómur þegar viðkomandi tók lokið af.
-> Hvar varstu þegar hjálmurinn var opnaður? {+hitt_hallmar} -> kvold
-> Hvað manstu frá síðasta deginum uppi? {+hitt_hallmar} -> brud
-> Hvernig maður var Hallgrímur? {+hitt_hallmar} -> hallgrimur
-> Hvernig þekkirðu Herdísi? {+hitt_hallmar} -> hitt
-> Bless. {+hitt_hallmar} -> .
 :byrja
 Gott að þú skyldir koma aftur. Ég hef verið að hugsa um það sem þú spurðir mig um.
 > Hvar varstu þegar hjálmurinn var opnaður? -> kvold
 > Hvað manstu frá síðasta deginum uppi? -> brud
+> Hvernig maður var Hallgrímur? -> hallgrimur
 > Hvað geturðu sagt mér um Herdísi? -> hitt
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+> Ég heyrði í Önnu á spólunni. [hv_anna] -> anna
+> Þú sagðir þetta orðrétt eins áðan. [hv2_g_eins] -> eins
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
 > Bless. -> .
-:kvold [!h2_kvold]
+:kvold [!hv2_g_kvold]
 Ég man vel hvar ég var þegar við fréttum af því.
 
 Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
-> Segðu mér aftur frá kvöldinu. {+h2_kvold} -> kvold
-> Hvert ætlaði Herdís? {+h2_kvold} -> hallgrimur
-> Hvað hefurðu þekkt Herdísi lengi? {+h2_kvold} -> hitt
-> Bless. {+h2_kvold} -> .
-:kvold [!h2_kvold2]
+> Segðu mér aftur frá kvöldinu. {+hv2_g_kvold} -> kvold
+> Hvert ætlaði Herdís? {+hv2_g_kvold} -> hitt
+> Af hverju fórstu ekki með henni? {+hv2_g_kvold} -> hjalmur
+> Bless. {+hv2_g_kvold} -> .
+:kvold
 Já, ég skal rifja þetta upp fyrir þig.
 
 Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
-> Segðu mér aftur frá kvöldinu. {+h2_kvold2} -> kvold
-> Hvert ætlaði Herdís? {+h2_kvold2} -> hallgrimur
-> Af hverju kallar hún þig ekki Halla lengur? {+h2_kvold2} -> hitt
-> Bless. {+h2_kvold2} -> .
-:kvold
-Ég skal reyna að fara svolítið hægar yfir þetta núna.
-
-Við Herdís vorum ein við lyftuna. Hún hélt hurðunum í sundur með annarri hendinni. Hún sagði „Komdu með mér upp, Halli“ og mér þótti svo gott að heyra hana kalla mig það aftur. Þá sagði Vörður í hátalaranum að einhver hefði opnað hjálminn á Hallgrími.
-> Segðu mér aftur frá kvöldinu. -> kvold
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
-> Hvert ætlaði Herdís? -> hallgrimur
-> Hvað geturðu sagt mér um Herdísi? -> hitt
-> Bless. -> .
-:brud [!h2_brud]
+> Segðu mér aftur frá kvöldinu. {+hv2_g_eins} -> kvold
+> Þú sagðir þetta orðrétt eins áðan. {+hv2_g_eins} -> eins
+> Af hverju kallar hún þig ekki Halla lengur? {+hv2_g_eins} -> hitt
+> Af hverju fórstu ekki með henni? {+hv2_g_eins} -> hjalmur
+> Bless. {+hv2_g_eins} -> .
+:brud [!hv2_g_brud]
 Þann dag gifti hún Anna okkar Herdísar sig.
 
 Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
-> Segðu mér aftur frá brúðkaupinu. {+h2_brud} -> brud
-> Hvað varð um Önnu? {+h2_brud} -> hallgrimur
-> Voruð þið Herdís gift? {+h2_brud} -> hitt
-> Bless. {+h2_brud} -> .
-:brud [!h2_brud2]
-Það er ein stund sem ég man sérstaklega vel frá brúðkaupinu.
-
-Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
-> Segðu mér aftur frá brúðkaupinu. {+h2_brud2} -> brud
-> Sástu Önnu aftur? {+h2_brud2} -> hallgrimur
-> Hvað geturðu sagt mér um Herdísi? {+h2_brud2} -> hitt
-> Bless. {+h2_brud2} -> .
+> Segðu mér aftur frá brúðkaupinu. {+hv2_g_brud} -> brud
+> Sástu Önnu aftur? {+hv2_g_brud} -> hallgrimur
+> Anna kom hingað. [hv_anna] {+hv2_g_brud} -> anna
+> Voruð þið Herdís gift? {+hv2_g_brud} -> hitt
+> Bless. {+hv2_g_brud} -> .
 :brud
 Mér þykir vænt um að þú skulir vilja heyra um hana Önnu mína aftur.
 
 Það var slydda þegar við komum út úr Dómkirkjunni. Anna stakk ísköldum höndunum upp í ermarnar á frakkanum mínum. Hún gerði þetta alltaf þegar hún var lítil og ég sótti hana í sund. Ég stóð þarna með kinnina upp við hárið á henni þangað til Herdís flautaði á okkur.
-> Segðu mér aftur frá brúðkaupinu. -> brud
-> Hvað varð um Önnu? -> hallgrimur
-> Segðu mér frá kvöldinu í fyrrakvöld. -> kvold
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
-> Bless. -> .
+> Segðu mér aftur frá brúðkaupinu. {+hv2_g_eins} -> brud
+> Þú sagðir þetta orðrétt eins áðan. {+hv2_g_eins} -> eins
+> Sástu Önnu aftur? {+hv2_g_eins} -> hallgrimur
+> Anna kom hingað. [hv_anna] {+hv2_g_eins} -> anna
+> Segðu mér frá Herdísi. {+hv2_g_eins} -> hitt
+> Bless. {+hv2_g_eins} -> .
 :hitt
-Við Herdís vorum gift í nítján ár. Þegar skipafélagið hennar átti í erfiðleikum var ég sá sem gekk frá sölunni á síðasta skipinu. Ég hafði lofað henni að hún fengi fram á mánudag til að útvega peningana en ég skrifaði undir á föstudeginum. Hún sótti um skilnað um vorið. Mig langar að þú finnir upptökuna úr dyrasímanum fyrir hana svo hún þurfi ekki að fara ein upp.
-> Segðu mér aftur frá Herdísi. -> hitt
-> Hvað er á upptökunni? -> hallgrimur
-> Af hverju ferðu ekki með henni? -> opna
+Við Herdís vorum gift í nítján ár. Þegar skipafélagið hennar átti í erfiðleikum var ég sá sem gekk frá sölunni á síðasta skipinu. Ég hafði lofað henni að hún fengi fram á mánudag til að útvega peningana en ég skrifaði undir á föstudeginum. Hún sótti um skilnað um vorið. Það var 2031.
+
+Hún ætlar upp í lyftuhúsið að gá hvort þar sé enn hægt að hlusta á það sem tekið var upp á dyrasímann. Mig langar að biðja þig að finna spóluna fyrir hana.
+> Hver hringdi? -> hallgrimur
+> Það var Anna. [hv_anna] -> anna
+> Af hverju ferðu ekki með henni? -> hjalmur
 > Hvar voruð þið í fyrrakvöld? -> kvold
 > Bless. -> .
 :hallgrimur
-Hallgrímur var vinur minn og ég treysti honum fyrir lyklunum að bankanum. Viku eftir sprenginguna hringdi Anna dóttir okkar Herdísar niðri í anddyrinu og bað hann að hleypa sér inn. Hann las upp fyrir hana fyrirmælin um að engum skyldi hleypt inn í geymsluna. Ég hafði sjálfur skrifað undir þau. Þegar hann sagði mér þetta í fyrradag langaði mig að rífa af honum hjálminn.
-> Segðu mér aftur frá Hallgrími. -> hallgrimur
-> Vissi Herdís að þú skrifaðir undir? -> hitt
+Hallgrímur var vinur minn. Ég treysti honum fyrir lyklunum að bankanum. Síðast þegar ég sá Önnu, í brúðkaupinu, sagði ég henni að ef hún þyrfti á okkur að halda gæti hún alltaf hringt hérna og beðið um Hallgrím.
+
+Viku eftir sprenginguna hringdi einhver uppi í lyftuhúsinu. Hallgrímur sagðist hafa farið eftir fyrirmælunum um að engum skyldi hleypt inn eftir að dyrunum hefði verið lokað. Ég hafði sjálfur skrifað undir þau.
+
+Ég spurði hann aldrei hver það hefði verið. Herdís spurði hann oft.
+> Ég heyrði í Önnu á spólunni. [hv_anna] -> anna
+> Segðu mér frá brúðkaupinu. -> brud
 > Hvar varstu þegar hjálmurinn var opnaður? -> kvold
-> Af hverju skiptir máli hvort hann var tómur? -> opna
+> Af hverju skiptir máli hvort hann var tómur? -> hjalmur
 > Bless. -> .
-:eins [h2_kvold2,!h2_eins]
-Nei, ég sagði það ekki alveg eins. Ég þurfti að hugsa mig um núna áðan. Viltu halda í höndina á mér á meðan ég reyni aftur?
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] {+h2_eins} -> eins
-> Segðu mér aftur frá kvöldinu. {+h2_eins} -> kvold
-> Hvað ertu hræddur um? {+h2_eins} -> opna
-> Bless. {+h2_eins} -> .
+:anna
+Bæði? Bað hún um okkur bæði?
+
+Ég þarf að fá að heyra þetta frá þér einu sinni enn. Hún bað hann að segja okkur að hún hefði komið og hann sagðist ætla að gera það. Er það rétt?
+> Já. „Segðu þeim þá bara að ég hafi komið.“ -> anna
+> Hvað sagðirðu henni í brúðkaupinu? -> hallgrimur
+> Segðu mér frá því þegar þið kvöddust. -> brud
+> Ég ætla að tala við Herdísi. -> .
+> Bless. -> .
 :eins
 Nei, ég sagði það ekki alveg eins. Ég þurfti að hugsa mig um núna áðan. Viltu halda í höndina á mér á meðan ég reyni aftur?
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
-> Segðu mér aftur frá kvöldinu. -> kvold
-> Hvað ertu hræddur um? -> opna
+> Já. Segðu mér frá kvöldinu. -> kvold
+> Já. Segðu mér frá brúðkaupinu. -> brud
+> Þetta sagðirðu líka orðrétt eins. -> eins
+> Hvað ertu hræddur um? -> hjalmur
+> Bless. -> .
+:hjalmur
+Ég ætlaði að fara með Herdísi upp en svo fór ég að hugsa um hvað hún gerði ef ég þagnaði um leið og við færum út úr Geymslunni. Hún myndi bera mig alla leið hingað niður aftur.
+
+Mig langar að biðja þig að opna hjálminn á mér og segja mér hvort ég sé hérna enn. Ég veit hvað Bergþór segir um að taka lokið af. Ég hef hugsað um þetta í alla nótt.
+> Ég opna hann. [hlutur:u_hjalmlykill] {hjálmur:hallmar} -> .
+> Ég læt hann vera. -> byrja
+> Segðu mér aftur frá Herdísi. -> hitt
+> Bless. -> .
+@sigridur
+:byrja [hv_satt,!hv_slokkt]
+Mér skilst á Verði að ég hafi dáið 2049. Þá hef ég verið búin að syngja hér á ellefu jólum. Á þeim fyrstu söng ég inni hjá hverju og einu. Við vorum enn að venjast því hvað heyrðist vel á milli herbergjanna.
+> Hvað söngstu á síðustu jólum? -> seinna
+> Viltu segja mér frá laginu? -> lag
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [hv_thagg]
+Það var gott að fá að vita hvað var að hjálminum hans Hallgríms. Ég var búin að taka til nóturnar fyrir hann. Hann vill hafa þær í kjöltunni og fylgjast með þegar ég syng.
+> Hvað syngurðu fyrir hann? -> lag
+> Segðu mér frá Hallgrími. -> hallgrimur
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [!hitt_sigridur]
+Sigríður Valgarðsdóttir. Viltu færa stólinn svolítið nær mér? Þú mátt alveg setja fæturna upp á skemilinn. Ég þarf ekki lengur að nota hann til að ná niður á fetlana.
+> Varstu hérna í fyrrakvöld? -> kvold
+> Hvað ertu að spila? -> lag
+> Hvernig þekktirðu Hallgrím? -> hallgrimur
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja
+Ég hélt stólnum fyrir þig. Það kemur dálítill súgur undan dyrunum þegar þær standa svona upp á gátt. Er þér nógu hlýtt?
+> Já, takk. Hvað ertu að spila? -> lag
+> Segðu mér frá tónleikunum í Gamla bíói. -> bio
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvernig þekktirðu Hallgrím? -> hallgrimur
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:kvold
+Hérna við píanóið. Ég sit hérna á kvöldin og spila svo lágt að þau geti talað saman við borðið. Stundum biður Ragga mig að hætta rétt á meðan hún les upp úr bréfi.
+> Hvað spilaðirðu í fyrrakvöld? -> seinna
+> Hver var við borðið? -> seinna
+> Sástu Röggu í salnum? -> seinna
+> Hvað ertu að spila núna? -> lag
+> Bless. -> .
+:uppi
+Ég fór með móður mína í lagningu á Hverfisgötunni. Hún var orðin svo slæm í öxlunum að ég þurfti að hjálpa henni úr kápunni. Á leiðinni út bað hún mig að fara á undan sér niður tröppurnar svo hún gæti stutt sig við mig.
+
+Ég fann svo tvær rúllur aftan í hárinu á henni þegar við komum heim. Ég sat á eldhúsborðinu og tók þær úr meðan hún hitaði mjólk handa okkur.
+> Heyrðirðu í henni eftir að þú fórst niður? -> hallgrimur
+> Söngstu fyrir hana? -> lag
+> Hvenær söngstu síðast uppi? -> bio
+> Bless. -> .
+:lag
+Draumalandið. Mamma söng það fyrir mig á kvöldin. Hún fór alltaf dálítið niður í seinna erindinu og þegar ég var farin að læra söng fékk ég hana til að byrja hærra.
+
+Ég sé svo eftir því hvað ég var alltaf að leiðrétta hana. Hún var farin að bíða með að syngja þangað til ég var farin út.
+> Söngstu það í Gamla bíói? -> bio
+> Hvað finnst Hallgrími um lagið? -> hallgrimur
+> Hvað söngstu á síðustu jólum? -> seinna
+> Bless. -> .
+:bio
+Já, ég söng Draumalandið á síðustu tónleikunum mínum í Gamla bíói. Eftir hlé söng ung kona sem ég hafði borgað söngtíma fyrir í tvö ár. Hún bað mig að láta ljósin loga í salnum meðan hún syngi fyrsta lagið. Hún vildi sjá hvar mamma hennar sæti.
+
+Ég fékk bréf frá henni hingað niður í maí 2049. Þá var hún farin að kenna sjálf. Hún lét fylgja með mynd af sex litlum stúlkum í hvítum blússum.
+> Hvernig komst bréfið hingað niður? -> hallgrimur
+> Fékkstu fleiri bréf eftir 2049? -> seinna
+> Segðu mér aftur frá laginu. -> lag
+> Bless. -> .
+:hallgrimur
+Hallgrímur sá um póstinn. Fyrstu árin fór hann á hverjum degi inn til Varðar að gá hvort nokkur hefði skilið eftir skilaboð eða bréf uppi í lyftuhúsinu. Ég fékk aldrei neitt frá mömmu.
+
+Hann kom samt alltaf við hjá mér á leiðinni til baka. Stundum bað hann mig að syngja fyrir sig og þá þurfti ég að finna handa honum annað eintak af nótunum.
+> Hvenær kom hann síðast til þín? -> seinna
+> Hvað söngstu fyrir hann? -> lag
+> Hvað gerðist í fyrrakvöld? -> kvold
+> Bless. -> .
+:dagur [!hv2_s_dagur]
+Það er fimmtudagur.
+
+Á fimmtudögum kemur Lúðvík til mín þegar hann er búinn að telja. Ég spila fyrir hann og hann flettir fyrir mig. Hann er farinn að kunna svo vel á þetta að ég þarf rétt að kinka kolli.
+> Hvaða dagur er í dag? {+hv2_s_dagur} -> dagur
+> Hvað spilarðu fyrir hann? {+hv2_s_dagur} -> lag
+> Kom hann til þín í síðustu viku? {+hv2_s_dagur} -> seinna
+> Bless. {+hv2_s_dagur} -> .
+:dagur
+Í dag? Það er fimmtudagur.
+
+Á fimmtudögum kemur Lúðvík til mín þegar hann er búinn að telja. Ég spila fyrir hann og hann flettir fyrir mig. Hann er farinn að kunna svo vel á þetta að ég þarf rétt að kinka kolli.
+> Hvaða dagur er í dag? -> dagur
+> Þú sagðir þetta alveg eins áðan. -> eins
+> Það er þriðjudagur í dag. -> seinna
+> Hvað spilarðu fyrir hann? -> lag
+> Bless. -> .
+:seinna
+Má ég fá að hugsa mig dálítið um og segja þér það á eftir?
+> Já, auðvitað. -> byrja
+> Hvað gerðist hér í fyrrakvöld? {+hv2_s_bid} -> seinna
+> Hvað manstu frá árinu 2050? {+hv2_s_bid} -> seinna
+> Þú svaraðir mér alveg eins áðan. [hv2_s_bid] -> eins
+> Hvaða dagur er í dag? -> dagur
+> Bless. -> .
+:eins
+Ég æfi líka það sem ég ætla að segja. Einu sinni í Gamla bíói þurfti ég að fara út af sviðinu og sækja blaðið mitt til að geta þakkað konunni sem kenndi mér að syngja. Hún sat á fremsta bekk og rétti mér höndina þegar ég kom aftur inn.
+> Nú sagðirðu þetta aftur alveg eins. -> eins
+> Segðu mér frá tónleikunum. -> bio
+> Hvaða dagur er í dag? -> dagur
+> Hvað söngstu á síðustu jólum? -> seinna
+> Bless. -> .
+:hjalmur
+Viltu gera mér þann greiða að loka fyrst píanóinu? Það þarf að taka nóturnar af nótnagrindinni og leggja hana niður. Svo máttu setjast hérna hjá mér.
+
+Bergþór segir að ég hafi í mesta lagi mínútu frá því að þú opnar. Ég vil gjarnan fá að halda í höndina á þér ef þú getur losað aðra höndina.
+> Ég opna hjálminn. [hlutur:u_hjalmlykill] {hjálmur:sigridur} -> .
+> Ég læt hann vera. -> byrja
+> Bless. -> .
+@bergthor
+:byrja [hv_satt,!hv_slokkt]
+Vörður var að lesa fyrir mig lýsinguna á því hvernig hann tók heilann úr mér. Það var í maí 2070. Ég bað hann að lesa síðustu málsgreinina aftur fyrir mig.
+
+Þar stendur að ég hafi beðið hann að sækja Röggu. Geturðu sagt mér hvort hún hafi náð að koma?
+> Ég veit það ekki. -> hallgrimur
+> Hvernig fórstu að því að gera aðgerðina á þér? -> uppi
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvaða dagur er í dag? -> dagur
+> Hvernig opnar maður hjálm? -> opna
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [hv_thagg]
+Mér er sagt að það hafi verið bilun í hjálminum hans Hallgríms. Ég hef beðið Vörð að geyma fyrir mig þéttihringinn. Ég vil sjá hvort það hafi komið sprunga í hann þar sem hann liggur yfir samskeytunum.
+> Hvernig opnar maður hjálm? -> opna
+> Hvað á ég að sjá undir glerinu? -> heili
+> Hvar varstu í fyrrakvöld? -> kvold
+> Segðu mér frá Hallgrími. -> hallgrimur
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [!hitt_bergthor]
+Bergþór Ketilsson. Ég var skurðlæknir. Má ég sjá á þér hendurnar? Þú heldur svo fast um stólbakið.
+
+Það eru glös í neðstu skúffunni á skenknum ef þig langar í vatn. Ég skal ná í eitt handa þér.
+> Takk. Hvar varstu í fyrrakvöld? -> kvold
+> Þekktirðu Hallgrím vel? -> hallgrimur
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvernig opnar maður hjálm? -> opna
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja
+Hvernig líður þér núna? Ég hefði átt að segja þér strax að það er hægt að opna fyrir kalt vatn hérna frammi hjá lyftunni.
+> Mér líður vel, takk. Hvar varstu í fyrrakvöld? -> kvold
+> Segðu mér frá Hallgrími. -> hallgrimur
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvernig opnar maður hjálm? -> opna
+> Hvernig lítur lifandi heili út? -> heili
+> Hvaða dagur er í dag? -> dagur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:kvold
+Við Þórunn sátum við borðið þegar Vörður tilkynnti að búið væri að opna hjálminn á Hallgrími. Ég var að ná flís úr vísifingrinum á henni með flísatöng. Það hafði brotnað upp úr borðbrúninni hennar megin.
+
+Ég lagði töngina frá mér og fór beint inn til Hallgríms. Lokið lá á gólfinu við vinstra hjólið. Hjálmurinn var tómur.
+> Hvað hefði átt að vera í honum? -> heili
+> Gat hann sjálfur tekið lokið af? -> opna
+> Hvernig þekktirðu Hallgrím? -> hallgrimur
+> Hvað sagði Þórunn? -> thorunn
+> Bless. -> .
+:thorunn
+Hún spurði mig hvort ég ætlaði að skilja hana eftir með flísina í fingrinum. Ég kom aftur og tók hana úr. Þú getur séð á borðbrúninni hvar ég skar lausu spænina af með hnífnum mínum.
+> Hvar sátuð þið? -> kvold
+> Hvernig opnar maður hjálm? -> opna
+> Hvaða dagur er í dag? -> dagur
+> Bless. -> .
+:uppi
+Ég fór síðastur niður. Ég man að ég stóð við vaskinn á skurðstofunni og var að reyna að ná giftingarhringnum af mér. Ég hafði tekið svo á við að koma Þórunni til á borðinu að ég var bólginn á báðum höndum. Það þurfti að klippa hringinn af.
+
+Ég hafði þá lokið við að flytja heilann úr hinum sjö. Ég stillti tækið fyrir síðustu aðgerðina og lagðist á borðið. Vörður svæfði mig og setti tækið í gang.
+> Hver vakti þig? -> hallgrimur
+> Hvernig vissirðu að heilinn lifði? -> heili
+> Hvernig kemst maður inn undir glerið? -> opna
+> Bless. -> .
+:hallgrimur
+Hallgrímur sat hjá mér þegar ég vaknaði. Ég bað hann að rétta mér gleraugun. Hann leitaði að þeim góða stund áður en við áttuðum okkur á því að ég sá alveg skýrt á klukkuna hinum megin í salnum.
+
+Það var Ragga sem sat hjá hinum meðan þeir voru að vakna. Hún hafði verið önnur á borðið. Ég sat sjálfur hjá henni.
+> Hvað manstu frá aðgerðinni þinni? -> uppi
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað sástu í hjálminum á Hallgrími? -> kvold
 > Bless. -> .
 :opna
-Opnaðu hjálminn á mér og segðu mér hvort ég sé hérna enn. Vörður sagði mér að sum okkar væru dáin og að hann léti upptökur tala fyrir þau. Ég ætlaði að fara með Herdísi upp en svo fór ég að hugsa um hvað hún gerði ef ég þagnaði um leið og við færum út úr geymslunni. Hún myndi bera mig alla leið hingað niður aftur.
-> Segðu mér aftur hvað þú vilt að ég geri. -> opna
-> Hvað segir Herdís um þetta? -> hitt
-> Segðu mér aftur frá kvöldinu. -> kvold
-> Þú sagðir þetta orðrétt eins áðan. [h2_kvold2] -> eins
+Það eru tvö göt á stálkraganum aftanverðum. Þú setur báða pinna lykilsins í götin, þrýstir niður og snýrð til vinstri um fjórðung úr hring. Þá losnar lokið. Maður nær ekki sjálfur með báðar hendur aftur fyrir sig til að gera þetta.
+
+Um leið og þú lyftir lokinu fellur þrýstingurinn inni í hjálminum. Við venjulegan loftþrýsting hérna í salnum deyr heilinn á innan við mínútu. Það er hægt að skoða hann gegnum glerið.
+> Hvað á ég að sjá? -> heili
+> Hvernig lá lokið á Hallgrími? -> kvold
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:heili
+Lifandi heili er grábleikur og rakur á yfirborðinu. Ef þú horfir á æðarnar í skorunum sérðu að heilinn hreyfist örlítið í hvert sinn sem dælan slær. Það sést best upp við glerið öðrum megin við miðlínuna.
+
+Þú mátt styðja hendinni á kragann á mér ef þú vilt skoða þetta í rólegheitum.
+> Hvað ef hann er alveg hvítur? [hv_vax] -> hjalmur
+> Hvernig losa ég lokið? -> opna
+> Hver gerði aðgerðina á þér? -> uppi
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:dagur [!hv2_b_dagur]
+Í dag er þriðjudagur, 18. ágúst 2076. Síðast þegar ég leit á skjáinn hjá mér stóð þar að dyrasímanum hefði verið svarað uppi í lyftuhúsinu. Ég fæ þessar tilkynningar frá Verði jafnóðum og hann fær þær sjálfur.
+
+Er eitthvað fleira sem þú vilt fá að vita áður en ég slekk á skjánum?
+> Hvaða dagur er í dag? {+hv2_b_dagur} -> dagur
+> Hvað gerðist í fyrrakvöld? {+hv2_b_dagur} -> kvold
+> Nei, takk. {+hv2_b_dagur} -> .
+:dagur
+Í dag er þriðjudagur, 18. ágúst 2076. Síðast þegar ég leit á skjáinn hjá mér stóð þar að lyftan hefði komið niður með einn farþega. Ég fæ þessar tilkynningar frá Verði jafnóðum og hann fær þær sjálfur.
+
+Er eitthvað fleira sem þú vilt fá að vita áður en ég slekk á skjánum?
+> Hvaða dagur er í dag? -> dagur
+> Þú breyttir bara einu atriði. -> eins
+> Hvað gerðist í fyrrakvöld? -> kvold
+> Nei, takk. -> .
+:eins
+Ég ven mig á að nota sömu orðin í hvert sinn sem ég svara sömu spurningunni. Einu sinni spurðu hjón mig sitt í hvoru lagi hvernig drengnum þeirra liði eftir aðgerð. Ég orðaði það svolítið öðruvísi við föðurinn og þau vöktu alla nóttina yfir því hvoru þeirra ég hefði sagt satt.
+> Nú gerðirðu það aftur. -> eins
+> Hvaða dagur er í dag? -> dagur
+> Segðu mér frá síðustu aðgerðinni. -> uppi
+> Bless. -> .
+:hjalmur
+Ef það sem þú sérð undir glerinu er hvítt og hreyfist ekki skaltu fyrst leggja tvo fingur á hálsinn á mér rétt undir kraganum. Finnurðu að dælan gengur?
+
+Gott. Þá vil ég að þú horfir vel á það sem er þarna inni áður en þú ákveður hvort þú tekur lokið af. Þú hefur innan við mínútu til að koma því sem þú sérð í orð svo ég heyri.
+> Ég opna hjálminn. [hlutur:u_hjalmlykill] {hjálmur:bergthor} -> .
+> Ég læt hann vera. -> byrja
+> Hvernig á heilinn að líta út? -> heili
+> Bless. -> .
+@thorunn
+:byrja [hv_satt,!hv_slokkt]
+Viltu sitja hjá mér á eftir líka, sama hvað þú sérð?
+> Já. -> eins
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Hvað finnst þér um Hallgrím? -> hallgrimur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [hv_thagg]
+Hvenær heldurðu að Ragga hafi síðast talað við manninn sinn?
+> Hún getur talað við hann núna. -> hallgrimur
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja [!hitt_thorunn]
+Viltu sitja hjá mér dálitla stund?
+> Já, gjarnan. -> eins
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Þekktirðu Hallgrím vel? -> hallgrimur
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:byrja
+Viltu sitja hjá mér dálitla stund?
+> Já. Hvernig líður þér? -> eins
+> Hvar varstu í fyrrakvöld? -> kvold
+> Hvað manstu frá síðasta deginum uppi? -> uppi
+> Segðu mér frá Hallgrími. -> hallgrimur
+> Þú spurðir mig að þessu áðan. -> eins
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:kvold
+Hefurðu spurt Bergþór hvað við vorum að gera við borðið þegar Vörður kallaði?
+> Hann var að taka úr þér flís. -> eins
+> Hvað voruð þið að gera? {+hv2_t_bord} -> kvold
+> Þú varst að spyrja mig að þessu. [hv2_t_bord] -> eins
+> Sástu Ragnheiði? -> hallgrimur
+> Bless. -> .
+:uppi
+Heldurðu að sonur minn hafi beðið lengi í bílnum fyrir utan bankann?
+> Átti hann að bíða eftir þér? {+hv2_t_bill} -> uppi
+> Ég held að hann hafi beðið. -> eins
+> Þú spurðir mig að þessu áðan. [hv2_t_bill] -> eins
+> Vissi Hallgrímur af honum? -> hallgrimur
+> Bless. -> .
+:hallgrimur
+Hvenær heldurðu að Ragga hafi síðast talað við manninn sinn?
+> Fyrir tveimur kvöldum. -> eins
+> Fyrir tuttugu og fimm árum. [hv_skra] -> eins
+> Hvenær talaðirðu sjálf við hann? {+hv2_t_ragga} -> hallgrimur
+> Þú spurðir mig að þessu áðan. [hv2_t_ragga] -> eins
+> Hvar varstu í fyrrakvöld? -> kvold
+> Bless. -> .
+:eins
+Má ég biðja þig að segja það aftur svo ég fái að heyra í þér svolítið lengur?
+> Já, ég skal sitja hjá þér. -> eins
+> Nú spurðirðu aftur að því sama. -> eins
+> Manstu þegar þú fórst að heiman? -> uppi
+> Hvernig þekkirðu Bergþór? -> kvold
+> Ég er með hjálmlykilinn. [hlutur:u_hjalmlykill] -> hjalmur
+> Bless. -> .
+:hjalmur
+Viltu sitja hjá mér á eftir líka, sama hvað þú sérð?
+> Já. Ég opna hjálminn. [hlutur:u_hjalmlykill] {hjálmur:thorunn} -> .
+> Ég læt hann vera. -> byrja
+> Bless. -> .
+
+@hallgrimur
+:byrja
+Gott kvöld. Hallgrímur Ásmundsson heiti ég. Ég er formaður bankaráðsins. Gerðu svo vel að fá þér sæti hérna hjá mér.
+Við Ragga vorum einmitt að rifja upp hundrað ára afmæli bankans.
+> Hvað gerðirðu í kvöld? -> kvold
+> Segðu mér frá Röggu. -> ragga
+> Hvernig var afmælið? -> afmaeli
+> Manstu daginn sem dyrunum var lokað? -> dyr
+> Hvað sagðirðu við Önnu í dyrasímanum? [hv_anna] -> anna
+> Ég ætla að kveðja. -> nott
+:kvold
+Sigríður lék fyrir okkur á píanóið. Síðan las ég fyrir Röggu úr ævisögu Jóns Sigurðssonar.
+Klukkan var orðin hálftíu þegar við hættum. Ég stakk umslagi á milli blaðanna svo ég fyndi staðinn aftur.
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:ragga
+Ragga mín kenndi stærðfræði í menntaskóla. Ég sótti hana oft í skólann að loknum síðasta tímanum.
+Yfirleitt var hún þá enn að tala við einhvern nemanda frammi á gangi. Ég tók við kápunni hennar og beið á meðan.
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:afmaeli
+Á hundrað ára afmæli bankans las ég upp nöfn allra sem höfðu starfað hjá bankanum í fjörutíu ár eða lengur. Ég bað hvern og einn að standa upp þegar ég læsi nafnið hans.
+Ragga sat á fremsta bekk. Ég hafði beðið hana að gefa mér merki ef ég læsi of hratt.
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:dyr
+Ég var með nafnalistann. Við Hallmar stóðum hérna megin við dyrnar og ég las upp nöfnin. Hallmar merkti við jafnóðum og við svöruðum.
+Þegar allir átta höfðu svarað bað Hallmar mig að lesa listann aftur. Það gerði ég. Síðan bað ég Vörð að loka dyrunum.
+> Mátti hleypa fleirum inn? -> fyrirmaeli
+> Hvað sagðirðu við Önnu í dyrasímanum? [hv_anna] -> anna
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:fyrirmaeli
+Fyrirmælin voru skrifleg. Hallmar Gíslason bankastjóri hafði undirritað þau. Þegar búið væri að loka dyrunum mætti engum framar hleypa inn.
+Ég geymdi frumritið hjá mér. Hallmar fékk afrit.
+> Hvað sagðirðu við Önnu í dyrasímanum? [hv_anna] -> anna
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:anna
+Dyrnar eru lokaðar. Farðu á Landakot.
+> Hvað sagðirðu við hana? [hv_anna] -> anna
+> Má ég spyrja um fleira? -> meira
+> Ég ætla að kveðja. -> nott
+:meira
+Já, gerðu svo vel.
+> Hvað gerðirðu í kvöld? -> kvold
+> Segðu mér frá Röggu. -> ragga
+> Hvernig var afmælið? -> afmaeli
+> Manstu daginn sem dyrunum var lokað? -> dyr
+> Hvað sagðirðu við Önnu í dyrasímanum? [hv_anna] -> anna
+> Ég ætla að kveðja. -> nott
+:nott
+Góða nótt, Ragga mín. Sofðu á hægri hliðinni.
 > Bless. -> .

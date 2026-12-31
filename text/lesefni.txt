@@ -1393,3 +1393,206 @@ Húsið með bláa þakinu er núna hvítt að ofan.
 Það er hægt að sjá í gegn en það er ekki hægt að stytta sér leið.
 @u_r164 | veggur | gata | 
 Ég bíð við gangbrautina. Það er ein rönd eftir.
+@sb_hint | miði | hlemmur | Við bankavegginn
+Ég fór niður með Arnarhólnum í gær að leita að járni. Það er lítið hús úr steini alveg upp við vegginn á Seðlabankanum. Ég hélt að það væri spennistöð.
+Það var karlmaður að tala þarna inni. Ég lagði eyrað að hurðinni og heyrði hann spyrja hvort nokkur væri við símann.
+---
+Ég fann engan síma utan á húsinu. Hurðin er þung en hún opnast ef maður lyftir undir hana um leið og maður togar.
+Ég merkti við húsið á kortinu þínu.
+{kort:sedlabanki}
+@sb_simi | tölva | sedlabanki | Dyrasími
+SEÐLABANKI ÍSLANDS
+LYFTUHÚS VIÐ ARNARHÓL
+18. ágúst 2076
+Ýtið á hnappinn og haldið honum niðri meðan á samtali stendur.
+
+Það hringir þrisvar niðri. Karlmaður svarar.
+„Seðlabanki Íslands. Vörður. Hvað get ég gert fyrir yður?“
+„Ég vil komast niður.“
+---
+„Augnablik meðan ég skrifa þetta hjá mér.“
+Það heyrist slegið á ritvél.
+„Beiðni yðar um aðgang hefur verið skráð. Það hefur verið framið afbrot gegn einum af viðskiptamönnum bankans. Við þurfum á aðstoð að halda frá einhverjum utan bankans.“
+---
+„Viljið þér gera svo vel að stíga frá hurðunum. Ég sendi lyftuna upp.“
+Það fer að heyrast í vírunum inni í veggnum. Gólfið undir fótunum titrar dálitla stund. Svo renna hurðirnar í sundur.
+{+hv_simi,H30=10}
+@sb_samningur | miði | sedlabanki | Samningur um vist í Geymslunni
+SEÐLABANKI ÍSLANDS
+Úr samningi dags. 24. október 2038
+4. gr.
+Bankinn skuldbindur sig til að hafa í Geymslunni átta viðskiptamenn, sem nafngreindir eru á fylgiskjali I, sjá til þess að þeim líði vel og heilsa þeirra sé sem best og tryggja þeim daglegan félagsskap hver annars.
+---
+5. gr.
+Fækki viðskiptamönnum í Geymslunni svo að þeir verði færri en átta skal umsjónarmaður þegar í stað hefja slit á rekstri hennar. Að loknu uppgjöri skal hann loka Geymslunni og rjúfa rafstraum að henni.
+Kostnaður við slit greiðist af sameiginlegum reikningi viðskiptamanna.
+---
+9. gr.
+Breytingar á samningi þessum eru því aðeins gildar að fyrir liggi skriflegt samþykki bankans og allra þeirra viðskiptamanna sem þá eru á lífi.
+Áður en undirskrifta er aflað skal umsjónarmaður lesa samninginn yfir með hlutaðeigandi og gera hverjum þeirra fulla grein fyrir ástandi allra hinna.
+@sb_skra | tölva | sedlabanki | Viðskiptamannaskrá Varðar
+GEYMSLAN    18.08.2076    KL. 08.00
+Nafn / flutningsdagur / ástand
+Síðasta eigin orð
+
+01 Hallgrímur Ásmundsson / 25.10.2038 / upptaka stöðvuð
+06.06.2051 „Ragga, má ég hafa höndina hérna?“
+
+02 Ragnheiður Kolbeinsdóttir / 25.10.2038 / eigin heilastarfsemi
+
+03 Herdís Ormsdóttir / 26.10.2038 / eigin heilastarfsemi
+---
+04 Hallmar Gíslason / 26.10.2038 / upptaka
+03.01.2063 „Anna var með svona spöng í hárinu.“
+
+05 Lúðvík Steinarsson / 27.10.2038 / eigin heilastarfsemi
+
+06 Sigríður Valgarðsdóttir / 27.10.2038 / upptaka
+14.02.2049 „Viltu hafa opið fram á gang?“
+---
+07 Bergþór Ketilsson / 28.10.2038 / upptaka
+28.05.2070 „Það þarf að skipta um slönguna vinstra megin.“
+
+08 Þórunn Eyvindardóttir / 28.10.2038 / upptaka
+21.09.2055 „Er nokkur hjá mér?“
+
+Fjöldi samkvæmt 4. gr. samnings    8
+{+hv_skra}
+@sb_anna | segulband | sedlabanki | Úr lyftuhúsinu 11. nóvember 2038
+11. nóvember 2038 kl. 15.20
+Þrjár hringingar. Það skrjáfar í tólinu.
+Hallgrímur: Já.
+Anna: Hallgrímur? Þetta er Anna. Er mamma hjá þér?
+Hallgrímur: Anna mín. Hvar ertu?
+Anna: Ég er hérna uppi. Í litla húsinu. Geturðu náð í mömmu og pabba fyrir mig?
+Hallgrímur: Ertu ein þarna?
+---
+Anna: Nei, ég er með lítinn strák. Ég fann hann á Lækjargötunni. Hann er fjögurra ára.
+Hallgrímur: Hver á hann?
+Anna: Ég veit það ekki. Hann heitir Ormur. Hann er ekki í neinum skóm.
+Það heyrist í barni rétt við tólið.
+Anna: Bíddu aðeins, ég er að tala við manninn. Hallgrímur, geturðu sent lyftuna upp?
+---
+Hallgrímur: Það er búið að loka dyrunum, Anna mín. Ég verð að biðja þig að fara með drenginn upp í Landakot.
+Anna: Má ég tala við mömmu fyrst?
+Það heyrist lágt suð í nokkrar sekúndur.
+Hallgrímur: Ég þarf að leggja á núna.
+Anna: Segðu þeim þá bara að ég hafi komið.
+Hallgrímur: Ég skal gera það.
+Smellur niðri. Hnappinum uppi er haldið inni.
+---
+Kl. 15.43. Það heyrist öðru hverju í hurðinni út að götunni.
+Kl. 15.59.
+Anna: Settu fæturna aftur inn í ermarnar. Svona. Eigum við að telja saman einu sinni enn?
+Ormur: Þú líka.
+Anna: Já, ég líka. Einn, tveir, þrír.
+Ormur: Fjórir, fimm.
+Anna og Ormur: Sex, sjö, átta, níu, tíu. Ellefu, tólf, þrettán.
+Kl. 16.00. Upptöku lýkur.
+{+hv_anna}
+@sb_dagbok | disklingur | sedlabanki | Kvöldin hjá Halla
+9. júní 2076
+Í tuttugu og fimm ár hefur Halli kvatt mig á hverju kvöldi með sömu orðunum.
+„Góða nótt, Ragga mín. Sofðu á hægri hliðinni.“
+Í gær tók ég eftir því að hann sagði líka nákvæmlega það sama um myndina af Esjunni og á sunnudaginn var. Ég ætla að skrifa niður það sem hann segir frá því að við tvö verðum ein eftir í salnum.
+---
+27. júní
+Ég er með nítján blöð. Á ellefu þeirra er hann búinn að spyrja mig hvað þau hafi verið mörg í bekknum mínum síðasta veturinn sem ég kenndi.
+Ég ætlaði fyrst að strika út spurningarnar sem komu fyrir á fleiri en einu blaði. Þá hefði ég misst af því að þær koma í sömu röð.
+---
+31. júlí
+Ég hef númerað blöðin frá 1 upp í 19. Nú skrifa ég bara dagsetninguna efst á blaðið sem á við það kvöldið. Ég hef ekki þurft nýtt blað síðan 27. júní.
+Í kvöld var það nr. 8. Ég sagði honum að það hefðu verið sjö börn í bekknum. Ég hef alltaf sagt tuttugu og sex.
+„Og hvernig komstu þeim öllum fyrir í litlu stofunni?“ sagði hann.
+---
+16. ágúst
+Ég fékk lykilinn hjá Verði. Ég breiddi dúk yfir myndavélina áður en ég opnaði hjálminn. Ég var búin að ákveða að loka honum strax aftur ef ég sæi að dælan ynni.
+Þarna lá hvítur heili úr vaxi. Ég tók hann með báðum höndum og fór með hann inn til mín.
+Þegar ég kom fram aftur var Herdís að spyrja hver hefði drepið Halla. Ég lét hana halda áfram að spyrja.
+{+hv_dagbok}
+@sb_adgerd | miði | sedlabanki | Flutningar 25.–28. október 2038
+Bergþór Ketilsson
+Röð aðgerða. Tími svæfingar og síðustu orð á undan svæfingu samkvæmt upptöku á stofu.
+
+25. október
+07.15 Hallgrímur Ásmundsson
+„Það vantar undirskriftina mína á annað eintakið.“
+14.40 Ragnheiður Kolbeinsdóttir
+„Má ég sjá hvernig Halli er áður en þið svæfið mig?“
+---
+26. október
+07.30 Herdís Ormsdóttir
+„Réttu mér símann. Ég þarf að ná í dóttur mína.“
+15.10 Hallmar Gíslason
+„Ég ætla að biðja þig að leggja kápuna hennar Herdísar yfir mína. Hún er ennþá blaut á öxlunum.“
+---
+27. október
+07.20 Lúðvík Steinarsson
+„Takið af mér úrið. Var ég búinn að biðja ykkur að taka af mér úrið?“
+14.55 Sigríður Valgarðsdóttir
+„Viltu gera svo vel að loka að þér. Það heyrist fram á gang þegar ég hósta.“
+---
+28. október
+07.00 Þórunn Eyvindardóttir
+„Hvað er klukkan?“
+16.25 Bergþór Ketilsson
+„Festið vinstri handlegginn betur við borðið.“
+
+Síðustu færslu lauk Vörður við skv. fyrirmælum B.K. Sjálfvirki skurðbúnaðurinn tók við að lokinni svæfingu. Dæla nr. 7 tengd kl. 20.06.
+@sb_talning | miði | sedlabanki | Gullið í hillunum
+12. ágúst
+Efri hilla  148
+Miðhilla  152
+Neðri hilla  146
+Samtals  446
+
+13. ágúst
+Efri  148
+Mið  151
+Neðri  146
+Samtals  445
+---
+14. ágúst
+149 og 152 og 147 gera 448
+
+15. ágúst
+148 og 150 og 146 gera 444
+Herdís sat hjá mér í dag meðan ég taldi.
+
+16. ágúst
+148 og 152 og 147 gera 447
+---
+17. ágúst
+Efri  147
+Mið  151
+Neðri  145
+Samtals  443
+
+18. ágúst fyrir hádegi
+150 og 152 og 147 gera 449
+
+18. ágúst eftir hádegi
+Efri  148
+Mið  151
+Neðri
+@sb_godanott | miði | sedlabanki | Kort á náttborði Hallgríms
+12. mars 2036
+
+Halli minn.
+Læknirinn sagði að ég ætti að sofa á hægri hliðinni fyrst um sinn út af öxlinni. Viltu minna mig á það á kvöldin? Ég er búin að gleyma því tvö kvöld í röð.
+
+Þín Ragga
+@sb_bordar | miði | sedlabanki | Verkbeiðni nr. 6
+SEÐLABANKI ÍSLANDS
+Geymslan   17. ágúst 2076
+Til hljóðdeildar
+Viðskiptamaður nr. 5, Lúðvík Steinarsson
+
+Mælingar frá 1. febrúar sl. sýna að heilastarfsemi fer minnkandi. Óskað er eftir að hafist verði handa við gerð upptöku fyrir vél nr. 5.
+---
+Til ráðstöfunar eru 31.406 klst. og 18 mín. af tali, þar af 8.112 klst. af samtölum við aðra viðskiptamenn. Hreyfingar beggja handa hafa verið skráðar samfellt frá 6. maí 2041.
+
+Enn vantar upptöku af Lúðvík þar sem hann kveður einhvern við lyftuna. Vinsamlegast látið mig vita þegar færi gefst á að taka það upp.
+
+Vörður
+{+hv2_ludvik}
