@@ -1048,6 +1048,11 @@ Skiptimynt. Mamma sendi mig í apótek. Ég er búin að kaupa þetta sama glas 
 Gott. Ég er með tvo hérna sem sögðu bara já.
 > Bless. -> .
 @jon
+:byrja [!hitt_jon,kallad_jon]
+Ég er fastur í þessari gömlu vélbrynju. Annar fóturinn er í lás og ég kemst ekki úr henni hjálparlaust. Viltu ganga með mér til Binna smiðs í Kringlunni? Ég get haltrað þangað með þér.
+> Ég geng með þér. {+hitt_jon,H07=10,fylgd:jon,kort:kringlan} -> smidur
+> Ég má ekki vera að því. {+hitt_jon} -> .
+
 :byrja [!hitt_jon]
 Haltu í stefnið á mér þarna. Á hjálminum, já. Nú leggjum við að.
 > Þarftu hönd? {+hitt_jon} -> tal
@@ -1321,6 +1326,11 @@ Spurðu hana. Hún gengur aftur á bak frá Norræna húsinu. Eitthvað er þar 
 > Annað. -> tal
 > Bless. -> .
 @eydis
+:byrja [!hitt_eydis,kallad_eydis]
+Í gær voru kindurnar þrettán en í morgun taldi ég fjórtán. Það er eitthvað í hópnum sem er ekki kind. Viltu sækja vettlinginn minn í Turnana í Háteigskirkju svo Týra, tíkin mín, nái lyktinni?
+> Ég sæki vettlinginn. {+hitt_eydis,H06=10,kort:hateigskirkja} -> .
+> Ég get það ekki núna. {+hitt_eydis} -> .
+
 :byrja [!hitt_eydis]
 Þrettán. Fjórtán. Þrettán ef þú færir þig.
 > Má ég hjálpa? {+hitt_eydis} -> tal
@@ -1767,6 +1777,11 @@ Konu í útvarpinu. Helst sem er að leita að bíl. Ég hef verið fjórtán b�
 > Annað. -> tal
 > Bless. -> .
 @hulda
+:byrja [!hitt_hulda,kallad_hulda]
+Maðurinn minn er dáinn en situr enn í stól sem hangir yfir sviðinu í Þjóðleikhúsinu. Ég vil fá hann niður áður en þau nota stólinn á næstu æfingu. Viltu sækja sveifina í mjólkurbúið í Borgarleikhúsinu?
+> Ég sæki sveifina. {+hitt_hulda,H15=10,kort:borgarleikhusid} -> .
+> Það verður að bíða. {+hitt_hulda} -> .
+
 :byrja [!hitt_hulda]
 Nei, elskan, ekki enn. Það er heil ræða eftir áður en þú kemur inn.
 > Ég ætla bara að tala við þig. {+hitt_hulda} -> tal

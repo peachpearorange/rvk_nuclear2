@@ -14,7 +14,7 @@ for l in rd('samtal.txt'):
         a, _, to = l[1:].rpartition('->'); m = re.match(r'(.*?)(?:\[([^\]]*)\])?\s*(?:\{(.*)\})?\s*$', a.strip())
         talk[who][-1][2].append((m[1].strip(), m[2] or '', m[3] or '', to.strip()))
 vals, items = collections.defaultdict(lambda: {0}), set()
-vals['A1'].add(10); given = set()
+vals['A1'].add(10); [vals[l.split(' |')[0]].add(1) for l in rd('kall.txt') if l.startswith('kallad_')]; given = set()
 for l in rd('hlutir_verk.tsv'):
     a = l.split('\t')
     if len(a) > 5: (given if a[4] in ('gefið', '') or a[5] == 'persóna' else items).add(a[0])

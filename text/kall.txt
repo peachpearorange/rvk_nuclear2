@@ -303,7 +303,16 @@ visa_einar | Einar þarf að finna hundinn sem hann er að ala upp í skrám bæ
 visa_diana | Spurðu Díönu um fótboltaliðið sem hún þjálfar. Mótherjarnir hafa aldrei mætt í leik.
 visa_kari | Þú gætir kannski hjálpað Kára. Hann er með sundfélag en hefur enga sundlaug til að æfa í.
 visa_midi | Hann Miði sem afgreiðir miðana er að leita að ferðatösku. Hann á hana sjálfur.
-visa_thura | Þúra sér um gamla bæinn á Árbæjarsafni. Hún er með gesti sem vilja ómögulega fara.
+visa_thura | Þura sér um gamla bæinn á Árbæjarsafni. Hún er með gesti sem vilja ómögulega fara.
 visa_leifur | Kannski geturðu hjálpað Leifi. Hann vantar rautt gler í einn af kirkjugluggunum.
 visa_yrsa | Yrsa lánar út bækur og spólur. Það er ein spóla sem hún hefur aldrei fengið aftur.
 visa_thor | Þór kaupir lituð glerbrot. Nú er hann að leita að einu sérstöku broti.
+kallad_jon | Hey, þú þarna!
+kallad_jon | Ég kemst ekki úr brynjunni!
+kallad_jon | Geturðu komið hérna og hjálpað mér?
+kallad_hulda | Halló, hérna!
+kallad_hulda | Ég þarf að ná manninum mínum niður!
+kallad_hulda | Geturðu sótt svolítið fyrir mig?
+kallad_eydis | Hey, líttu hingað!
+kallad_eydis | Það er eitthvað innan um kindurnar mínar!
+kallad_eydis | Enginn trúir mér, viltu koma og sjá?
