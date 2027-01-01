@@ -1,12 +1,15 @@
-"""One arrangement, two orchestras: play.py TUNE.json built|recorded OUT"""
+"""One arrangement, two orchestras: play.py TUNE.json built|recorded OUT [BPM] [CALM 0-2]: 1 thins the guitar and softens everything, 2 also leaves out the horn and most of the strings"""
 import json,sys,subprocess,numpy as np,soundfile as sf
 from tunes import chord
-tune=json.load(open(sys.argv[1]));how=sys.argv[2];out=sys.argv[3];R=np.random.default_rng(11);bpm=tune['bpm'];E=60/bpm/3;ev=[]
+tune=json.load(open(sys.argv[1]));how=sys.argv[2];out=sys.argv[3];R=np.random.default_rng(11);bpm=float(sys.argv[4]) if len(sys.argv)>4 else tune['bpm'];calm=int(sys.argv[5]) if len(sys.argv)>5 else 0;E=60/bpm/3;ev=[]
 def at(e): # time of an eighth note: the pulse breathes, and slows at the end of each section and at the close
     k=e/12;s=0.
     for end in (10,18,26,34): s+=.22*min(max((k-(end-.6))/.6,0),1)
     return e*E+s+.9*max(0,(k-34.5)/1.5)**2+.25
-def add(i,e,d,p,v,j=.008): t=at(e)+R.normal()*j;ev.append((i,max(t,0),max(at(e+d)-at(e),.08),int(p),float(np.clip(v*(1+R.normal()*.05),.05,1))))
+def add(i,e,d,p,v,j=.008):
+    if calm: v*=.82 if i!='whistle' else .9
+    if calm>1 and (i=='horn' or i=='pad' and sec(e)<2): return
+    t=at(e)+R.normal()*j;ev.append((i,max(t,0),max(at(e+d)-at(e),.08),int(p),float(np.clip(v*(1+R.normal()*.05),.05,1))))
 def voice(pcs,root,lo=52,hi=69): # four notes under the fingers, near each other
     c=[p for p in range(lo,hi) if p%12 in pcs];k=max(len(c)-4,0);return (c[k//2:k//2+4] if len(c)>=4 else (c*4)[:4])
 bars=[];prev=None
@@ -20,7 +23,9 @@ for e,n,(root,pcs,bs) in bars:
         for i,p in enumerate([low]+f+[f[-1]+12-(f[-1]+12)%12+root]): ev.append(('guitar',at(e)+i*.07,4.,int(p),.5-.03*i))
     else:
         pat=[low,f[0],f[1],f[2],f[3],f[2],low+(12 if low<45 else 0) if n==12 else 0,f[1],f[2],f[3],f[2],f[1]][:n]
-        for i,p in enumerate(pat): add('guitar',e+i,n-i if p==low else 2.6,p,lv*(1.12 if i==0 else .92 if i==6 else .66 if i%3==0 else .55)*(1+.06*np.sin(e/48)))
+        for i,p in enumerate(pat):
+            if calm and i not in ((0,2,4,6,8) if calm==1 else (0,2,4,7)): continue
+            add('guitar',e+i,n-i if p==low or calm>1 else 4.5 if calm else 2.6,p,lv*(1.12 if i==0 else .92 if i==6 else .66 if i%3==0 else .55)*(1+.06*np.sin(e/48)))
     if s>=1 and s<4 or s==4:  # held strings, each voice moving to the nearest note
         want=prev or [55,59,64];v=[]
         for w in want:
@@ -32,14 +37,14 @@ if tune['bass']:
 else:
     for e,n,(root,pcs,bs) in bars:
         low=next(p for p in range(33,45) if p%12==bs)
-        add('bass',e,5 if n==12 else n,low,.55)
-        if n==12: add('bass',e+6,5,next((p for p in range(low+3,low+10) if p%12 in pcs),low),.40)
+        add('bass',e,(11 if calm else 5) if n==12 else n,low,.55)
+        if n==12 and not calm: add('bass',e+6,5,next((p for p in range(low+3,low+10) if p%12 in pcs),low),.40)
 for i,(e,d,p) in enumerate(tune['melody']):
     s=sec(e);v=.50+.012*(p-69)+.05*(d>=4)
     if s in(0,): add('whistle',e,d*.97,p,v)
     if s==1: add('cello',e,d*.99,p-12,v+.06)
-    if s==2: add('violins',e,d*1.02,p,v+.08,.0);add('horn',e,d*.95,p-12,v-.06)
-    if s>=3: add('violins',e,d*1.02,p,v,.0);add('whistle',e,d*.97,p+(12 if p<69 else 0) if s==3 else p,v-.06)
+    if s==2: add('cello' if calm>1 else 'violins',e,d*1.02,p-12 if calm>1 else p,v+.08,.0);add('horn',e,d*.95,p-12,v-.06)
+    if s>=3: add('violins',e,d*1.02,p,v,.0);add('whistle',e,d*.97,p+(12 if p<69 and calm<2 else 0) if s==3 else p,v-.06)
 for e,d,p in tune['counter']:
     s=sec(e)
     if s==1: add('whistle',e,d*.95,p+12,.38)
