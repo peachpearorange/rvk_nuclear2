@@ -124,10 +124,12 @@ impl Gfx {
         self.screen(time, tanf);
         let f = self.f;
         // shadows
+        unsafe { crate::gl::js_ui(6, 1) }
         g_on(DEPTH_TEST); g_on(CULL); g_cull(BACK); g_off(BLEND); g_tex_bind(2, TEX2DA, 0); g_depth(LEQUAL, 1); g_on(POFF); g_poff(1.6, 3.); g_view(0, 0, self.shn, self.shn);
         for i in 0..3 { if !redo[i] { continue } g_fbo_bind(FB, self.sfb[i]); g_clear(0x100, 0., 0., 0., 0.); if e.sunc.len() < 0.004 { continue } let mut pl = self.shm[i].planes(); pl[4] = [0., 0., 0., 1e9]; /* nothing is too near the sun to cast */ g_off(CULL); self.geo(Pass::Shadow(i), &pl, 1.); }
         g_off(POFF); g_tex_bind(2, TEX2DA, self.ts);
         // main
+        unsafe { crate::gl::js_ui(6, 2) }
         let main = if self.ms > 1 { self.fms } else { self.fres }; g_fbo_bind(FB, main); g_view(0, 0, self.w, self.h); g_clear(0x4100, 0., 0., 0., 1.); g_on(CULL); if self.ms > 1 { g_on(A2C) } g_tex_bind(9, TEX2D, self.scr); g_off(CULL);
         let pl = self.vp.planes(); self.geo(Pass::Main, &pl, tanf);
         if !self.farm.is_empty() { self.far.on(&f, self.frame, &[("tE", 11), ("tNo", 10)]); g_tex_bind(11, TEX2D, self.esja); self.far.v4("uE", [-20480., -24000., 40960., 40960.]); for m in &self.farm { g_vao_bind(m.vao); g_draw(TRI, m.n, 0); self.tris += m.n as u32 / 3 } if self.fare.n > 0 { g_tex_bind(11, TEX2D, self.esja2); self.far.v4("uE", [-7000., -18500., 20480., 10240.]); g_vao_bind(self.fare.vao); g_draw(TRI, self.fare.n, 0); self.tris += self.fare.n as u32 / 3 } }
@@ -139,6 +141,7 @@ impl Gfx {
         let gw = std::mem::take(&mut self.glow); if !gw.is_empty() { self.lit.v4("uO", [0., 1., 0., 0.]); g_depth(LEQUAL, 1); self.one(&gw); g_depth(LEQUAL, 0) }
         if !self.parts.is_empty() { let mut ps = std::mem::take(&mut self.parts); ps.sort_by(|a, b| b.p[..3].iter().zip(cam.o.a()).map(|(x, y)| (x - y) * (x - y)).sum::<f32>().total_cmp(&a.p[..3].iter().zip(cam.o.a()).map(|(x, y)| (x - y) * (x - y)).sum::<f32>())); g_blend(ONE, INV_SRC_A); self.part.on(&f, self.frame, &[("tNo", 10)]); g_vao_bind(self.pvao); g_buf_data(VBO, self.pvb, bytes(&ps).as_ptr(), bytes(&ps).len(), 1); g_draw_arr_inst(ps.len() as i32) }
         g_off(BLEND); g_depth(LEQUAL, 1);
+        unsafe { crate::gl::js_ui(6, 3) }
         // the player's hands, gun and handheld, squeezed into the nearest slice of depth
         if !self.view.is_empty() || self.skins.iter().any(|s| s.view) {
             let co = self.cam.o; let mut vm = M4::persp(0.95, asp, 0.02, 12.) * M4::view(&T { o: O, ..self.cam }); /* drawn relative to the eye: far from the origin floats are too coarse */ for c in 0..4 { vm.0[c * 4 + 2] = (vm.0[c * 4 + 2] + vm.0[c * 4 + 3]) * 0.02 - vm.0[c * 4 + 3] } let mut g = f; g[48 * 4..52 * 4].copy_from_slice(&vm.0); g[58 * 4..58 * 4 + 3].copy_from_slice(&co.a()); let fr = self.frame | 0x4000_0000; if self.ms > 1 { g_on(A2C) }
@@ -157,6 +160,7 @@ impl Gfx {
         g_fbo_bind(FB, 0); g_view(0, 0, self.w, self.h); self.post.on(&f, self.frame, &[("tC", 12), ("tAO", 13), ("tB", 14)]); g_tex_bind(12, TEX2D, self.tc); g_tex_bind(13, TEX2D, self.tao[now]); g_tex_bind(14, TEX2D, self.tbl[0].0);
         let p = &self.p; let (a, b, c) = ([p.expo, p.blur, p.hurt, p.fade], [p.rad, p.desat, p.vig, p.drunk], [p.tint.x, p.tint.y, p.tint.z, 0.]); self.post.v4("uA", a); self.post.v4("uB", b); self.post.v4("uC2", c); g_draw_arr(TRI, 0, 3);
         let u = std::mem::take(&mut self.uiv); self.draw_ui(&u, self.w as f32, self.h as f32, -1.);
+        unsafe { crate::gl::js_ui(6, 4) }
         for l in &mut self.inst { l.clear() } self.st.clear(); self.terr.clear(); self.terw.clear(); self.skins.clear(); self.lights.clear(); g_vao_bind(0);
     } }
     unsafe fn one(&mut self, v: &[(u16, Inst)]) { if v.is_empty() { return } let d: Vec<Inst> = v.iter().map(|x| x.1).collect(); g_buf_data(VBO, self.ivb, bytes(&d).as_ptr(), bytes(&d).len(), 1); for (i, (m, _)) in v.iter().enumerate() { let me = self.models[*m as usize].lod.first().copied().unwrap_or_default(); if me.vao == 0 { continue } g_vao_bind(me.vao); g_buf_bind(VBO, self.ivb); for k in 0..4 { g_attr(5 + k, 4, F32, 0, 64, i as i32 * 64 + k * 16, 1) } g_draw_inst(TRI, me.n, 0, 1); self.draws += 1 } }
