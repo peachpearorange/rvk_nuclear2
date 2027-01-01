@@ -10,7 +10,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `map.rs` | loads `data/`, the blast (`explode`), crater, rubble, ground surfaces |
 | `bld.rs` `fit.rs` | plan of a building, breaking it so that what stands is held up, meshes; furniture and doors |
 | `land.rs` | well-known buildings made by hand (`NAMES`), known facades (`DRESS`) |
-| `street.rs` `camp.rs` | statues, crossings, cars, plants; settlements, raider bases, cellar workshops |
+| `street.rs` `camp.rs` | statues, crossings, cars, plants; settlements, raider bases, cellar workshops. `rampar 0 80` walks up every ramp in camps 0 to 79 and names those that cannot be walked; `rum N DIST` shows the guest bed of camp N |
 | `props.rs` `item.rs` `itemmod.rs` `cloth.rs` | models of things, items, weapon parts, clothes and armour |
 | `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
 | `bank.rs` `vault.rs` | the vault under the central bank: lift house, rooms, lift, story flags, where the machines may go (`Nav`); the machines who live there (`Vit`). `?do=salur` starts inside |
@@ -20,7 +20,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `lysa.rs` | the irradiated who shine (`Sp::Lysa`, "Geislamaður"): one body from starved to swollen, glow (in `lit.frag`), radiation, burst. They sleep in some `nests`. `spawn lysa N DIST SWOLLEN`, `lysa N POSE DIST SWOLLEN` (indoors), `saera 90` (hurt the nearest), `lysur`, `lysutal` |
 | `phys.rs` | boxes, walking, rays |
 | `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
-| `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk (in `text/kall.txt`, `kallad_ID`: an urgent person waves and calls, `Game::hail_step`; `visa_ID`: a neighbour points to them), crafting, Kubbur, everything on screen |
+| `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk (in `text/kall.txt`, `kallad_ID`: an urgent person waves and calls, `Game::hail_step`; `visa_ID`, `ordromur_ID`: what a neighbour tells of a person or place within about a kilometre, `Game::point_out`, all of it with `visad`), crafting, Kubbur, everything on screen |
 | `intro.rs` `weather.rs` `audio.rs` `save.rs` | title and film, weather, all sound and music, saving |
 | `dagbok.rs` `web/dagbok.js` | the play log: lines noted with `gl::note`, sent only if the player has said yes; N writes a comment with a picture and `see()`. Kept by `tools/dagbok_server.sh` on the server, read with `tools/dagbok.py`. `tp x y z heading pitch` goes to a line of it. Off with `?manual`, on with `?dagbok` |
 | `tools/song/` `web/music/` | music made ahead of time for recorded instruments (FluidR3 soundfont): `SOFT=.62 play.py mine.json recorded OUT 60 0` is `reid.mp3`; `fight.py 1 OUT` is `bardagi.mp3` (from `OUT_game.wav`, with 0.2 s before and after the lap); `songs.py vals\|natt\|krain\|gata\|bossa OUT` are `vals` (settlements), `nott` (night), `krain` (shops, hotels), `gata` (on foot), `bossa` (vault, offices); `Audio::want` fetches them, `Game::outdoors` and the lines at `here` choose. What the player likes: a clear, warm tune over soft playing, not mood alone.  Needs fluidsynth, numpy, scipy, soundfile, mido |

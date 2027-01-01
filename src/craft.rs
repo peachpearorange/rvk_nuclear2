@@ -72,6 +72,7 @@ const RECS: &str = "
 4|plokkfiskur|2||fiskur_hrar:1 kartafla:1
 4|kjotsupa|2||kindakjot_hratt:1 kartafla:1 rofa:1 vatn:1
 4|vatn|1||skitugt_vatn:1
+4|dosavatn2|1||dosavatn:1
 4|flatkaka|3|kokkur:1|rofa:1 vatn:1
 4|kleina|4|kokkur:1|egg:1 kartafla:1 olia:1
 4|kaffi|1||vatn:1 bokin:1

@@ -338,3 +338,13 @@ holl_sigur | Opnið hliðið!
 holl_sigur | Ég vann tvö hundruð!
 holl_sigur | Sæmundur, borgaðu mér!
 holl_sigur | Annan bardaga!
+ordromur_nullid | Núllið er bar í kjallara undir Bankastræti. Það er opið þar á nóttunni.
+ordromur_nullid | Sumir sem drekka á Núllinu undir Bankastræti eru eftirlýstir í öðrum byggðum.
+ordromur_holl | Í Laugardalshöll berst fólk um peninga fyrir framan áhorfendur.
+ordromur_holl | Hver sem er getur skráð sig í bardaga í Laugardalshöll. Sigurvegarinn fær borgað.
+ordromur_hellir | Í hitaveitugöngunum í Öskjuhlíð er reipi sem fólk fylgir í myrkrinu.
+ordromur_hellir | Sumir sem fóru inn í hitaveitugöngin í Öskjuhlíð hafa ekki komið út aftur.
+ordromur_kapella | Það standa tólf pör af skóm við dyrnar á Fossvogskapellu.
+ordromur_kapella | Söfnuðurinn í Fossvogskapellu læsir að sér þegar allir eru komnir inn.
+ordromur_sedlabanki | Í litla steinhúsinu hjá Seðlabankanum við Arnarhól er lyfta sem fer niður í hvelfingu.
+ordromur_sedlabanki | Vélarnar sem búa í hvelfingunni undir Seðlabankanum við Arnarhól gæta hennar enn.

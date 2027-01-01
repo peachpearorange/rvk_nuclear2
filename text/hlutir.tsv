@@ -56,7 +56,7 @@ skautar	Skautapar	Leðurskór með stálblöðum. Annar merktur 39 og hinn vafin
 ryksugubarki	Ryksugubarki	Bognar vel nema rétt um miðjuna. Þar skröltir í smápeningum sem vantar upp á að hann borgi sig.
 pottur	Pottur	Innan á honum er rispa við hvern lítra. Við efstu rispuna stendur „Tólf ef allir fá brauð“.
 panna	Steikarpanna	Eftir að skaftið var soðið á aftur kom í ljós hver á heimilinu var örvhentur.
-bjordos	Tóm bjórdós	Brotið upp á flipann. Jói þekkir dósirnar sínar í myrkri.
+bjordos	Tóm dós	Tóm drykkjardós úr áli.
 glerflaska	Tóm glerflaska	Pínu sandur í botninum. Bréfið var of breitt fyrir stútinn og hefur verið límt utan á.
 kveikjari	Kveikjari	Áletraður „Takk fyrir reyklaust ár“. Lokið er orðið laust á hjörunum.
 fjarstyring	Fjarstýring	Búið að líma yfir alla takka nema tvo. Á eldhúsborðinu var sams konar tæki handa afa.
@@ -102,6 +102,8 @@ plokkfiskur	Plokkfiskur	Smjörpollur í miðjunni. Tvær rásir út að barmi s�
 kjotsupa	Kjötsúpa	Svo þykk að skeiðin stendur upp úr. Sölvi telur hana með í verðinu ef hún stendur enn þegar komið er heim.
 skitugt_vatn	Gruggugt vatn	Undir tappanum er rönd af leðju úr Vatnsmýrinni. Eftir suðu tifar mælirinn alveg jafnört.
 vatn	Hreint vatn	Mælt á leið úr tankinum og aftur þegar maðurinn með trektina var farinn í mat.
+dosavatn	Gruggugt vatn í dós	Drykkjardós full af gruggugu vatni úr krana eða tunnu.
+dosavatn2	Soðið vatn í dós	Vatnið í dósinni hefur verið soðið yfir eldi.
 malt	Maltöl	Dökkt Mýramalt. Á bakhliðinni er leikjaskrá sumarsins 2038. Dósin er farin að standa á einum punkti.
 appelsin	Appelsínugos	Sólarsopi úr haustátöppun 2038. Á botninum liggur öll appelsínan sem getið er um utan á dósinni.
 bjor	Bjór	Bruggaður í klefa númer fjögur. Það finnst humlalykt upp úr niðurfallinu í klefa númer þrjú.

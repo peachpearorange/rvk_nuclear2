@@ -6,7 +6,9 @@ alveg	Alveg?
 vasar	Vasar
 likami	Hvar er vont?
 kort	Leið
-minnisblod	Minnisblöð
+minnisblod	Verkefni
+lesefni	Lesefni
+fylla	Fylla drykkjarílát
 smida	Smíðar
 thyngd	Þyngd
 verd	Verð
@@ -69,8 +71,8 @@ brotist_inn	Brotist inn
 nal_brotnadi	Nálin brotnaði.
 of_thungt	Þetta er of þungt.
 of_skotinn	Þú hefur fengið í þig of mörg skot.
-nytt_verkefni	Nýtt erindi
-verkefni_lokid	Erindi lokið
+nytt_verkefni	Nýtt verkefni
+verkefni_lokid	Verkefni lokið
 stadur_fundinn	Staður fundinn
 faersla	Færsla
 haekkad_stig	Þú hækkar um stig.

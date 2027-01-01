@@ -101,12 +101,14 @@ mannakjot	matur	600	2	hp:10 svelti:40 sykt:25 m:kjot
 fiskur_hrar	matur	500	12	hp:5 rad:3 svelti:16 sykt:6 m:fiskur	
 plokkfiskur	matur	400	28	hp:42 svelti:48 thorsti:6 m:skal	
 kjotsupa	matur	500	42	hp:60 svelti:60 thorsti:18 m:skal	
-skitugt_vatn	drykkur	500	3	hp:5 rad:9 thorsti:30 sykt:6 m:flaska2	
-vatn	drykkur	500	12	hp:12 thorsti:45 m:flaska2	
-malt	drykkur	330	10	hp:12 rad:3 thorsti:28 svelti:6 m:dosm gamalt:1	
-appelsin	drykkur	330	10	hp:10 rad:3 thorsti:28 m:dosa gamalt:1	
-bjor	drykkur	500	9	hp:5 thorsti:15 olvun:14 m:dosb	
-brennivin	drykkur	700	22	hp:8 thorsti:-6 olvun:35 m:flaskab	
+skitugt_vatn	drykkur	500	3	hp:5 rad:9 thorsti:30 sykt:6 m:flaska2 tomt:glerflaska	
+vatn	drykkur	500	12	hp:12 thorsti:45 m:flaska2 tomt:glerflaska	
+dosavatn	drykkur	350	2	hp:3 rad:6 thorsti:20 sykt:4 m:dos tomt:bjordos	
+dosavatn2	drykkur	350	8	hp:8 thorsti:30 m:dos tomt:bjordos	
+malt	drykkur	330	10	hp:12 rad:3 thorsti:28 svelti:6 m:dosm gamalt:1 tomt:bjordos	
+appelsin	drykkur	330	10	hp:10 rad:3 thorsti:28 m:dosa gamalt:1 tomt:bjordos	
+bjor	drykkur	500	9	hp:5 thorsti:15 olvun:14 m:dosb tomt:bjordos	
+brennivin	drykkur	700	22	hp:8 thorsti:-6 olvun:35 m:flaskab tomt:glerflaska	
 kaffi	drykkur	250	14	hp:6 thorsti:14 svefn:14 m:bolli	
 plastur	lyf	40	14	hp:25 m:plastur	
 sarabindi	lyf	80	24	hp:40 limur:35 m:bindi	
@@ -120,7 +122,7 @@ hass	vimuefni	10	24	timi:150 vorn:12 hp:20 svelti:-12 fikn:6 m:umslag
 spitt	vimuefni	20	38	timi:60 haegt:40 fikn:20 m:pillur	
 morfin	vimuefni	30	48	timi:120 vorn:35 limur:30 fikn:18 m:sprauta	
 svefntoflur	vimuefni	20	22	svefn:40 fikn:5 m:pillur	
-bruggid	vimuefni	500	26	olvun:40 timi:120 skadi:10 rad:3 fikn:8 m:flaskab	
+bruggid	vimuefni	500	26	olvun:40 timi:120 skadi:10 rad:3 fikn:8 m:flaskab tomt:glerflaska	
 sk9	skot	8	2	m:skot	
 sk44	skot	14	4	m:skot	
 hagl	skot	30	4	m:hagl	

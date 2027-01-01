@@ -63,7 +63,7 @@ impl Game {
     /// brightness, the burst when badly hurt, mending each other, and the sacs that go when a swollen one dies
     pub fn lysar(&mut self, dt: f32) {
         for i in 0..self.mobs.len() {
-            let m = &mut self.mobs[i]; if !m.lit() || m.near > 70. { continue } let (near, up, f) = (m.near, !m.dead(), m.lys[3]); let low = m.hp < m.mhp * 0.5;
+            let m = &mut self.mobs[i]; if !m.lit() || m.near > 70. { continue } let (near, up, f) = (m.near, !m.dead(), m.lys[3]); m.wild = damp(m.wild, if !up || m.lys[1] > 0. { 0. } else if m.st == St::Fight { lerp(1., 0.7, f) } else { 0. }, 5., dt); if up && m.st != St::Sleep && near < 40. && self.r.p(dt * if m.st == St::Fight { 1.6 } else { 0.35 }) { /* a jerk through the whole body */ m.flinch = v3(self.r.s(0.35), self.r.s(0.7), self.r.s(0.45)) } let low = m.hp < m.mhp * 0.5;
             let w = if !up { 0.12 } else if m.lys[1] > 0. { 1. + m.lys[1] * 1.8 } else if m.st == St::Fight { 1. } else { 0.75 }; m.lys[0] = damp(m.lys[0], w * (0.88 + 0.12 * noise2(m.t * 1.3, m.seed)), if up { 3. } else { 0.25 }, dt);
             if !up { m.lys[1] = 0.; if m.lys[2] >= 0. { m.lys[2] = -1.; if f > 0.6 && near < 40. { self.surge(i, 0.55, false) } } continue } m.lys[2] = (m.lys[2] - dt).max(0.);
             if m.lys[1] == 0. && m.st == St::Fight && low && m.lys[2] <= 0. && near < 10. { m.lys[1] = 0.01; m.path.clear(); m.swing = 0.; let (p, v) = (m.head(), m.voice); self.snd(Snd::Moan, Some(p), 1.3, v * 1.5) }
