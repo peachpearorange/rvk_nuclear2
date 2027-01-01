@@ -69,4 +69,5 @@ for t,_,g in Q: a=int(t*960);g.time=a-l;l=a;tr.append(g)
 tr.append(mido.MetaMessage('end_of_track',time=2000));m.save(out+'.mid');subprocess.run(['fluidsynth','-ni','-g','0.4','-r',str(SR),'-o','synth.reverb.room-size=0.6','-o','synth.reverb.level=0.55','-F',out+'_raw.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',out+'.mid'],capture_output=True)
 from inst import master
 x,_=sf.read(out+'_raw.wav');y=master(x.T,.13);x=y[:,int(L*SR):int(2*L*SR)];w=int(.012*SR);f=np.linspace(0,1,w);x=x.copy();x[:,-w:]=x[:,-w:]*(1-f)+y[:,int(L*SR)-w:int(L*SR)]*f;sf.write(out+'.wav',x.T,SR,subtype='PCM_16')
+sf.write(out+'_game.wav',y[:,int((L-.2)*SR):int((2*L+.2)*SR)].T,SR,subtype='PCM_16') # with a little before and after, so that the loop can be cut inside the file
 g=np.abs(x[:,0]-x[:,-1]).max();print(k,'%.1f s'%(x.shape[1]/SR),'peak %.2f'%np.abs(x).max(),'seam %.3f'%g,' '.join('%.2f'%np.sqrt((x[:,i:i+SR*6]**2).mean()) for i in range(0,x.shape[1]-SR*6,SR*6)))

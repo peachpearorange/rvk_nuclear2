@@ -29,7 +29,7 @@ function rig() {
   for (let i = 0; i < 5; i++) { const v = num(BG[i], 1), g = gain(v); g.connect(master); if (i == 0) g.connect(verb); bus[i] = { g, v: glide(g.gain, v) } }
 }
 function start(v) { // builds the little chain of one sound; loops get two ways through, bright and dull
-  const s = AC.createBufferSource(), g = gain(v.gain); s.buffer = bufs[v.id]; s.playbackRate.value = v.rate; s.loop = v.loop; v.s = s; v.g = g; v.gl = glide(g.gain, v.gain); v.rl = glide(s.playbackRate, v.rate); v.n = [s, g];
+  const s = AC.createBufferSource(), g = gain(v.gain); s.buffer = bufs[v.id]; s.playbackRate.value = v.rate; s.loop = v.loop; if (s.buffer.lap) [s.loopStart, s.loopEnd] = s.buffer.lap; v.s = s; v.g = g; v.gl = glide(g.gain, v.gain); v.rl = glide(s.playbackRate, v.rate); v.n = [s, g];
   if (v.loop) { const k = bright(v.lp), a = gain(k), b = gain(1 - k), f = dull(650); s.connect(a); a.connect(g); s.connect(f); f.connect(b); b.connect(g); v.ka = glide(a.gain, k); v.kb = glide(b.gain, 1 - k); v.n.push(a, b, f) }
   else if (v.lp < 15000) { const f = dull(v.lp); s.connect(f); f.connect(g); v.n.push(f) } else s.connect(g);
   if (v.pos) { const p = AC.createPanner(); p.panningModel = 'equalpower'; p.distanceModel = 'inverse'; p.refDistance = 3; p.rolloffFactor = 1.1; p.positionX.value = v.pos[0]; p.positionY.value = v.pos[1]; p.positionZ.value = v.pos[2]; g.connect(p); p.connect(bus[v.bs].g); v.n.push(p) } else g.connect(bus[v.bs].g);
@@ -70,7 +70,7 @@ const env = {
   g_on: c => gl.enable(c), g_off: c => gl.disable(c), g_blend: (s, d) => gl.blendFuncSeparate(s, d, gl.ONE, gl.ONE_MINUS_SRC_ALPHA), g_depth: (f, w) => { gl.depthFunc(f); gl.depthMask(!!w) }, g_cull: m => gl.cullFace(m), g_view: (x, y, w, h) => gl.viewport(x, y, w, h), g_clear: (m, r, g, b, a) => { gl.clearColor(r, g, b, a); gl.clear(m) }, g_color: m => gl.colorMask(!!m, !!m, !!m, !!m), g_poff: (a, b) => gl.polygonOffset(a, b), g_scis: (x, y, w, h) => gl.scissor(x, y, w, h),
   a_buf: (id, p, n, rate, ch) => { const d = f32().slice(p >> 2, (p >> 2) + n), o = { d, rate, ch }; AC ? env.a_mk(id, o) : pend[id] = o },
   // music made ahead of time (tools/song): fetched once the game has made all its other sounds
-  a_song: async (id, k) => { try { const r = await fetch(['./music/reid.mp3'][k]); if (!r.ok) throw r.status; const d = await r.arrayBuffer(); while (!AC) await new Promise(f => setTimeout(f, 200)); bufs[id] = await AC.decodeAudioData(d) } catch (e) { console.warn('song', k, e) } },
+  a_song: async (id, k, from, len) => { try { const r = await fetch(['./music/reid.mp3', './music/bardagi.mp3'][k]); if (!r.ok) throw r.status; const d = await r.arrayBuffer(); while (!AC) await new Promise(f => setTimeout(f, 200)); const b = await AC.decodeAudioData(d); if (len) b.lap = [from, from + len]; bufs[id] = b } catch (e) { console.warn('song', k, e) } },
   a_mk: (id, { d, rate, ch }) => { const n = d.length / ch | 0, b = AC.createBuffer(ch, n, rate); for (let c = 0; c < ch; c++) { const o = b.getChannelData(c); for (let i = 0; i < n; i++) o[i] = Math.max(-1, Math.min(1, num(d[i * ch + c]))) } bufs[id] = b },
   a_play: (id, g, rate, x, y, z, pos, loop, lp, bs) => {
     if (!AC || !bufs[id] || AC.state != 'running') return 0; if (!loop && bs != 2) { if (shots > 40) return 0; shots++ }
