@@ -257,3 +257,39 @@ lyfta_nidur	Fara niður
 hjalmur_lifandi	Dælan gengur áfram. Heilinn hreyfist ekki lengur.
 hjalmur_vax	Heilinn í hjálminum er úr vaxi.
 ryja	Rýja
+stad_nullid	Núllið
+stad_nullid_skilti	NÚLLIÐ
+stad_stokkur	Göngin undir bænum
+stad_holl	Laugardalshöll
+stad_holl_skilti	LAUGARDALSHÖLL
+stad_tukthus	Gamla tukthúsið
+stad_tukthus_skilti	STJÓRNARRÁÐIÐ
+stad_spitali	Kjallari Landspítalans
+stad_spitali_skilti	LANDSPÍTALI
+stad_hellir	Hitaveitugöngin í Öskjuhlíð
+stad_hellir_skilti	HITAVEITA REYKJAVÍKUR
+stad_kapella	Fossvogskapella
+stad_kapella_skilti	FOSSVOGSKAPELLA
+stad_hlid	Hliðið er lokað þar til bardaganum lýkur.
+fara_upp	upp
+fara_nidur	niður
+fara_inn	inn
+fara_ut	út
+setja_i	setja í
+kveikja	kveikja
+slokkva	slökkva
+brjota	brjóta
+rydja	ryðja burt
+skoda	skoða
+stodva	stöðva
+oll_oryggi	Öll höfuðöryggin eru komin í töfluna.
+vantar_oryggi	Það vantar höfuðöryggi í töfluna.
+holur_veggur	Múrað dyraop
+hrun	Hrun
+utidyr	Útidyr
+hnutur	Hnútur
+vantar_hamar	Þú þarft eitthvað þungt til að brjóta vegginn.
+rumavel	Rúmaflutningavél
+holl_tap	Þú féllst. Þau báru þig út úr gryfjunni.
+sigur	Sigur
+uppgotvad	Nýr staður

@@ -14,6 +14,8 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `props.rs` `item.rs` `itemmod.rs` `cloth.rs` | models of things, items, weapon parts, clothes and armour |
 | `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
 | `bank.rs` `vault.rs` | the vault under the central bank: lift house, rooms, lift, story flags, where the machines may go (`Nav`); the machines who live there (`Vit`). `?do=salur` starts inside |
+| `stad.rs` `data/stadir.txt` | seven places under the ground, drawn as plans in letters (one cell a letter; what each letter is stands in `build`): the bar Núllið, sewer, fights in Laugardalshöll, old prison, hospital cellar, rope tunnel, chapel. `WAYS` are the ways in. Their people, switches and fights are here too. `stadur ID`, `reitur X Z HEADING PITCH` (to a cell), `leid N DIST` (a way in from outside), `tala WHO`, `verur`, `fella` (win the fight), `gildi FLAG`, `nu EFFECTS` |
+| `svipur.rs` | small unmarked scenes above ground with a note (`vi_N`); `places` chooses their spots before the streets are furnished. `svipur N DIST` |
 | `dreki.rs` | the five reactor-driven scrap tanks (words in `text/drekar.txt`): street network, gun, atomic shells, things run over (`World::press`) and houses shot at (`World::bite`). `dreki allir`, then `dreki naer N 50`, `dreki til N 12`, `dreki hus`, `dreki skot` |
 | `lysa.rs` | the irradiated who shine (`Sp::Lysa`, "Geislamaður"): one body from starved to swollen, glow (in `lit.frag`), radiation, burst. They sleep in some `nests`. `spawn lysa N DIST SWOLLEN`, `lysa N POSE DIST SWOLLEN` (indoors), `saera 90` (hurt the nearest), `lysur`, `lysutal` |
 | `phys.rs` | boxes, walking, rays |

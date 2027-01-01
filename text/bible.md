@@ -809,3 +809,13 @@ B1 Valdi í Rafstöðinni vill fá lokið mælt í eyrum. B2 Fríða á höfninn
 H25 Miði í Mjódd er Bakfær í einkennisbúningi síðasta bílstjórans. Hann vill fá farangur sinn úr Smáralind. H26 Þura á Árbæjarsafni vill fá hús sitt af sýningarskrá. Það er búið í öllum húsunum, líka torfkirkjunni. H27 Leifur undir hvítu bogunum á Borgarholtinu rekur lit úr gleri upp í tuttugu hæða turninn við Smáratorg. H28 Yrsa í Gerðubergi eltir útlán í gamla læknishúsið í Nesi. H29 Þór á Eiðistorgi kaupir gler úr athugunarbyrgi.
 
 Á mörkum yfirráðasvæðis gesta stendur Selma við rennibrautina og Rögnvaldur í Smáralind. Hann hefur séð loftmyndina. Nína á tuttugustu hæð telur hús sem enn standa. Það eru næstum öll húsin. Á kvöldin sér hún þvert gegnum þau, út um eldhúsgluggann hjá fólki sem hún þekkti í sjón. Í grasagarðinum er grindverkið um húsdýrin á kafi í rabarbara.
+
+## Staðirnir undir bænum
+
+- **Núllið**: bar Bertu í gömlu almenningssalernunum í Bankastræti (lokað 2006, seinna Pönksafn). Þrjú höfuðöryggi vantar í rafmagnstöfluna. Þegar þau eru komin kviknar á skiltinu, Kalmann spilar og fólk dansar.
+- **Göngin undir bænum**: skolpgöng úr múrsteini frá Núllinu austur að Hlemmi. Dælustöðin er geislavirk. Hálfdan, sem fór eftir örygginu á undan þér, liggur dáinn á leiðinni. Ræningjar halda til við austurendann.
+- **Laugardalshöll**: gryfja þar sem Kolbrún heldur bardaga. Þrír sigrar gefa höfuðöryggi. Ástríður keppir nauðug og gefst upp þegar hún tapar. Sá sem tapar er borinn út.
+- **Gamla tukthúsið**: kjallari Stjórnarráðsins, fangelsi til 1813. Í klefunum eru Geislamenn og dagbók fangavarðar. Á bak við múrað dyraop eru birgðir.
+- **Kjallari Landspítalans**: rúmaflutningavél gengur þangað sem ljós var síðast kveikt. Þrír rofar eru á ganginum. Það má stöðva hana aftan frá.
+- **Hitaveitugöngin í Öskjuhlíð**: Eyvindur fór inn að norðan og Sóley að sunnan, hvort með sitt reipi. Ásgerður og Hermann halda enn í endana. Þau bundu reipin saman í miðjunni og dóu þar.
+- **Fossvogskapella**: tólf manns sitja á vöktum hjá ættingjum sínum í kjallaranum, sem eru orðnir Geislamenn. Joðtöflur, dráp eða lykillinn í útidyrunum ljúka málinu.

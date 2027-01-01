@@ -65,3 +65,17 @@ thor	Þór	m	28	krokur	sjo	h_der	5	0.7	0	2	0	6 eidistorg Hammer;14 eidistorg Wei
 selma	Selma	k	33	gestir	galli	h_gler	15	0.1	0	0	0	6 laugardalslaug Lean;14 laugardalslaug Work;20 laugardalslaug Eat;23 laugardalslaug Lie
 rogn	Rögnvaldur	m	47	gestir	regn		0	0.4	0	1	0	6 smaralind Sit;14 smaralind Stand;20 smaralind Eat;23 smaralind Lie
 nina	Nína	k	56	svalir	svalir	h_gler	1	0.7	0.7	0	0.8	6 turninn_smara Crouch;14 turninn_smara Read;20 turninn_smara Eat;23 turninn_smara Lie
+berta	Berta	k	44	ohad	vesti		8	.4	.1	0	0	0 nullid Work
+kalman	Kalmann	m	58	ohad	jakkafot		12	.3	.5	1	0	0 nullid Play
+astridur	Ástríður	k	29	ohad	vesti		14	.2	0	0	.3	0 holl Stand
+bjarki	Bjarki	m	36	ohad	galli	h_lopi	1	.5	0	1	0	0 nullid Smoke
+sunna	Sunna	k	61	ohad	lopi		14	.7	.8	0	0	0 nullid Sit
+gudlaugur	Guðlaugur	m	69	ohad	ulpa	h_der	3	.5	.9	2	0	0 nullid Sit
+kolbrun	Kolbrún	k	47	ohad	vesti		1	.3	.2	0	0	0 holl Stand
+saemi	Sæmundur	m	40	ohad	jakkafot	h_der	1	.4	.1	1	0	0 holl Stand
+hrolfur	Hrólfur	m	31	ohad	galli		3	.6	0	2	.4	0 holl Sit
+asgerdur	Ásgerður	k	74	ohad	ulpa	h_lopi	14	.6	1	0	0	0 hellir SitFloor
+hermann	Hermann	m	77	ohad	lopi	h_der	3	.5	1	2	0	0 hellir Sit
+solrun	Sólrún	k	49	ohad	kjoll		8	.5	.2	0	0	0 kapella Read
+steinthor	Steinþór	m	44	ohad	lopi		12	.4	.2	2	0	0 kapella Lean
+embla	Embla	k	19	ohad	lopi		8	.8	0	0	0	0 kapella Stand

@@ -1610,3 +1610,328 @@ Vörður
 Ég fór niður í gærkvöldi og bankaði. Það sást græn birta undir hurðinni. Ég kallaði á hana og beið dálitla stund. Svo sótti ég aukalykilinn.
 
 Hún sat á rúmstokknum í náttkjólnum. Lampinn stóð tómur á náttborðinu. Ég sá beinin í fingrunum á henni.
+
+@nu_halfdan | miði | stokkur | Til Bertu
+Berta mín,
+
+Ég fann höfuðöryggið í töflunni inni í dælustöðinni. Það er enn í henni.
+
+Ég teygði mig yfir einn Geislamanninn til að ná því. Ljósið frá honum brenndi mig á bringunni og báðum handleggjum.
+
+Ég náði að skríða út í stokkinn en ég kemst ekki lengra. Ég vona að þú leitir hér fyrst.
+
+Pabbi
+
+@nu_bok | dagbók | nullid | Gestabók Núllsins
+14. febrúar 2074
+
+Við fengum loksins borð við sviðið. Ástríður söng í þrjá tíma og Kalmann spilaði til tvö. Við pöntuðum sama borð fyrir næsta laugardag.
+
+Sigrún og Einar
+
+15. febrúar 2074
+
+Gleymdi gráu peysunni minni á bekknum undir neonskiltinu. Berta, geymdu hana fyrir mig ef hún kemur í leitirnar.
+
+Lilja
+---
+16. febrúar 2074
+
+Það fór allt rafmagn af í miðju lagi. Hálfdan slökkti eldinn í töflunni. Við héldum á kertum á meðan Berta batt um hendurnar á honum.
+
+Lilja, ég setti peysuna þína á bak við barinn.
+
+Sunna
+
+21. febrúar 2074
+
+Við komum klukkan átta. Það var enn rafmagnslaust. Berta hitaði súpu fyrir okkur á prímusnum. Við vorum fjögur í salnum með henni og Kalmanni.
+
+Sigrún og Einar
+
+@ho_skra | tölva | holl | Síðustu tíu bardagar
+381  Ástríður vann. Hrólfur féll.
+382  Bjarni vann. Báðar brunnmurturnar dauðar.
+383  Minkur vann. Helga gafst upp.
+384  Elín vann. Þórður gafst upp.
+385  Gunnar vann. Rúnar féll og rak höfuðið í steinþrepið.
+
+Rúnar lést í gryfjunni. Kolbrún reyndi að lífga hann við og aflýsti báðum bardögunum sem eftir voru það kvöld. Hún lét rífa þrepið upp morguninn eftir.
+---
+386  Þórður vann. Bjarni gafst upp.
+387  Vinnuvélmenni vann. Gunnar féll.
+388  Helga vann. Minkurinn dauður.
+389  Elín vann. Ólafur féll.
+390  Ástríður vann. Hrólfur féll.
+
+@ho_skak | miði | holl | Bókanir um helgina
+4. nóvember 2038
+
+Jón, það er búið að bóka stóra salinn fyrir handboltamót á morgun frá átta til sex. Hljómsveitin fær að byrja að bera inn klukkan sjö. Tónleikarnir eru á sunnudaginn.
+
+Skákborðið sem Fischer og Spasskí tefldu við 1972 er í geymslunni bak við sviðið. Ég læsti henni. Safnið sækir borðið á mánudaginn.
+
+Lykillinn er í efstu skúffunni hjá mér.
+
+Guðmundur húsvörður
+
+@re_nordur | dagbók | hellir | Vaktir við norðuropið
+18. janúar 2041
+Eyvindur fór inn kl. 10. Ég batt reipið um hann. Hann er með ljós, mat og gráa teppið.
+
+20. janúar 2041
+Komumst ekki fram hjá hruninu. Toguðum þrisvar kl. 20. Fengum þrjú tog til baka.
+
+3. júní 2052
+Ragnheiður tekur nú öll mánudagskvöld. Hún verður að vera komin heim fyrir níu svo maðurinn hennar komist á næturvaktina.
+---
+11. febrúar 2068
+Óveður. Enginn hélt í reipið í kvöld. Við vorum að festa þakplöturnar. Ég sá út um gluggann að togað var þrisvar í reipið. Það hreyfðist enn þegar við komum út.
+
+19. janúar 2076
+Þrjátíu og fimm ár í gær síðan Eyvindur fór inn. Ég tók vaktina í bæði kvöldin. Þrjú tog í hvort sinn.
+
+Ásgerður
+
+@re_sudur | dagbók | hellir | Reipið hennar Sóleyjar
+18. janúar 2041
+Sóley fór af stað úr Fossvogi eftir hádegi. Við gáfum henni allt reipið af bátnum. Ég hélt í endann.
+
+20. janúar 2041
+Þrjú tog klukkan átta í kvöld. Við svöruðum strax. Ætlum að reyna aftur á sama tíma á morgun.
+
+7. apríl 2059
+Ég kenndi stráknum að láta reipið liggja laust í lófanum meðan hann bíður. Annars finnur hann illa þegar hún togar.
+---
+11. febrúar 2068
+Við misstum af vaktinni vegna óveðursins. Enginn var með reipið í höndunum. Frá dyrunum sáum við að það var togað í það þrisvar. Það var enn á hreyfingu þegar við komum að því.
+
+6. september 2071
+Færðum bekkinn inn undir þakið. Nú getur konan mín setið hjá mér á kvöldin.
+
+22. janúar 2076
+Ég hélt í og sonur minn skrifaði. Þrjú tog til baka.
+
+Hermann
+
+@re_midja | miði | hellir | Til mömmu og pabba
+Við Eyvindur hittumst hérna í miðjum göngunum. Hann kom að norðan. Það hrundi aftur þegar við vorum að reyna að komast yfir grjótið.
+
+Ég get ekki staðið í fæturna. Eyvindur er með stórt sár á lærinu. Við náum ekki að stöðva blæðinguna.
+
+Við bundum reipin okkar saman svo þið getið svarað fólkinu hans þegar það togar og það svarað ykkur.
+
+Sóley
+
+@ka_vaktir | veggur | kapella | Kvöldvaktir hjá Ívari
+20.00 Sólrún
+20.10 Embla
+20.20 Steinþór
+Farið upp eftir tíu mínútur.
+
+@ka_bok | dagbók | kapella | Vaktabók við rúm Ívars
+14. júní
+
+20.00–20.10 Sólrún
+Steinþór hjálpaði mér að snúa Ívari á hliðina. Þvoði honum um bakið. Rauður blettur á vinstri mjöðm. Hann opnaði augun þegar ég lagði hann aftur á bakið.
+
+20.10–20.20 Embla
+Þvoði honum um hendurnar. Raulaði Krummavísur. Hann færði hægri höndina út að rúmstokknum.
+
+20.20–20.30 Steinþór
+Skipti um lak. Ívar lá með lokuð augun. Hann beygði báða fætur þegar ég lyfti undir hnén á honum.
+
+@ka_ivar | miði | kapella | Til Sólrúnar
+Sólrún, viltu spretta upp ermunum á bláu skyrtunni? Ég kem höndunum ekki lengur út um þær. Ég reyndi sjálfur en ég næ ekki taki á skærunum.
+
+Ég reyndi að kalla á þig þegar þú fórst upp. Ég kem ekki upp orði í dag.
+
+Þú mátt taka lampann. Það lýsir nógu mikið af höndunum á mér til að ég sjái til að skrifa.
+
+Ívar
+
+@sp_vakt | segulband | spitali | Næturvaktin 5. nóvember 2038
+Hér er Ragnheiður, hjúkrunarfræðingur á næturvakt á Landspítalanum. Það er fimmti nóvember. Við fórum með sjúklingana niður í kjallara þegar viðvörunarflauturnar fóru í gang.
+
+Við erum með tólf rúm í vesturálmunni og átta í þeirri nyrðri. Það er rafmagnslaust hjá okkur. Jón fór að kveikja ljósin í austurálmunni.
+---
+Stóra rúmaflutningavélin fór þangað um leið og ljósin kviknuðu. Hún ýtti tveimur rúmum upp að vegg. Jón lenti á milli.
+
+Slökktu aftur á töflunni, Guðrún. Við þurfum að koma vélinni frá honum.
+
+@sp_taeknir | tölva | spitali | Þjónustuskýrsla 2. nóvember 2038
+Rúmaflutningavél 1. Kjallari.
+
+Prófaði sjálfvirka hleðslu í öllum þremur álmum. Hver álma er með sína rafmagnstöflu. Þegar straumi er hleypt á töflu fær vélin boð um að fara í hleðslu í þeirri álmu.
+
+Sé straumur á fleiri en einni töflu fer vélin þangað sem síðast var kveikt.
+---
+Vélin á að ýta hindrunum úr vegi á leið að hleðslustöð. Hún ýtti fullhlöðnum línvagni á undan sér eftir öllum ganginum.
+
+Óskað eftir að annar neyðarstöðvunarhnappur verði settur framan á vélina. Eini hnappurinn er aftan á henni, rétt fyrir ofan vinstra afturhjólið.
+
+@sp_sunna | miði | spitali | Til þeirra sem sækja lyf niður
+17. ágúst 2073
+
+Vélin er enn á ferðinni.
+
+Ef þið þurfið að fara um vesturálmuna skulið þið kveikja í austurálmunni. Notið töfluna við gangamótin. Teljið upp að tuttugu og hlustið. Bíðið þar til þið heyrið vélina beygja inn á austurganginn.
+
+Farið þá vesturganginn í myrkri. Slökkvið á ljósunum á eftir ykkur ef þið þurfið að kveikja á leiðinni til baka.
+
+Sunna
+
+@sp_veggur | veggur | spitali | Við rafmagnstöflurnar
+Kveiktu í annarri álmu en þeirri sem þú ætlar um. Bíddu eftir að vélin fari þangað.
+
+@sp_rum | dagbók | spitali | Rúm 16
+5. nóvember
+
+Þau fóru með hina upp stigann. Það áttu tveir að koma aftur með börur handa mér. Ég er enn í rúminu við lyftuna.
+
+6. nóvember
+
+Ég losaði bremsurnar og dró mig eftir handriðinu fram að stiganum. Í nótt kviknuðu ljósin. Rúmaflutningavélin kom og ýtti rúminu aftur að lyftunni.
+---
+9. nóvember
+
+Ég komst inn í herbergið við stigann í gær. Ég lét bremsurnar á og lokaði dyrunum eins vel og ég gat.
+
+Vélin ýtti hurðinni upp í nótt. Það eru tvö svört för eftir hjólin alla leið að lyftunni.
+
+13. nóvember
+
+Níundi dagurinn niðri. Ég hef fært rúmið á hverjum degi. Á hverri nóttu hefur vélin sett það aftur á sama stað.
+
+Ég næ í vatnskranann héðan ef ég nota slönguna af súrefnisgrímunni.
+
+@tu_fangi | miði | tukthus | Afrit af framburði Jóns Einarssonar 1813
+Faðir minn var einn þeirra fanga er reistu þetta steinhús á síðustu öld. Sjálfur sat ég hér í þrjú ár.
+
+Við vorum fjórir sem grófum holuna bak við þriðja klefann. Var hún orðin svo rúm að við gátum allir staðið þar inni. Var þá hlaðið upp í opið og múrað fyrir.
+---
+Nú í vor var tukthúsinu lokað og oss öllum sleppt sökum þess að eigi var til matur handa oss.
+
+Við dyrnar fékk hver maður einn bita af harðfiski. Ég fékk ekkert annað til ferðarinnar.
+
+@tu_d1 | dagbók | tukthus | Fundargerðir úr byrgi forsætisráðuneytisins
+2. dagur, 6. nóvember 2038
+
+Viðstödd eru öll þau ellefu sem voru við störf í ráðuneytinu í gær og lokuðu sig inni í byrginu.
+
+Tekist hefur að opna hurðina um fjóra sentimetra. Grjót og brotin steypa liggja að henni utanverðri. Samþykkt að tveir vinni í senn að því að losa grjótið.
+---
+5. dagur
+
+Lokið er talningu matvæla. Við komuna í byrgið voru hér til dagskammtar handa ellefu manns í þrjár vikur. Vatn rennur enn úr krana í þvottahúsi.
+
+9. dagur
+
+Hurðin opnast nú um sjö sentimetra. Við tilraun til að fjarlægja stein úr opinu féll meira grjót niður. Vinnu við hurðina frestað að svo stöddu.
+
+@tu_d2 | dagbók | tukthus | Úthlutun matvæla
+19. dagur
+
+Eftir úthlutun í dag eru eftir 22 dagskammtar. Samþykkt að skammta hverjum hálfan dagskammt næstu þrjá daga.
+
+22. dagur
+
+Eftir eru ellefu hálfir skammtar. Með sjö atkvæðum gegn fjórum var ákveðið að fimm manns fengju mat í tvo daga og einn fengi mat í einn dag. Dregið var um skammtana.
+---
+Nöfn allra ellefu voru skrifuð á jafnstóra miða. Guðrún hélt á skálinni. Ég dró.
+
+Tveir hálfir skammtar á mann
+Anna, Páll, Guðrún, Einar og Sigríður.
+
+Einn hálfur skammtur
+Jón.
+
+24. dagur
+
+Síðustu fimm skammtarnir afhentir kl. 9.
+
+31. dagur
+
+Einar lést í nótt. Anna og Páll eru hætt að tala. Hendur þeirra og fætur hafa bólgnað og grænt ljós sést frá þeim þegar slökkt er.
+
+@tu_d3 | miði | tukthus | Þriðji klefinn
+Átta eru dáin. Anna og Páll sofa inni í þvottahúsi. Það lýsir af þeim báðum fram á gang.
+
+Ég sit á gólfinu í þriðja klefanum. Þegar ég halla mér aftur að veggnum heyrist holt hljóð. Ég bankaði með skeiðinni. Það er holt frá horninu og alveg að rúminu.
+
+Ég ætlaði að sækja hamarinn við dyrnar. Ég er of þreytt til að standa upp.
+
+Sigríður
+
+@tu_birgdir | tölva | tukthus | Birgðaskrá forsætisráðuneytisins 1964
+Neyðarbirgðir í kjallara Stjórnarráðshússins við Lækjartorg.
+
+Geymsla bak við þriðja fangaklefa. Op frá árinu 1813 tekið upp að nýju. Sett í það stálhurð. Múrað yfir hurð og karm að utanverðu.
+
+Birgðir miðast við 60 manns í 365 daga.
+---
+Hveiti og rúgmjöl 6.570 kg
+Hafragrjón 2.190 kg
+Niðursoðið kjöt 10.950 dósir, 400 g hver
+Harðfiskur 1.095 kg
+Mjólkurduft 1.095 kg
+Smjörlíki 1.314 kg
+Sykur 1.095 kg
+Salt 219 kg
+Fjölvítamín 21.900 töflur
+Dósahnífar 24 stk.
+
+Lykillinn og uppdrátturinn eru geymdir í forsætisráðuneytinu.
+
+@tu_veggur | veggur | tukthus | Rist í stein við dyrnar
+Við erum ellefu hér inni. Í dag fengum við ekkert að borða.
+
+@vi_1 | miði | svipur | Við flak björgunarþyrlunnar
+Við náðum flugmanninum úr sætinu klukkan sex. Hann var með meðvitund og sagði að vélin hefði rekist í vír á leið niður á völlinn. Við bárum hann inn í bílskúrinn á móti. Hann dó áður en læknirinn kom.
+
+@vi_2 | miði | svipur | Föstudagsmatur í verbúðinni
+Halla, ég verð á sjó fram á kvöld. Ég lagði á borð fyrir Kristján. Hann hefur komið hingað í fisk á hverjum föstudegi síðan konan hans dó. Hafðu glasið hægra megin við diskinn. Hann sér orðið illa með vinstra auganu.
+
+@vi_3 | miði | svipur | Skólabíllinn
+Ég fór með síðustu fjögur börnin gangandi upp í skóla. Ási bílstjóri varð eftir hjá bílnum. Hann var búinn að segja foreldrunum í talstöðinni að þau gætu sótt börnin hingað. Hann fékk hjá mér nöfn allra sem fóru upp í skóla.
+
+@vi_4 | miði | svipur | Vaktin við gluggann
+Ég hef vaktað húsið hinum megin við götuna á hverri nóttu í tvö ár. Í nótt opnuðust loksins kjallaradyrnar. Þaðan komu tvær konur og maður með barn í fanginu. Ég þekkti systur mína um leið og hún kom undir götuljósið.
+
+@vi_5 | miði | svipur | Tjaldið á þakinu
+Við Gummi fluttum tjaldið upp á þak þegar vatnið komst inn á aðra hæð. Í morgun kom bátur að húsinu. Það var pláss fyrir annað okkar. Gummi fór með brotna fótinn. Ég bað hann að skilja báða bollana eftir svo ég gæti ausið.
+
+@vi_6 | miði | svipur | Tólfta gröfin
+Ég gróf tólf grafir á mánudaginn eftir listanum sem ég fékk frá sjúkraskýlinu. Við jörðuðum ellefu á þriðjudag. Guðmundur á númer fjórtán var tvítalinn. Ég lagði hurð yfir gröfina sem er laus. Hún er næst girðingunni.
+
+@vi_7 | miði | svipur | Þrjár börur í sjúkrabílnum
+Við komum þrennum börum fyrir í bílnum. Þetta fólk fór í fyrstu ferðinni.
+
+1. Lilja, átta ára, á erfitt með að anda.
+2. Ólafur, opið lærbrot.
+3. Margrét, missti meðvitund meðan við biðum.
+
+Bíllinn fór klukkan 14.10. Sex bíða enn við sundlaugina.
+
+@vi_8 | miði | svipur | Fiskborðið á markaðnum
+Ég skrapp bara að sækja vatn til að skola af borðinu. Þegar ég kom aftur voru báðir fiskkassarnir farnir og búið að taka niður skyggnið. Ég var búin að fá greitt fyrir sex ýsur. Þær voru merktar Ólöfu í bakaríinu.
+
+@vi_9 | miði | svipur | Viðtal á stuttbylgju
+Ég kallaði héðan á hverju kvöldi í sjö mánuði. Ég fékk eitt svar, 16. mars klukkan 22.40. Maður á Akranesi bað mig að lesa aftur upp nöfnin á fólkinu í skýlinu. Hann var að leita að syni sínum, Heimi Þórssyni. Heimir var hér hjá mér.
+
+@vi_10 | miði | svipur | Skák milli húsa númer 6 og 18
+Við höfum teflt þessa skák í pósti síðan í febrúar. Krakkarnir bera leikina á milli húsanna á leiðinni í skólann. Í gær kom bréfið mitt til baka óopnað. Fjölskyldan á númer átján fór með bátnum á sunnudag. Ég átti næsta leik.
+
+@vi_11 | miði | svipur | Brynjan í þvottahúsinu
+Ég strauk úr brynsveitinni í nótt. Okkur var skipað að rýma húsin við höfnina með valdi. Mamma býr í einu þeirra. Ég skildi vélknúnu brynjuna eftir í þvottahúsinu og fór heim til hennar á nærfötunum. Við förum suður í fyrramálið.
+
+@vi_12 | miði | svipur | Til Arons frá mömmu
+Aron, við erum farin úr íbúðinni. Stiginn hrundi í morgun. Farðu beint niður að sjó og svo til vinstri að rauða bátnum. Ég bíð þar eftir þér. Ég hengdi upp miða á öllum gatnamótum frá skólanum og heim.
+
+Mamma
+
+@vi_13 | miði | svipur | Uppgjör brúarvarðar
+Ég sat við brúna í heilt ár, frá fyrsta maí til þrítugasta apríl. Ég átti að taka tíu krónur af hverjum sem fór yfir. Fyrsta daginn þurfti ég sjálfur að fá tvo menn til að bera mömmu yfir á hurð. Ég rukkaði aldrei neinn.
+
+@vi_14 | miði | svipur | Tannlæknastóllinn í garðinum
+Við bárum stólinn út í garð þegar síðasta peran í vinnuljósinu sprakk. Hér get ég séð til að draga úr fólki tennur frá tíu til fjögur. Í gær þurftum við að færa stólinn þrisvar undan skugganum af húsinu.
