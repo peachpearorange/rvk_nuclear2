@@ -350,6 +350,7 @@ Geislunin er misjöfn. Flestir mávar eru ósköp venjulegir mávar og geta veri
 | **Móri** · minkur | Hár rauðbrúnn hnakki, föl blesa og berir framfætur eins og litlar lúffur. Í kjöllurum við Hringbraut. | Hermir eftir gráti ungviðis. Annar fer í nestið á meðan þú leitar. Fylgir sama flokknum heim ef honum er gefið. | Eitt væl og svo nákvæmlega sama vælið úr annarri átt. |
 | **Fjörulamb** · útselskópur | Ullargulur, tvískiptur efri gómur, dökk augu langt út á vanga. Skríður upp hitaveituskurði frá víkinni. | Leggst í miðja kindahjörð. Verður stórt og grimmt ef reynt er að skilja það frá ánni sem leyfði því að sjúga. | Kindarjarmur sem endar í löngu freti. |
 | **Ljósmóðir** · drottning húshumlu | Á stærð við lófa, með glóandi svepp í loðnu belti. Gerir bú í einangrun túbuskjáa í Háskólanum í Reykjavík. | Vinnudýr sækja í svita. Ljósmóðirin flytur allan skarann yfir í næsta heita tæki þegar skjárinn kólnar. | Djúpur bassi sem hættir um leið og talað er. |
+| **Geislamaður** · fólk sem varð eftir í bænum | Húðin lýsir grænu í myrkri. Geislamenn sitja eða liggja hreyfingarlausir í dimmum húsum og kjöllurum. | Þeir hafa misst málið, gefa frá sér geislun og græða sár hver annars. Þegar þeir særast berst frá þeim snörp geislahrina. | Smellirnir í geislamælinum verða örari. |
 
 ### Vélar á götunni
 

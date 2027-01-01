@@ -107,8 +107,13 @@ void main(){
   if(metal>.5)c+=rf*F[8].rgb;
   for(int i=0;i<12;i++){vec4 p=F[24+i*2];if(p.w<=0.)break;vec3 l=p.xyz-vP;float d2=dot(l,l);if(d2>p.w*p.w)continue;float d=sqrt(d2);l/=d;float at=1.-d2/(p.w*p.w);at*=at/(.35+d2);vec3 lc=F[25+i*2].rgb*at;float nl=dot(N,l);nl=sss>0.?clamp((nl+.25)/1.25,0.,1.):max(nl,0.);c+=(dif*nl+(m==42?vec3(0):ggx(N,V,l,rough,f0)))*lc;}
   if(F[9].w>0.&&m!=42){vec3 l=F[9].xyz-vP;float d2=dot(l,l);float d=sqrt(d2);l/=d;float ca=dot(-l,F[10].xyz);float sp=sst(.90,.985,ca)*(.72+.28*sst(.93,.99,ca))+.05*sst(.6,.95,ca);sp*=F[9].w*2.6/(1.+d2*.028);vec3 lc=vec3(1.,.93,.80)*sp;float nl=max(dot(N,l),0.);c+=(dif*nl+ggx(N,V,l,rough,f0)*.7)*lc*mix(ao,1.,.3);}
+#ifdef SKIN
+  if(uO.y>1.5){ // those who shine: light from within, strongest in the veins and where the flesh is thin
+    float k=uO.y-2.;vec3 q=vL*13.;float a=ft(q.xy+q.zz*.7),b=ft(q.zy*1.3+q.xx*.6+9.);float ve=1.-sst(.0,.085,abs(a-b)),pa=sst(.40,.72,ft(vL.xy*6.+vL.z*5.));float th=.45+.55*pow(1.-max(dot(N,V),0.),1.5);
+    bool sk=m==20||m==44||m==51;vec3 g=m==46?vec3(.9,1.,.45)*2.6:sk?vec3(.30,1.,.20)*(.16*th+.9*ve*(.35+pa)+.30*pa):vec3(.25,.9,.18)*.045*(1.+pa);emi+=g*k;if(sk)c*=vec3(.62,.80,.52);}
+#endif
   c+=emi;
-  if(uO.y>0.)c=mix(c,vec3(.35,1.,.5)*(.25+pow(1.-abs(dot(N,V)),2.)*1.2),uO.y*.55);
+  if(uO.y>0.&&uO.y<1.5)c=mix(c,vec3(.35,1.,.5)*(.25+pow(1.-abs(dot(N,V)),2.)*1.2),uO.y*.55);
   if(uO.z>0.){float ln=.75+.25*sin(gl_FragCoord.y*1.6+TIME*3.);float f=pow(1.-abs(dot(N,V)),1.6);c=vec3(.12,1.,.42)*(.18+f*1.5+dot(alb,vec3(.35)))*ln*1.6;if(uO.z>1.5){float y=vP.y;float sl=1.-N.y;bool ter=uO.z<2.5;vec3 gn=normalize(vN);sl=1.-gn.y;float fy=y/4.,ct=1.-sst(0.,1.4,abs(fract(fy)-.5)/max(fwidth(fy),.004));vec2 gr=abs(fract(vP.xz/256.)-.5)/max(fwidth(vP.xz/256.),vec2(1e-4));float gl=1.-sst(0.,1.2,min(gr.x,gr.y));vec4 mg=texture(tC,(vP.xz-MAPO)/MAPS);float mr=ter?1.-sst(-.3,.5,(mg.r-.5)*16.):0.;c=ter?vec3(.03,.42,.17)*(.05+ct*.35+sl*1.2+gl*.18+mr*.75):vec3(.10,.95,.42)*(.10+.62*max(dot(gn,normalize(vec3(.6,.5,.5))),0.)+.16*gn.y);if(ter&&y<.25)c=vec3(.02,.16,.13)*(.35+.3*step(.92,fract(vP.z/24.)));oC=vec4(c,1.);return;}oC=vec4(c,.8);return;}
 #ifndef NOFOG
   c=fog(c,vP);

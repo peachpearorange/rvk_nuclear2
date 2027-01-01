@@ -26,7 +26,11 @@ void main(){
   }else{ ivec4 b=ivec4(aB*255.+.5);int a=b.x*3,c=b.y*3;float w=aB.z;vec4 q=vec4(p,1);
     vec4 r0=mix(B[a],B[c],w),r1=mix(B[a+1],B[c+1],w),r2=mix(B[a+2],B[c+2],w);p=vec3(dot(r0,q),dot(r1,q),dot(r2,q));n=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));}
 #endif
-  vL=p;vec4 q=vec4(p,1);vec3 w=vec3(dot(i0,q),dot(i1,q),dot(i2,q));vec3 nn=vec3(dot(i0.xyz,n),dot(i1.xyz,n),dot(i2.xyz,n));
+  vL=p;
+#ifdef SKIN
+  vL=aP;
+#endif
+  vec4 q=vec4(p,1);vec3 w=vec3(dot(i0,q),dot(i1,q),dot(i2,q));vec3 nn=vec3(dot(i0.xyz,n),dot(i1.xyz,n),dot(i2.xyz,n));
   if(m==28||m==29||m==30){float k=m==29?aB.x*.35:aB.x*.5;float g=sin(TIME*1.7+w.x*.35+w.z*.21)*.5+sin(TIME*3.9+w.x*1.3+w.z*.9)*.25;w.xz+=WIND.xy*k*(.35+WIND.z*(.6+g));w.y-=k*WIND.z*.12;
     if(m!=29)w+=vec3(sin(TIME*6.+aB.y*40.),cos(TIME*5.+aB.y*50.),0)*.012*WIND.z;}
 #ifndef SKIN

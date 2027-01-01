@@ -316,3 +316,8 @@ kallad_hulda | Geturðu sótt svolítið fyrir mig?
 kallad_eydis | Hey, líttu hingað!
 kallad_eydis | Það er eitthvað innan um kindurnar mínar!
 kallad_eydis | Enginn trúir mér, viltu koma og sjá?
+lysa_dag | Sjáirðu ljós undir hurð í rafmagnslausu húsi skaltu láta hana vera.
+lysa_dag | Haltu þig frá geislamönnunum, þú færð í þig geislun bara við að standa hjá þeim.
+lysa_dag | Skjóttu á þá úr fjarlægð, það kemur geislahrina frá geislamönnum þegar þeir særast.
+lysa_nott | Taktu töflurnar við geislun áður en þú ferð inn til geislamanna.
+lysa_nott | Geislamenn eru lengi að vakna ef þú ferð hljóðlega um.
