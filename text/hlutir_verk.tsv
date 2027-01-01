@@ -9,6 +9,7 @@ blysvunta	blýsvunta	blýsvuntu	Framstykki. Tvær svuntur og ein regnkápa duga 
 lidi	tímaliði	tímaliða	Úr stigaklukkunni. Á bakinu hefur einhver skrifað hve lengi amma er á leið upp.	hallgrimskirkja	borð	
 spegill	skápaspegill	skápaspegill	Hann hékk á bak við silfurskeið svo sjá mætti á henni báðar hliðar.	thjodminjasafnid	skápur	
 haus	leshaus	leshaus	Ari teiknaði ör til að sýna í hvora áttina tíminn á að fara.	norraena_husid	borð	
+varahaus	varahlutur í veðurfax	varahlut í veðurfax	Leshaus af sömu gerð og sá í Norræna húsinu fylgir í brúnu umslagi.	hr	borð	{+hlutur:haus}
 styring	stýring Ara	stýringu Ara	Lítil skífa með öllum mánuðum ársins nema desember. Þar fer snúran inn.	gefið	persóna	
 ur	vaktarúr	vaktarúr	Stóra vísinum er ætlað að sýna næstu vaktaskipti. Sá litli stendur á fjórum.	gefið	persóna	
 hetta	sundhetta Vignis	sundhettu Vignis	Fimm umslög í gulum kolli. Saumurinn er að utanverðu og stingur í ennið.	sundhollin	skápur	{+hlutur:ellip*2,+hlutur:astap,+hlutur:valap,+hlutur:fimmta}
@@ -29,14 +30,21 @@ urtakari	úrtakari	úrtakara	Fyrir sjúkrabrynjur. Á handfanginu er teikning af
 fotur	brynjufótur	brynjufót	Hægri fótur Jóns. Rauða lakkið kemur í ljós á hverju skrefi.	gefið	persóna	
 skeifa	innheimtuskeifa	innheimtuskeifu	Þriðja frá enda. Málningin á henni passar við rispuna á hægri fætinum.	hus_verslunarinnar	hilla	
 hefti	söguhefti	söguhefti	Orð með fleiri en fjórum atkvæðum hafa verið klofin með blýanti.	gefið	persóna
+spotti	strengspotti	strengspotta	Jói hefur dregið mjúkan sokk yfir svera endann svo skröltið haldi ekki fyrir honum vöku.	gamla_hofnin	gólf	
+hnifur	hnífur Birtu	hníf Birtu	Á skaftinu stendur STOPP á hvolfi. Stafirnir gengu inn í gúmmíið.	gefið	persóna	
 lod	kílólóð	kílólóð	Úr efsta vagni. Grá hár og fiður í skrúfganginum.	hlemmur	borð	
+kippa	lyklakippa	lyklakippu	Það vantar allar tennurnar. Hringlið í þeim heyrist samt upp á sjöttu hæð.	saebraut	gólf	
 stoll	hjólastóll	hjólastóll	Grænn mosi innan á hjólunum. Nafn Irmu er málað á bakið.	gefið	persóna	
 motor	lyftumótor	lyftumótor	Lyftir vatni í Perlunni meðan hann er þar. Fjórar silfurskeiðar halda hlífinni fastri.	perlan	gólf	
 hjol	nöðruhjól	nöðruhjól	Framhjól af skellinöðru. Dóri vill helst losna við hitt líka.	hofdatorg	gólf	
+trissa	kirkjutrissa	kirkjutrissu	Úr bekk með tveimur götum. Neðri trissan kemur með þegar togað er í þá efri.	hateigskirkja	gólf	{+hlutur:trissa}
 sjonauki	sjónauki	sjónauka	Á ólina eru merkt nöfn fjalla í þeirri röð sem þau sjást af þakinu.	gefið	persóna	
+umsjon	málspjald úr Umsjón	málspjald úr Umsjón	Inni á því eru verð helstu vörutegunda og áminning um að fara ekki í hlé.	laekjartorg	skúffa	
+prufa	þulaprufa Lilju	þulaprufu Lilju	Lilja Dís les veðrið í eigin nafni. Í lokin spyr hún hvort þetta sé nóg.	gefið	persóna	
 hljod	hurð á bandi	hurð á bandi	Fjölnir fékk lánaða þrjá gangverði til að kanna hvort þeir kæmu. Þeir komu allir.	gefið	persóna	
 umslag	umslag Önnu	umslag Önnu	Þunnt og með glugga. Límið hefur haldið lengur en kirkjan sem það var keypt fyrir.	thjodminjasafnid	skúffa	
 hlif	fóðruð olnbogahlíf	fóðraða olnbogahlíf	Adda hefur saumað inn í hana vasa fyrir lóð ef enn ber á skjálfta.	gefið	persóna	
+sog	beinasög	beinasög	Úr líkhúsinu. Það er hægt að saga lás með henni ef maður hefur tímann.	landspitali	hilla	
 hringur	giftingarhringur	giftingarhring	Bundinn við rennilás á líkpoka. Utan á stendur Magga mín.	loftleidir	skápur	
 sveif	sveif úr mjólkurbúi	sveif úr mjólkurbúi	Hún gengur bæði á skilvinduna í þriðja þætti og stólinn í Þjóðleikhúsinu.	borgarleikhusid	gólf	
 sedill	afhendingarseðill	afhendingarseðill	Pappírinn er þurr nema þar sem sá sem tekur við matnum á að skrifa nafnið sitt.	hljomskalagardur	skúffa	
@@ -44,8 +52,20 @@ okumadur	ökumannsspjald Gumma	ökumannsspjald Gumma	Myndin er af yngri manni en
 barn	barnamiði	barnamiða	Þórdís Ýr Guðmundsdóttir. Barn án sætis, í fylgd með ökumanni.	gefið	persóna	
 skiptimidi	ótímabundinn skiptimiði	ótímabundinn skiptimiða	Gildir á öllum leiðum Bakfærs þar til farþegi hefur lokið ferðinni.	gefið	persóna	
 sulta	jarðarberjasulta	jarðarberjasultu	Krukkan er merkt sólberjum en Siggi lætur það gott heita ef hann fær að smakka.	kolaportid	hilla
+u_kalk	kalk af lúgu	kalk af lúgu	Blýið hefur farið í gegnum pappírinn við áttunda gatið.	holan	gólf	
+u_bok	afhendingarbók	afhendingarbók	Tvær undirskriftir á hverri síðu. Önnur á hvolfi frá því að menn fóru að sitja hvor sínum megin við borðið.	sundahofn	borð	
+u_spjald	vaktspjald	vaktspjald	Már klukkan sex. Halla klukkan sex. Blár bollahringur tengir þau saman.	grotta	gólf	
+u_skor	vinstri skór Lóu	vinstri skó Lóu	Það er búið að strauja tunguna svo hún leggist slétt yfir umslagið.	gefið	persóna	
+u_reim	reim Boga	reim Boga	Hnýtt saman úr tveimur litum. Ljósari helmingurinn hefur verið inni í skónum.	gefið	persóna	
+u_bad	baðmiði fyrir tvo	baðmiða fyrir tvo	Gildir í útilaug. Sá sem heldur undir telst með.	mjodd	skúffa	
 u_ae	spjald Ægis	spjald Ægis	Hundsson, Ægir. Geymist í bandi. Búið að naga úr miðju nafninu.	gerduberg	skúffa	
+u_flaut	dómaraflauta	dómaraflautu	Á kúlunni inni í henni sést vel hvað Díana fékk sér í hádeginu.	mjodd	borð	
+u_tappi	tappi úr kennslupotti	tappa úr kennslupotti	VESTURBÆJARLAUG á koparplötu. Á keðjunni er hár úr öllum hverfum.	gefið	persóna	
 u_task	ferðataska Miða	ferðatösku Miða	Hún gengur tvö skref með þér ef þú hallar henni fram.	smaralind	hilla	
+u_nr	sýningarnúmer Þuru	sýningarnúmer Þuru	Öryggisnæla að aftan og á henni agnarögn af Þuru.	arbaejarsafn	gólf	
+u_gult	gult gler	gult gler	Grátt hár í miðjum tíglinum. Það stækkar töluvert í beygjunni.	turninn_smara	hilla	
+u_med	Meðgangan	Meðgönguna	Síðasta örkin er þreföld að þykkt eftir að farið var að líma inn myndir.	nesstofa	borð	
+u_linsa	augngler	augngler	Það bláa snýr að manni hvernig sem maður heldur á því.	seltjarnarneskirkja	skápur	
 u_hjalmlykill	hjálmlykill	hjálmlykil	Tveir stuttir pinnar á enda lykilsins falla í götin sitt hvorum megin við lokuna á hjálminum.	sedlabanki	borð	
 u_vax	vaxsteypa	vaxsteypu	Á neðri hlið heilans sést hvar hvítt vaxið hefur verið skorið frá með hníf.	sedlabanki	borð	{+hv_vax}
 u_dyrasimi	segulspóla úr dyrasímanum	segulspólu úr dyrasímanum	Á miðanum stendur með blýanti „11. nóv. 2038, kl. 15.20–16.00“.	sedlabanki	borð	

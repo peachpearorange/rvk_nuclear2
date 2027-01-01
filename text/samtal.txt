@@ -25,7 +25,9 @@ Stígðu út af járninu. Nú.
 > Mig vantar sogskipti. [A1=0] {A1=10} -> belja
 > Sogskiptirinn fyrir austan. [A1=10] -> belja
 > Hún gerði þetta líka síðast. [A1=40,hlutur:skrufur>=2] {-hlutur:skrufur,-hlutur:skrufur,+hlutur:litli,A1=20} -> skipti
+> Má ég fá lóðið lánað? Magga bað um það. [H10=10,kl:8-9] {opna:koddi} -> lod
 > Þú fékkst greitt fyrir að lána það síðast. [vasar] -> laun
+> Hér er viðgerðarbókin. Kauptu vogina. [H10=40,vasar] {H10=100,+sala,faerist:magga:landakot,kr+210,reynsla+80} -> sala
 > Feldur af fjörulambi. [hlutur:feldur] {-hlutur:feldur,kr+300} -> skinn
 > Bless. -> .
 > Hvar færðu leirinn utan á vagnana? {kort:holan,kort:rafstodin} -> u_leir
@@ -47,8 +49,14 @@ Hann stendur lítið eitt út úr. Það er hægt að stíga yfir hann. Hérna e
 :skipti
 Ég þarf að skrúfa lokið á aftur. Þess vegna tvær. Hérna er litli.
 > Bless. -> .
+:lod
+Koddinn nær glugganum. Skildu járnið eftir hjá Möggu ef hún vill skrifa undir. Ég myndi kaupa af henni í dag.
+> Bless. -> .
 :laun
 Hún má alveg bókfæra það þannig. Ég var hjá henni í sex tíma að spretta vösum af mannsfrakka.
+> Bless. -> .
+:sala
+Ég tek hana þar sem hún stendur. Segðu Möggu að það sé búið að búa um við suðurgluggann á Landakoti. Við leggjum þetta inn á báðum stöðum.
 > Bless. -> .
 :skinn
 Þrjú hundruð. Ég þarf að selja hann í tvennu lagi. Sá sem fær hausinn skilar alltaf.
@@ -81,20 +89,57 @@ Haltu við. Nei, bara beygðu þig. Nú kemur sætið.
 Geirsson. Það tók mig út alla fréttina að finna hann í skránni.
 > Má ég trufla þig aðeins? -> tal
 > Bless. -> .
+:byrja [hringur]
+Ég er kominn þangað sem hún fer út á tröppur. Ekki segja.
+> Má ég trufla þig aðeins? -> tal
+> Bless. -> .
 :byrja
 Ég hélt það væri komin vist. Það vantar einn með mér.
 > Má ég trufla þig aðeins? -> tal
 > Bless. -> .
 :tal
 Þú heyrir betur hérna megin.
+> Nöglin dugir á skápinn. [H08=10,hlutur:naglar,kom_thjodarbokhladan] {opna:band} -> .
 > Hvað fæst úr heilum vagni? -> tal1
 > Af hverju ertu að kveikja í póstinum? -> tal2
 > Hver kallaði á vélarnar? -> tal3
-> Hvað varstu að segja um arf? -> arfur
+> Hvað varstu að segja um arf? [H08=0] -> arfur
+> Ég náði í skrárnar. [H08=10,spassia,kom_thjodarbokhladan] {H08=20,kort:domkirkjan} -> skra
+> Hringjum undir stiganum. [H08=20,salmar,kom_domkirkjan] {H08=30} -> hallo
+> Tvö hefti frá Lárusi. Lesið saman. [H08=30,hlutur:hefti>=2] {-hlutur:hefti,-hlutur:hefti,+hringur,H08=40} -> lesa
+> Seldu þetta í heilu lagi. [H08=30] {kr+620,H08=100,kveðja:kiddi,reynsla+60} -> sala
+> Höldum Völu utan við þetta. [H08=40] {H08=100,kveðja:kiddi,reynsla+80} -> geyma
+> Komdu með. [H08=100,!medk] {fylgd:kiddi,+medk} -> ferd
+> Ég hitti þig á Hlemmi. [medk] {kveðja:kiddi,-medk} -> .
 > Bless. -> .
 > Hvar fékkstu svona langa snúru? {kort:langa} -> u_snura
 :arfur
 Frændi átti safn. Það á að vera í bókbandinu í Þjóðarbókhlöðunni. Veistu hvað fæst fyrir kílóið áður en við förum?
+> Það fer eftir því hvað er utan um. {H08=10,fylgd:kiddi,kort:thjodarbokhladan} -> fylgd
+> Bless. -> .
+:fylgd
+Við náum Óskari þar milli ellefu og tvö. Annars get ég tekið nögl úr bekknum þarna fyrir aftan þig.
+> Ég tek nöglina. [!hlutur:naglar] {+hlutur:naglar,opna:band} -> .
+> Bless. -> .
+:skra
+Þetta er sama númerið og hangir uppi í Dómkirkjunni. Ég hélt nú bara að þeir syngju svona mikið.
+> Bless. -> .
+:hallo
+Bíddu. Segðu aftur halló. Þessi á næsta bekk er að svara þér í ermina.
+
+Óskar minn. Þú getur þá lesið jafnlangt í einu og ég. Eigum við að fá söguna hjá Lárusi?
+> Bless. -> .
+:lesa
+Það þyrfti að vera pláss fyrir tvo. Ég er svo lengi að snúa við að hann gæti farið heim á milli. Vala leigir á klukkutímann.
+> Bless. -> .
+:sala
+Sex hundruð og tuttugu. Það fylgdi ein bók sem frændi hafði ekki skilað. Ég lét hana fara með.
+> Bless. -> .
+:geyma
+Þá er það fjórtán. Ég á ljós þar og við getum setið á hvor öðrum.
+> Bless. -> .
+:ferd
+Ég tek heyrnarhlífarnar. Þú mátt alveg tala.
 > Bless. -> .
 :tal1
 Ég fæ borgað upp í pláss á báti. Hinir fá járnið. Mér finnst eiginlega verst að þurfa að sitja á þessu á leiðinni niður eftir.
@@ -137,10 +182,14 @@ Neðri kojurnar eru tuttugu. Efri kojurnar líka. Þar er minna sem lekur.
 > Dís tók frá neðri koju. [vagn] {sofa} -> .
 > Frá Vigni. [H02=20,hlutur:valap,kl:18-24] {-hlutur:valap,+kvv,kr+80} -> svefn
 > Póstur í nótt. [H02=20,hlutur:valap,kl:0-3] {-hlutur:valap,+kvv,kr+80} -> svefn
+> Kiddi og Óskar þurfa lespláss. [H08=40] {H08=100,+kojur,kveðja:kiddi,reynsla+80} -> bok
 > Leitaðu að barnamiða frá desember 2038. [H17=20,!hlutur:barn] {+hlutur:barn,opna:midar} -> dis
 > Bless. -> .
 :svefn
 Ég kvitta á bakið á þér. Snúðu þér við. Við tökum eina þegar við höfum komið öllum fyrir.
+> Bless. -> .
+:bok
+Við lesum í efri koju meðan það er birtan. Ég nefni geymsluna við Óskar um mánaðamótin.
 > Bless. -> .
 :dis
 Þórdís Ýr Guðmundsdóttir. Sjáðu hvað hann hefur ýtt fast. Nafnið sést alveg í gegnum janúar. Bjallan er enn í sambandi.
@@ -738,6 +787,10 @@ Tvo kvöldverði. Eða þú bíður til ellefu. Ég fer upp í Perlu. Ég þarf 
 Já, ég heyri í þér. Ertu við gluggann eða ertu að koma að GLUGGANUM?
 > Ég er hér. {+hitt_nokkvi} -> tal
 > Bless. {+hitt_nokkvi} -> .
+:byrja [motor]
+Ég fer sjálfur niður klukkan átta. Þú skalt ekki reyna að snúa þessu Á MEÐAN.
+> Ég er hér. -> tal
+> Bless. -> .
 :byrja [allt]
 Ég þarf að ná í afa áður en hann heyrir endurtekninguna.
 > Ég er hér. -> tal
@@ -997,9 +1050,9 @@ Gott. Ég er með tvo hérna sem sögðu bara já.
 @jon
 :byrja [!hitt_jon,kallad_jon]
 Ég er fastur í þessari gömlu vélbrynju. Annar fóturinn er í lás og ég kemst ekki úr henni hjálparlaust. Viltu ganga með mér til Binna smiðs í Kringlunni? Ég get haltrað þangað með þér.
-
 > Ég geng með þér. {+hitt_jon,H07=10,fylgd:jon,kort:kringlan} -> smidur
 > Ég má ekki vera að því. {+hitt_jon} -> .
+
 :byrja [!hitt_jon]
 Haltu í stefnið á mér þarna. Á hjálminum, já. Nú leggjum við að.
 > Þarftu hönd? {+hitt_jon} -> tal
@@ -1142,6 +1195,7 @@ Kálfur kemur með mat. Nú er ég hætt klukkan ellefu.
 > Bless. -> .
 :tal
 Ég get slökkt á rullunni í smástund.
+> Stóllinn er kominn af þakinu. [thak,H11=100,hlutur:stoll,kl:4-17] {-hlutur:stoll,+hlutur:tau*6} -> lin
 > Til hvers eru krukkurnar? -> tal1
 > Stendur HG á þessum miða? -> tal2
 > Hvar var sjúkrafluginu ætlað að lenda? -> tal3
@@ -1150,6 +1204,9 @@ Kálfur kemur með mat. Nú er ég hætt klukkan ellefu.
 > Nú er ellefu. [byrjud,matur,kl:11-12] {-vakt,-byrjud,+thvottur} -> kvitt
 > Má ég fá plötuna úr Báru? [H04=10,kl:10-13,!hlutur:plata] {+hlutur:plata} -> bara
 > Straujárn í staðinn fyrir plötuna? [H04=10,hlutur:straujarn,!hlutur:plata] {-hlutur:straujarn,+hlutur:plata} -> bara
+> Sían hefur gengið í nótt. [H11=20,kl:9-10,!stoll] {+stoll,+hlutur:stoll} -> stoll
+> Hér er stóllinn úr þvottahúsinu. [H11=50,hlutur:stoll,kom_skuggahverfi,kl:4-17] {-hlutur:stoll,+hlutur:tau*6,H11=100,reynsla+120} -> lin
+> Ég náði því ekki fyrir fimm. [H11=50,hlutur:stoll,kom_skuggahverfi] {-hlutur:stoll,H11=100,reynsla+90} -> seint
 > Bless. -> .
 :pottur
 Hrærðu með vinstri. Lokaðu með hægri áður en gufan nær upp í ermina.
@@ -1159,6 +1216,15 @@ Hrærðu með vinstri. Lokaðu með hægri áður en gufan nær upp í ermina.
 > Bless. -> .
 :bara
 Hún vill að þú snúir þér undan á meðan. HÚN ÆTLAR AÐ GERA ÞETTA SJÁLF.
+> Bless. -> .
+:stoll
+Ég slæ út síunni héðan. Þau hífa hann upp úr djúpa endanum. Ég þarf hann fyrir fimm á morgun.
+> Bless. -> .
+:lin
+ÞAÐ ER NÝTT LÍN HANDA ÞÉR. Æ, það var slökkt.
+> Bless. -> .
+:seint
+Við bárum hann í laki. Hann bað okkur að fara aftur.
 > Bless. -> .
 :tal1
 Ég klippi nöfnin úr áður en líkfötin fara í pottinn. Á haustin lesa þau í kirkjunni. Ég nota eina krukku undir ber.
@@ -1262,9 +1328,9 @@ Spurðu hana. Hún gengur aftur á bak frá Norræna húsinu. Eitthvað er þar 
 @eydis
 :byrja [!hitt_eydis,kallad_eydis]
 Í gær voru kindurnar þrettán en í morgun taldi ég fjórtán. Það er eitthvað í hópnum sem er ekki kind. Viltu sækja vettlinginn minn í Turnana í Háteigskirkju svo Týra, tíkin mín, nái lyktinni?
-
 > Ég sæki vettlinginn. {+hitt_eydis,H06=10,kort:hateigskirkja} -> .
 > Ég get það ekki núna. {+hitt_eydis} -> .
+
 :byrja [!hitt_eydis]
 Þrettán. Fjórtán. Þrettán ef þú færir þig.
 > Má ég hjálpa? {+hitt_eydis} -> tal
@@ -1440,6 +1506,7 @@ Nær. Þú þarft ekki að snerta hljóðnemann.
 > Ég las miðann í klefanum. [dauður:edda,tuda,A3=20] {A3=100,A4=20,kort:saga} -> dagur
 > 26. desember 2039. [A4=20,g03,g04] {A4=30,kort:thjodarbokhladan} -> endur
 > Hér er inngangurinn á disklingi. [A4=30,g05] {kr+450,+bid,A4=100,A5=10,A7=10,opna:plotur,reynsla+100} -> disk
+> Prufa frá Lilju Dís. [H12=30,hlutur:prufa] {-hlutur:prufa,H12=100,+vedur,reynsla+80,faerist:lilja:utvarpshusid} -> vedur
 > Fara yfir fréttina. [A7=10,kl:7-8,hlutur:samningur] -> frum
 > Lesum núna. [A7=20,kl:7-8] -> lengd
 > Ég vil senda aukafrétt frá safninu. [A7=100,!allt,!thogn,safn,A6=100,kl:7-8] -> auka
@@ -1454,6 +1521,9 @@ Komdu með innganginn hingað. Lárus les allt sem þú réttir honum klukkan fi
 > Bless. -> .
 :disk
 Þú færð fjögur hundruð og fimmtíu og aðgang að plötunum. Ég les við uppgjörið. Í lokin talar pabbi um fjórar sprengjur á leið út. Spurðu Möggu hvort þær hafi verið fjórar.
+> Bless. -> .
+:vedur
+Hún sleppir engu annesi. Hún má lesa veðrið klukkan sex ef hún talar með sinni eigin rödd.
 > Bless. -> .
 :frum
 Við verðum að vita hver geymir frumritið. Steina tekur við því fyrir vestan. Gunnar er í snyrtivörunum klukkan níu. Við tökum við því með tveimur nöfnum á bakinu.
@@ -1600,10 +1670,14 @@ Við getum haft þetta á undan andlátunum ef þú ert með nöfn.
 > Hver hlustar á framhaldssöguna? -> tal1
 > Er kaflinn um minkinn eftir þig? -> tal2
 > Hver sagði fyrst frá kafbátnum? -> tal3
+> Má ég fá tvö eintök handa leshringnum? [H08=30,!hefti] {+hefti,+hlutur:hefti*2} -> saga
 > Lestu innganginn núna. [A4=30,g05,kl:17-18] -> kvitt
 > Fara yfir fréttina. [A7=10,kl:17-18,hlutur:samningur] -> frum
 > Lesum núna. [A7=20,kl:17-18] -> lengd
 > Ég vil senda aukafrétt frá safninu. [A7=100,!allt,!thogn,safn,A6=100,kl:7-8] -> auka
+> Bless. -> .
+:saga
+Á síðu tólf er hérna, hvað heitir hann, dýrið. Það kemur ekki fyrir aftur. Segðu þeim það ef þeir verða órólegir.
 > Bless. -> .
 :kvitt
 „Til að gefa hugmynd um erilinn.“ Já. Hér stendur líka Elísabet Örnólfsdóttir. Telst kvittunin til efnis?
@@ -1705,9 +1779,9 @@ Konu í útvarpinu. Helst sem er að leita að bíl. Ég hef verið fjórtán b�
 @hulda
 :byrja [!hitt_hulda,kallad_hulda]
 Maðurinn minn er dáinn en situr enn í stól sem hangir yfir sviðinu í Þjóðleikhúsinu. Ég vil fá hann niður áður en þau nota stólinn á næstu æfingu. Viltu sækja sveifina í mjólkurbúið í Borgarleikhúsinu?
-
 > Ég sæki sveifina. {+hitt_hulda,H15=10,kort:borgarleikhusid} -> .
 > Það verður að bíða. {+hitt_hulda} -> .
+
 :byrja [!hitt_hulda]
 Nei, elskan, ekki enn. Það er heil ræða eftir áður en þú kemur inn.
 > Ég ætla bara að tala við þig. {+hitt_hulda} -> tal
@@ -1767,6 +1841,10 @@ Maðurinn minn. Láttu hnappana vera. Það er móðurperla í öllum fjórum.
 Heyrðirðu þetta? Klunk og svo svona fff. Það vantar eitthvað þarna á milli.
 > Hvað ertu að hlusta á? {+hitt_fjolnir} -> tal
 > Bless. {+hitt_fjolnir} -> .
+:byrja [jatning]
+Ég má halda á hurðunum ennþá. Það má bara ekki heyrast í mér.
+> Hvað ertu að hlusta á? -> tal
+> Bless. -> .
 :byrja [allt]
 Þögnin eftir síðasta orðið er tekin upp hérna innanhúss. Ég þekki ísskápinn.
 > Hvað ertu að hlusta á? -> tal
@@ -1781,6 +1859,7 @@ Ekki stíga á mölina. Ég er búinn að flokka hana.
 > Hvað verður um gömul þulapróf? -> tal2
 > Hvað heyrirðu á bandinu með Eddu? -> tal3
 > Hleyptu mér inn í mjólkurbúið. [H15=10,kl:18-19] {opna:mjolk} -> sveif
+> Þú ert í útvarpinu að ganga í sjóinn. [H12=0,kl:18-21] -> sjor
 > Bless. -> .
 :verd
 Ég gleymdi að gera svona klakk. Með þumlinum. Þá stoppar hún.
@@ -1788,6 +1867,10 @@ Ekki stíga á mölina. Ég er búinn að flokka hana.
 :sveif
 Taktu sveifina. Ég nota bælið undir kúnni. Það gerir ágætis snjó.
 > Bless. -> .
+:sjor
+Ég er bara að ná í hurð. Er þetta við Sólfarið? Þá kemur kallið eftir peningunum rétt upp úr sjö. Lilja er í Skuggahverfinu. Fylgdu snúrunni.
+> Komdu sjálfur. {H12=10,fylgd:fjolnir,kort:solfarid} -> .
+> Farðu heim. Ég tek upptökuna. {H12=10,+upptaka,kort:solfarid} -> .
 :tal1
 Bílhurð á nýjum bíl. Ég hef heyrt eina á bandi en þar stendur maður og segir volvo yfir öllu saman.
 > Annað. -> tal
@@ -1823,10 +1906,18 @@ Við ræðum þetta meðan hann ausar.
 > Af hverju ertu í tvennum buxum? -> tal1
 > Vissuð þið af mönnunum á strengnum? -> tal2
 > Sástu skotið frá kafbátnum? -> tal3
+> Vantar þig kafara? [H09=0] -> kafa
+> Taktu hnífinn. [H09=30,flak,hlutur:hnifur] {-hlutur:hnifur,H09=100,+birtaok,kveðja:nanna,+hlutur:hardfiskur*60,reynsla+100} -> skaft
 > Kvittarðu fyrir hálfu? [A7=10,!krokur,hlutur:samningur] -> helming
 > Bless. -> .
+:kafa
+Mig vantar einn hníf úr flakinu. Láttu Jóa tala. Nanna er undir Hörpu klukkan eitt. Hún kemur þér niður ef þú spyrð ekki hvað hún borgar Mola.
+> Ég fer niður. {H09=10,kort:harpa} -> .
 :vissi
 Við fundum þegar þeir kipptu í á móti. Það voru tveir stuttir og einn langur. Það gat ekki verið sjór.
+> Bless. -> .
+:skaft
+Ég ætla sjálf að segja Jóa frá bátnum. Tvö búnt, mánuður í hvoru. Sædís hét hún. Hvalaskoðun.
 > Bless. -> .
 :helming
 Við fylgjum frá höfninni. Þau leggja til hesta. Eitt pláss fyrir sjúkling, annað undir dót. Ég þarf við í bátinn.
@@ -1853,6 +1944,10 @@ Sex faðmar. Logn inn við land.
 Þú ert í slorinu. Það gerir mér ekkert. Það er verra fyrir slorið.
 > Má ég standa hér? {+hitt_joi} -> tal
 > Bless. {+hitt_joi} -> .
+:byrja [birtaok]
+Hún er búin að segja mér það. Leggðu hnífinn frá þér. Frá þér.
+> Má ég standa hér? -> tal
+> Bless. -> .
 :byrja [allt]
 Þær komu að norðan eins og ég sagði. Allar.
 > Má ég standa hér? -> tal
@@ -1866,6 +1961,10 @@ Lofaðu mér að ljúka við þennan.
 > Hvað get ég gert fyrir þig? -> tal1
 > Áttu bút af sæstrengnum? -> tal2
 > Sástu flugvélarnar? -> tal3
+> Birta sendir mig niður. [H09=10] -> nei
+> Bless. -> .
+:nei
+Ekki aftur. Við misstum sitt hvora höndina. Hvað á hún að fá mikið fyrir einn hníf? Ef þú ferð tekurðu spottann undan rúminu.
 > Bless. -> .
 :tal1
 Ég þarf að fá fest tölu á strenginn svo ég þurfi ekki að kalla á þessar tvær þegar ég fer úr buxunum. Bara aðra.
@@ -1884,6 +1983,14 @@ Nei. Ég á rúm. Ef það stendur eitthvað út undan því er þér velkomið 
 Má ég sjá á þér hendurnar? Ein, tvær, þrjár. Já. Ég er að telja puttana.
 > Má ég fá vigtun? {+hitt_magga} -> tal
 > Bless. {+hitt_magga} -> .
+:byrja [hring]
+Hann lét grafa í minn að innan. Í sinn að utan. Hann vildi geta lesið á hann í vinnunni.
+> Má ég fá vigtun? -> tal
+> Bless. -> .
+:byrja [sala]
+Hér er hægt að liggja á daginn og fá greitt fyrir að borða. Þau kalla það rannsókn.
+> Má ég fá vigtun? -> tal
+> Bless. -> .
 :byrja [allt]
 Ég fékk borgað fyrir fjóra á leið inn. Það er hægt að fletta því upp.
 > Má ég fá vigtun? -> tal
@@ -1894,6 +2001,7 @@ Má ég sjá á þér hendurnar? Ein, tvær, þrjár. Já. Ég er að telja putt
 > Bless. -> .
 :tal
 Leggðu þetta hægt frá þér.
+> Viltu kaupa hringinn? [langsodid,hlutur:hringur] {-hlutur:hringur,kr+270} -> gull
 > Dúddi getur tekið mynd á barminum. [A5=20,g06,g07,H04=100,hlutur:auga,kom_gigur] {+g08} -> mynd
 > Smíðum hlíf úr svuntunum. [A5=20,hlutur:blysvunta>=2,hlutur:regnkapa] {-hlutur:blysvunta,-hlutur:blysvunta,-hlutur:regnkapa,+hlutur:geislagalli,+galli} -> .
 > Hvað er til sölu? {versla} -> .
@@ -1902,6 +2010,12 @@ Leggðu þetta hægt frá þér.
 > Komu sprengjur í gegnum tollinn? -> tal3
 > Þorsteinn taldi fjóra út. [A5=10] {A5=20,kort:hofdi,kort:hi} -> tollur
 > Ég bar saman glæruna, kvittunina og lúguna. [A5=20,g06,g07,g08] -> mynd
+> Mig vantar óháð lóð, sagðirðu? [H10=0] {H10=10} -> lod
+> Leggjum lóðið á. [H10=10,hlutur:lod,kl:9-10] {H10=20} -> morgun
+> Flóðið er farið. [H10=20,hlutur:lod,kl:19-20] {H10=30} -> kvold
+> Lyftum undir gólfið. [H10=30,vasar,hlutur:jarnror] {H10=40} -> frakki
+> Látum lóðið liggja til miðnættis. [H10=30,vasar,kl:0-1] {H10=40} -> frakki
+> Sjáðu hvað hangir á vogarstönginni. [H10=40] -> val
 > Bless. -> .
 > Hvað varð um tómu kassana? {kort:sundahofn} -> u_kass
 :tollur
@@ -1920,6 +2034,30 @@ Tollfrjálst sýnishorn. Guðný í Efstaleiti getur lesið spólur úr stöðin
 :halda
 Þá verður verðið á flísunum víst óbreytt. Sýndu Guðnýju samt númerið. Hún á lesara.
 > Bless. -> .
+:lod
+Kílóið undir koddanum hjá Sollu. Hún er komin að voginni klukkan átta. Það þarf að vera hér klukkan níu.
+> Bless. -> .
+:morgun
+Níu hundruð og þrjátíu grömm. Komdu aftur klukkan sjö þegar ég er komin í yfirhöfnina.
+> Bless. -> .
+:kvold
+Eitt kíló. Þér getið farið inn í klefann á hádegi og lesið bókina í öðrum frakka frá vinstri. Ekki gá í minn.
+> Bless. -> .
+:frakki
+Ætlið þér að segja mér að ég hafi verið að selja frakkann minn með hverri einustu ýsu?
+> Hvað gerum við þá? -> val
+> Bless. -> .
+:val
+Ef Solla fær bókina tekur hún vogina. Ég vil helst að þér gleymið kvittununum í vösunum.
+> Smíða snaga úr rörinu. [hlutur:jarnror,hlutur:skrufur] {-hlutur:jarnror,-hlutur:skrufur,+snagi,H10=100,reynsla+90} -> snagi
+> Hinir eigendurnir fá frakkann með öllu í. {+sjo,H10=100,reynsla+90} -> vika
+> Bless. -> .
+:snagi
+Haldið lóðinu. Ég greiði yður fullt verð fyrir allan fisk. Líka á flóði.
+> Bless. -> .
+:vika
+Þá fá þau einn dag hvert. Ég tek miðvikudaginn. Ég á frí frá því að vera veik á miðvikudögum.
+> Bless. -> .
 :tal1
 Keypti hana af þeim sem keypti hana af þeim næsta á undan. Við vorum sjö á endanum og öll með kvittun.
 > Annað. -> tal
@@ -1932,6 +2070,9 @@ Keypti hana af þeim sem keypti hana af þeim næsta á undan. Við vorum sjö �
 Fjórir kassar árið tuttugu og fjögur. Ég þurfti að setja hanska á mig til að snerta pappírana.
 > Annað. -> tal
 > Bless. -> .
+:gull
+Hvar fékkstu... Nei. Tvö hundruð og sjötíu. Láttu mig nú hafa pokann utan af honum líka.
+> Bless. -> .
 :u_kass
 Þér getið spurt Fríðu í Sundahöfn. Hún tók einu sinni af mér geymslugjald fyrir bilið á milli tveggja kassa. Ég hafði lagt þar frá mér hanska.
 > Bless. -> .
@@ -1940,6 +2081,10 @@ Fjórir kassar árið tuttugu og fjögur. Ég þurfti að setja hanska á mig ti
 Til hamingju. Þú getur skilað því fyrir hádegi ef þú lætur alveg vera að fletta.
 > Hvað á ég að hafa keypt? {+hitt_oskar} -> tal
 > Bless. {+hitt_oskar} -> .
+:byrja [kojur]
+Vala tekur sömu leigu af bókum og mönnum. Ég lét þær standa upp á endann.
+> Hvað á ég að hafa keypt? -> tal
+> Bless. -> .
 :byrja [allt]
 Ég las með þeim í morgun. Ég var bara eftir á um eina línu í lokin.
 > Hvað á ég að hafa keypt? -> tal
@@ -1954,6 +2099,14 @@ Til hamingju aftur. Ég setti það undir fyrir þig.
 > Hvernig gengur að lesa í útvarpið? -> tal1
 > Hvað gerirðu við öll þessi úr? -> tal2
 > Áttu pappíra um sprengjuna? -> tal3
+> Okkur vantar lykil að bókbandinu. [H08=10,kl:11-14] {opna:band,+lykillb} -> bok
+> Varst þú í símanum? [H08=30] -> simi
+> Bless. -> .
+:bok
+Ég kem með. Til hamingju með arfinn, Kristján. Ef það eru utanaðkomandi orð þá les ég þau heima.
+> Bless. -> .
+:simi
+Ég ætlaði að segja ykkur að talan væri rétt. Það er þægilegra að vita hvað á að standa áður en maður les það.
 > Bless. -> .
 :tal1
 Ég er að æfa síðasta orðið í veðurspánni. Það breytist oftar en maður skyldi ætla.
@@ -1972,6 +2125,10 @@ Til hamingju aftur. Ég setti það undir fyrir þig.
 Hundrað og tíu fyrir að halda í vaðinn. Hí. Ég skal halda í hann fyrir níutíu.
 > Hvað sérðu þarna niðri? {+hitt_nanna} -> tal
 > Bless. {+hitt_nanna} -> .
+:byrja [nannaknif]
+Ég sef í vagni núna. Hann hreyfist alveg nóg.
+> Hvað sérðu þarna niðri? -> tal
+> Bless. -> .
 :byrja [allt]
 Enginn hefur beðið mig að kafa eftir kafbáti í allan dag.
 > Hvað sérðu þarna niðri? -> tal
@@ -1985,6 +2142,33 @@ Talaðu áður en ég set upp hettuna.
 > Til hvers viltu leysinn? -> tal1
 > Fær Moli hlut? -> tal2
 > Fannstu kafbátinn? -> tal3
+> Birta vill fá hnífinn sinn. [H09=10,kl:13-14] {H09=20,fylgd:nanna} -> kafa
+> Fjara á hádegi. [H09=20,kom_harpa,kl:12-13] -> moli
+> Miðnæturfjara. [H09=20,kom_harpa,kl:0-1] -> moli
+> Við erum við rimilinn. [H09=20,kofun] -> rimill
+> Pabbi þinn var í bátnum. Taktu hnífinn. [H09=30,hlutur:hnifur,flak] {-hlutur:hnifur,H09=100,+nannaknif,opna:kofun,kveðja:nanna,faerist:nanna:hlemmur,reynsla+100} -> pabbi
+> Bless. -> .
+:kafa
+Við förum undir hrúguna á fjöru. Tólf eða núll. Jói á spotta sem dugir í togara ef þú átt ekki leysi.
+> Bless. -> .
+:moli
+Hann sér ekkert beint aftur fyrir sig.
+> Gefa honum fisk. [hlutur:fiskur_hrar] {-hlutur:fiskur_hrar,+kofun} -> rimill
+> Fylgja honum í skjóli við sköfuna. {+kofun} -> rimill
+> Bless. -> .
+:rimill
+Festingin er hér. Togarinn nær í rimilinn ef þú lætur spottann hanga.
+> Binda við klóna. [hlutur:spotti] {H09=30,+hlutur:hnifur} -> rofi
+> Skera með glerleysinum. [hlutur:glerskeri] {H09=30,+hlutur:hnifur} -> rofi
+> Skera með leysibyssu. [hlutur:leysibyssa] {H09=30,+hlutur:hnifur} -> rofi
+> Bless. -> .
+:rofi
+Þetta er neyðarrofinn. Lestu það sem stendur á veggnum meðan ég held við.
+> Bless. -> .
+:pabbi
+Sædís, hvalaskoðun. Ég get lesið það núna. Pabbi var alltaf svo sjóveikur í litla bátnum.
+
+Taktu það sem þú vilt úr geymslunni. Ég fer upp á Hlemm.
 > Bless. -> .
 :tal1
 Til að skera gat á glerið. Hann er hinum megin við glerið. Ég er að vinna mig inn með matskeið.
@@ -2034,6 +2218,14 @@ Tollklukkan. Ég skrifaði tímann þegar blysið var enn á lofti. Það var ei
 Gætirðu látið hringla aðeins meira? Takk fyrir. Þá veit ég hvorum megin þú stendur.
 > Má ég koma upp? {+hitt_hrafnhildur} -> tal
 > Bless. {+hitt_hrafnhildur} -> .
+:byrja [thak]
+Mamma sá snjóinn. Ég hafði ekki tekið eftir honum sjálf.
+> Má ég koma upp? -> tal
+> Bless. -> .
+:byrja [gata]
+Hún hefur aldrei nefnt við mig að henni þætti gott að sjá undir bíla.
+> Má ég koma upp? -> tal
+> Bless. -> .
 :byrja [allt]
 Einn af tólf mundi rétt. Hann hefur fengið skóna sína.
 > Má ég koma upp? -> tal
@@ -2047,6 +2239,18 @@ Við geymum parið saman ef það skiptir þig máli.
 > Hvernig kemst fólk í sólina? -> tal1
 > Sér mamma þín ekkert? -> tal2
 > Voru þetta þrjár vélar? -> tal3
+> Ég er með lyklakippuna. [H11=0,hlutur:kippa] -> mamma
+> Dóri hleypti mér upp. [H11=0,dorileyfi] -> mamma
+> Förum með hana upp. [H11=40,thak] {+grid,+hlutur:sjonauki,H11=100,reynsla+120} -> upp
+> Bless. -> .
+:syn
+Þá þætti mér vænt um að þú segðir engum hvað hún sér vel af götunni.
+> Bless. -> .
+:mamma
+Ég vil að mamma sjái fjöllin aftur. Hún veit hvernig þau eru. Það þarf stól og eitthvað betra en bakið á Dóra. Talarðu við hana á sjöttu?
+> Ég skal tala við Unni. {H11=10} -> .
+:upp
+Ég sit hjá henni. Þú mátt hafa sjónaukann og ganga hér um á skónum. Við byrjum á Esjunni.
 > Bless. -> .
 :tal1
 Dóri setur það í belti. Svo skiptumst við á að tosa. Við höfum eiginlega meira upp úr fólki með skó en án.
@@ -2054,6 +2258,7 @@ Dóri setur það í belti. Svo skiptumst við á að tosa. Við höfum eiginleg
 > Bless. -> .
 :tal2
 Hún er alveg blind. Viltu gera svo vel að láta sem þú takir ekki eftir gleraugunum?
+> Hún las númerið á sólunum. [ser] -> syn
 > Annað. -> tal
 > Bless. -> .
 :tal3
@@ -2065,6 +2270,10 @@ Af tólf sem sáu þær hef ég fengið þrettán lýsingar. Einn fór vestur fy
 Ég er með munninn fullan af nöglum. Þú mátt alveg byrja.
 > Má ég sýna þér sólana? {+hitt_unnur} -> tal
 > Bless. {+hitt_unnur} -> .
+:byrja [gata]
+Ég var búin að gleyma hvað maður sér langt inn undir bíl.
+> Má ég sýna þér sólana? -> tal
+> Bless. -> .
 :byrja [allt]
 Hákon var skrifaður með ká í kladdanum. Ég leit eftir því í morgun.
 > Má ég sýna þér sólana? -> tal
@@ -2079,6 +2288,29 @@ Leggðu þá með hælana að mér.
 > Hvar lærðirðu að sóla? -> tal1
 > Áttu lykil að stiganum? -> tal2
 > Þekktirðu Hákon Geirsson? -> tal3
+> Hrafnhildur vill sýna þér fjöllin. [H11=10] {H11=20,+ser,kort:sundhollin} -> fjoll
+> Það er búið að festa stólinn. [H11=30] -> val
+> Við erum komin fram hjá Sigga. [H11=40,gata,kom_saebraut,kom_skuggahverfi] {opna:thvottahus,H11=50,kveðja:unnur,faerist:unnur:skuggahverfi} -> hus
+> Bless. -> .
+:lykill
+Ég vil komast niður. Lykillinn gengur að stiganum í þvottahúsinu. Þaðan er hægt að komast upp fyrir Sigga.
+> Bless. -> .
+:fjoll
+Númer fjörutíu og eitt. Sérðu? Þú mátt vera á skónum. Náðu í stólinn í Sundhöllinni. Irma kann á síuna. Klukkan níu. Svo talarðu við Dóra.
+> Bless. -> .
+:val
+Það stendur ÞAK öðru megin og GATA hinu megin. Hvaða bókstaf heldurðu að ég hafi verið að reyna að benda á?
+> ÞAK. Hrafnhildur bíður. {+thak,H11=40} -> thak
+> GATA. Ég geng með þér. {+gata,H11=40,fylgd:unnur,kort:skuggahverfi} -> nidur
+> Bless. -> .
+:thak
+Láttu hana þá setjast við hliðina á mér. Ég er búin að sjá nóg af henni að neðan.
+> Bless. -> .
+:nidur
+Hér er lykillinn. Ýttu mér eftir Sæbrautinni fram hjá Sigga. Ekki aka mér alveg upp við húsin.
+> Bless. -> .
+:hus
+Hér er stiginn. Ég get setið á neðsta þrepinu. Farðu með stólinn til Irmu.
 > Bless. -> .
 :tal1
 Í gömlu þvottahúsi í Skuggahverfinu. Fólk kom á inniskónum milli húsa. Þeir slitna alveg ótrúlega hratt á mölinni.
@@ -2086,6 +2318,7 @@ Leggðu þá með hælana að mér.
 > Bless. -> .
 :tal2
 Ég henti honum. Ég komst hvort eð er ekki upp.
+> Ég heyri í honum undir tungunni. [ser] -> lykill
 > Annað. -> tal
 > Bless. -> .
 :tal3
@@ -2111,9 +2344,13 @@ Blessað sé fólkið. Ég ætlaði rétt að fara að kalla.
 > Hvernig kemst Krókurinn fram hjá? -> tal2
 > Hvað stendur í Höfða? -> tal3
 > Jarðarberjasulta fyrir frið við Höfða. [hlutur:sulta] {-hlutur:sulta,opna:hofdi,+framhja} -> sulta
+> Unnur þarf að komast yfir. [gata,H11=40] {+framhja} -> amma
 > Bless. -> .
 :sulta
 Þú manst hvaða gluggi er minn? Ekki standa í honum, elskan.
+> Bless. -> .
+:amma
+Unnur mín! Nei sko. Ég sé að þú sérð mig. Ég fer inn.
 > Bless. -> .
 :tal1
 Helst eitthvað sem festist. Siggi á þakinu gengur ekki. Við erum tveir.
@@ -2132,6 +2369,10 @@ V og svo fjórir. Ég hélt að það væri verðið. Það hefur þá verið b�
 Hér talar Lilja. Heyrirðu í mér báðum megin eða bara hérna?
 > Má ég færa mig aðeins? {+hitt_lilja} -> tal
 > Bless. {+hitt_lilja} -> .
+:byrja [vedur]
+Nú heyrist í mér hjá mömmu á réttum tíma.
+> Má ég færa mig aðeins? -> tal
+> Bless. -> .
 :byrja [allt]
 Þetta var hann sjálfur. Elli getur ekki setið svona lengi á loftinu.
 > Má ég færa mig aðeins? -> tal
@@ -2145,6 +2386,29 @@ Ef ég hvísla fer minna í hinn hljóðnemann.
 > Hver fær rétta veðurspá? -> tal1
 > Áttu Ella á bandi? -> tal2
 > Var rödd Hákonar leikin? -> tal3
+> Ég get komið þér í þulapróf. [H12=10,kom_solfarid,kl:19-21] {H12=20,opna:sendir} -> prof
+> Ég fylgdi snúrunni frá Sólfarinu. [H12=10,kom_solfarid,kom_skuggahverfi,kl:19-20] {H12=20,opna:sendir} -> prof
+> Það gleymdist að slökkva aftast á listanum. [H12=20,listi] -> senda
+> Bless. -> .
+:prof
+Segðu aldrei aftur þetta með prófið án þess að standa svona nálægt. Lestu listann. Fjölnir fyrst, svo fjórir og mamma.
+> Bless. -> .
+:senda
+Hann seldi okkur prófin. Nú er hann sjálfur á gjalddaga. Hvað á ég að setja undir nálina?
+> Játninguna óklippta. Krókurinn borgar. {+jatning,H12=100,kr+400,kveðja:fjolnir,reynsla+80,útsending} -> jat
+> Skipaðu þeim að sleppa fjórmenningunum. Vertu Hrafnhildur. {H12=100,+fangar,kveðja:fjolnir,+hlutur:hljod,opna:fangar,reynsla+100,útsending} -> laus
+> Hér er spjald úr Umsjón. Ég fer með prufuna. [hlutur:umsjon] {-hlutur:umsjon,+hlutur:prufa,H12=30,kveðja:fjolnir} -> vin
+> Bless. -> .
+:jat
+Þeir sendu eftir vestinu hans strax. Það er víst í eigu hússins.
+> Bless. -> .
+:laus
+Gætuð þið verið svo væn að fylgja gestunum niður? Á skónum, já.
+
+Fjölnir bað mig að láta þig fá þetta. Hurð að lokast. Það kemur alltaf einhver að gá.
+> Bless. -> .
+:vin
+Hér talar Lilja Dís Rúnarsdóttir. Norðaustan þrír. Nei, taktu hina. Þar var ég ég alveg fram á firði.
 > Bless. -> .
 :tal1
 Mamma. Milli þeirra sem eru að biðja um skó og þeirra sem ætla í sjóinn. Hún hengir út klukkan hálfsjö.
@@ -2163,6 +2427,10 @@ Mamma. Milli þeirra sem eru að biðja um skó og þeirra sem ætla í sjóinn.
 Þú mátt ekki vefja þessu um úlnliðinn. Það verður eftir hjá mér það sem fer inn í hnútinn.
 > Heldurðu við? {+hitt_dori} -> tal
 > Bless. {+hitt_dori} -> .
+:byrja [motor]
+Nú hirðum við beint frá Sólfarinu. Það er óþarfi að standa lengur í dragsúginum.
+> Heldurðu við? -> tal
+> Bless. -> .
 :byrja [allt]
 Hún mamma sópaði alla leið út á stétt meðan hann var enn að tala í símann, hélt ég.
 > Heldurðu við? -> tal
@@ -2176,10 +2444,22 @@ Haltu þig utan við lykkjuna.
 > Hvað á að gera við skellinöðruna? -> tal1
 > Hvar sefurðu á daginn? -> tal2
 > Manstu eftir glampanum? -> tal3
-> Fylgdu mér til Hrafnhildar. [kl:6-7] {+dorileyfi,opna:turn} -> upp
+> Fylgdu mér til Hrafnhildar. [kl:6-7,H11=0] {+dorileyfi,opna:turn} -> upp
+> Hvað ber stólinn? [H11=20,hlutur:stoll] -> spil
 > Bless. -> .
 :upp
 Settu fótinn í þetta. Æi, litla táin. Við blásum á hana uppi.
+> Bless. -> .
+:spil
+Mótorinn undir snúningsgólfinu. Nökkvi á lykil, annars fer hann að spila klukkan ellefu. Eða hjólið af nöðrunni og tvær trissur úr Turnunum.
+> Settu mótorinn á. [hlutur:motor] {-hlutur:motor,+motor,H11=30} -> vatn
+> Smíðum handspil. [hlutur:hjol,hlutur:trissa>=2] {-hlutur:hjol,-hlutur:trissa,-hlutur:trissa,+spil,H11=30} -> hond
+> Bless. -> .
+:vatn
+Þá er vatnslyftan hjá Nökkva stopp. Nú nær vírinn alla leið út að Sólfarinu. Spurðu Unni hvort hún vilji upp.
+> Bless. -> .
+:hond
+Fyrst Unnur. Svo stóllinn. Við þurfum að spyrja hana í hvaða átt.
 > Bless. -> .
 :tal1
 Ég væri feginn að fá að vita það. Ég hef verið með hana hangandi hérna síðan það var dimmt á kvöldin.
@@ -2290,6 +2570,10 @@ Síminn hefur ekki hringt síðan stelpan flutti. Stundum set ég á upptöku. H
 Það er rétt nóg eftir handa einum. Hvað langar þig að það sé?
 > Má ég gægjast í pottinn? {+hitt_solvi} -> tal
 > Bless. {+hitt_solvi} -> .
+:byrja [jatad]
+Ég tók nesti með mér. Ég er með nafnið mitt utan á því og innan í líka.
+> Má ég gægjast í pottinn? -> tal
+> Bless. -> .
 :byrja [allt]
 Þau sögðu klukkan hvað þetta var. Þá var mamma nýbúin að sækja mig.
 > Má ég gægjast í pottinn? -> tal
@@ -2300,10 +2584,43 @@ Síminn hefur ekki hringt síðan stelpan flutti. Stundum set ég á upptöku. H
 > Bless. -> .
 :tal
 Láttu ausuna fljóta.
+> Sagin vinnur á lásnum. [H14=20,hlutur:sog] {opna:kista} -> .
+> Prófum járnið á kistuna. [H14=20,hlutur:jarnror] {opna:kista} -> .
 > Hvað er til sölu? {versla} -> .
 > Eldarðu í brúðkaupum? -> tal1
 > Hvað er á þessum lista? -> tal2
 > Manstu eftir eldinum? -> tal3
+> Hvað á að gefa brúðhjónunum? [H14=0] -> bok
+> Það fækkar um einn á vaktinni. [H14=10,stilabok] {H14=20,kort:landspitali} -> sag
+> Ég opnaði kistuna. [H14=20,poki,hlutur:hringur] {H14=30,kort:gigur} -> kind
+> Hér er síðasta blaðið. [H14=30,uppskrift] -> hestur
+> Ég á inni heitan mat. [hring,!maltid] {+maltid,+hlutur:kjotsupa} -> .
+> Bless. -> .
+:bok
+Uppskriftir sexmenninganna af Loftleiðum. Ég hélt það væri bara ein síða. Það hafa að minnsta kosti tveir verið skrifandi. Gáðu undir pottinn hjá þeim.
+> Ég leita að henni. {H14=10,kort:loftleidir} -> .
+:sag
+Vetrarkjöt. Það vantar alveg hvað það á að sjóða lengi. Gáðu í kistuna. Beinasög af Landspítalanum ætti að vinna á lásnum. Annars mjótt járn.
+> Bless. -> .
+:kind
+Kind í jakka með hring á rennilásnum. Hann hefur farið út á völl að sækja þau. Það var vegvaltari á barminum. Hann var með lyklana að honum.
+> Bless. -> .
+:hestur
+Hestur. Hann hefur þá vitað hvað hann hét. Má ég fá blaðið?
+> Já, og hringinn. {-hlutur:hringur,+hring,H14=100,reynsla+110} -> magga
+> Blaðið. Ég held hringnum. {+langsodid,H14=100,reynsla+90} -> lengi
+> Hér er kjöt. Af manni. [perk:mannat,hlutur:mannakjot] {-hlutur:mannakjot,+jatad,H14=100,reynsla+70} -> rofur
+> Bless. -> .
+:magga
+Ég fer með hringinn til Möggu. Hún er enn með sinn. Það verður þá nafnið hans utan á bókinni. Þú færð að borða hjá mér í garðinum.
+> Bless. -> .
+:lengi
+Taktu uppskriftina að langsoðnu með þér. Hann kostar tvö hundruð og sjötíu í Portinu, hringurinn. Það er hægt að sjóða lengi fyrir það.
+> Bless. -> .
+:rofur
+Hvað er að þér?
+
+Réttu mér nú samt rófuna sem valt þarna undir. Ég á eftir að skera hana.
 > Bless. -> .
 :tal1
 Ég er búinn að lofa einu. Það vantar bara samþykki annars aðilans og dálítið af rjóma.
@@ -2431,7 +2748,12 @@ Sláðu einu sinni í handriðið. Já. Ég heyri þetta þá enn.
 Hérna megin. Þú færð olíu á þig hinum megin.
 > Hvað er stöðin gömul? -> ar
 > Hver sækir leirinn? -> leir
+> Af hverju er jörðin enn brún? [B3=100] -> u_brun
 > Er þetta vélaolía? -> ol
+> Hvað sprakk við árnar? [B1=0] {B1=10,kort:holan} -> pott
+> Átta heil. Það stendur LEIGT. [B1=10,u_lok,hlutur:u_kalk] {-hlutur:u_kalk,B1=20} -> lok
+> Get ég séð tímann? [B1=20] -> rit
+> Ellefu mínútur á milli. [B1=20,u_rit] {B1=100,B2=10,reynsla+70,kort:sundahofn} -> timi
 > Bless. -> .
 :ar
 Frá tuttugu og eitt. Nítján hundruð. Ég man eftir hundrað ára afmælinu. Það var gefið rafmagn.
@@ -2450,6 +2772,34 @@ Síðast kom lítil stelpa með þriggja pela brúsa. Átti að þétta með þe
 :ol
 Lýsi. Ég hef verið að gefa mig út fyrir að eiga smurolíu. Það kemur fólk með fisk í skiptum.
 > Bless. -> .
+:u_brun
+Olían fór úr þrónni þegar sprakk í geymslunni. Það logaði í mölinni. Stingdu hælnum niður og sjáðu hvað kemur upp. Áin slapp af því að það hallaði frá henni.
+> En græni liturinn? -> u_graen
+> Bless. -> .
+:u_graen
+Þörungar. Ég fékk konu úr Grasagarðinum til að skoða þá. Hún tók sýni í sultuglas. Svo kom hún aftur með krukku af sultu og bað mig að hjálpa sér að finna gleraugun.
+> Bless. -> .
+:pott
+Hjá okkur var alltaf sagt að lokið hefði komið af vellinum. Gáðu hvað það eru mörg eyru á því. Taktu kalkið í stiganum og lestu á skiltið við pollinn.
+> Hvernig þekki ég eyrun? -> eyru
+> Ég þarf að fara. -> .
+:eyru
+Það er gat fyrir krók í hverju. Ég átti einu sinni átta svoleiðis. Nú á ég þrjá og fimm krakka með rólur.
+> Bless. -> .
+:lok
+Hér sérðu á kalkinu hvar logsuðan fer yfir þristinn. Hefði einhver tekið að sér að leigja sprengju?
+> Hvenær kom höggið? -> rit
+> Ég þarf að fara. -> .
+:rit
+Lestu rúlluna í tölvunni hérna. Ég tók afrit áður en við þurftum að nota pappírinn.
+> Bless. -> .
+:timi
+Einmitt. Á ellefu mínútum komst systir mín úr skúrnum upp að vegi á sokkunum. Fríða á vöruhótelinu tók við skónum.
+> Voru skórnir eftir í skúrnum? -> skor
+> Ég þarf að fara. -> .
+:skor
+Hún hafði farið úr í bílnum. Maðurinn með bílinn skilaði öllu á hótelið. Líka vatninu úr slöngunni, eftir því sem Fríða segir.
+> Bless. -> .
 @frida
 :byrja [!hitt_frida]
 Ertu að vitja um reiðhjól? Sýndu mér þá buxurnar að neðan.
@@ -2465,6 +2815,11 @@ Ertu að vitja um reiðhjól? Sýndu mér þá buxurnar að neðan.
 > Af hverju buxurnar? -> hjol
 > Hvað kostar nóttin? -> gjald
 > Hver sefur í bláa gámnum? -> gamar
+> Valdi segir að þú hafir tekið við skópari. [B2=10] {B2=20} -> sko
+> Hér er afhendingarbókin. [B2=20,hlutur:u_bok,u_leiga] {-hlutur:u_bok,B2=30} -> bok
+> Bílarnir komu tómir á vigtina. [B2=30,u_vigt] {B2=100,B3=10,kort:vatnsendi,reynsla+90} -> svar
+> Hvað varð um hleðslurnar fjórar? [B2=100] -> u_fjorar
+> Hvar er tjónaskýrslan? [B2=100] -> tj
 > Bless. -> .
 :hjol
 Keðjan skilur eftir sig hálft tannhjól á hægri skálm. Svo ber ég saman.
@@ -2483,6 +2838,30 @@ Fyrir bíl? Framsætið. Þú hefur aftur í fram að hádegi.
 :leynd
 Hann fór inn í buxum á þriðjudag. Ég er að reyna að færa hann yfir á mánaðargjald áður en þær fara á uppboð.
 > Bless. -> .
+:sko
+Já, eftir brunann á V3. Ætlar hann loksins að sækja? Þá þarf ég afhendingarbókina hjá mér. Og disklinginn með leigunni úr skápnum hér frammi.
+> Hvað var V3? -> silo
+> Ég þarf að fara. -> .
+:silo
+Síló. Það fylgdi ríkinu niður í jörð. Lóðin ofan á var leigð sérstaklega. Ég man eftir að borga snjómokstur af hvoru tveggja.
+> Bless. -> .
+:bok
+Tvö ár af gangasprengiefni. Hér er kvittað fyrir síðasta bílnum. En hvar sérðu að það hafi verið tekið úr honum?
+> Á bakinu? -> bak
+> Ég þarf að fara. -> .
+:bak
+Það er kvittað fyrir bílnum þar líka. Þeir voru tveir að keyra. Lestu næturpóstinn á skjánum við vigtina.
+> Bless. -> .
+:svar
+Og þremur árum seinna er ég enn að rukka fyrir að geyma efnið. Má ég sjá? Þrjátíu og átta. Það þarf stærra eyðublað.
+> Hver tilkynnti um tjónið? -> tj
+> Ég þarf að fara. -> .
+:u_fjorar
+Þrjár út. Þar á meðal sú úr sílóinu við árnar. Hér er meira að segja sundurliðað hvað kostaði að sópa á eftir henni. V4 er hvergi á mínum reikningum. Spurðu Möggu um hana.
+> Bless. -> .
+:tj
+Hjá Ólöfu á Vatnsenda. Þaðan barst okkur skeyti um að færa bílana frá. Annar þeirra var þá á Akranesi.
+> Bless. -> .
 @olof
 :byrja [!hitt_olof]
 Hér er útvarpað á sunnudögum. Í dag máttu tala alveg upp við þetta.
@@ -2497,6 +2876,10 @@ Hér er útvarpað á sunnudögum. Í dag máttu tala alveg upp við þetta.
 > Hvað varð um möstrin? -> mast
 > Hvað heyrirðu í roki? -> rok
 > Hver á hljóðnemann? -> br
+> Fríða sendi mig vegna V3. [B3=10] {B3=20} -> tjon
+> „Slángan nær ekki.“ [B3=20,u_skeyti] {B3=30,kort:eidistorg,kort:seltjarnarneskirkja} -> stad
+> Hvar voru ljósin talin? [B3=30] -> tel
+> Hvers vegna er autt við núll? [B3=30,u_tal,u_byrgi] {B3=100,B4=10,kort:grotta,reynsla+90} -> nul
 > Bless. -> .
 :mast
 Það var tekið úr þeim smátt og smátt til að hengja á þvott. Það hvarf heil lengd á einum þurrkdegi.
@@ -2515,6 +2898,27 @@ Bróðir minn. Ég lét hann halda að hann næði til Grænlands.
 :svar
 Ég svaraði honum sjálf. Við áttum danskan föður. Ég náði honum alveg þegar ég var kvefuð.
 > Bless. -> .
+:tjon
+Finndu skeytið á disklingnum hérna. Ef stendur slángan þá er það frá honum Óla. Það var búið að taka af honum þrjár stílabækur fyrir þetta á.
+> Var Óli í skúrnum? -> oli
+> Ég þarf að fara. -> .
+:oli
+Hann var að kynda. Hann fór síðastur út, með olíu upp undir hendur. Hann komst vestur á Nes í mjólkurbíl.
+> Bless. -> .
+:stad
+Þá veistu það. Eldur ofan á fullri sprengiefnageymslu. Sjáðu nú hvað stendur fyrir neðan.
+> Fjörutíu ljós? -> tel
+> Ég þarf að fara. -> .
+:tel
+Lestu talninguna á Eiðistorgi og töfluna í tölvunni í byrginu á Valhúsahæð. Við fengum að vita af hverjum fyrir sig. Nema einum.
+> Bless. -> .
+:nul
+Ég beið eftir nafni. Nú er ég hætt að bíða. Farðu með þetta til Más í Gróttu. Það er fært út frá sex til tólf, kvölds og morgna.
+> Hvað á ég að segja? -> ord
+> Ég þarf að fara. -> .
+:ord
+Að það megi slökkva hjá Óla. Hann komst heim. Hann dó heima. Það var nú það sem við vorum að reyna að koma til skila.
+> Bless. -> .
 @mar
 :byrja [!hitt_mar]
 Stígðu á skífurnar ef þú vilt. Það er miklu verra að fá sand á þær en skó.
@@ -2530,6 +2934,11 @@ Hérna. Milli fingranna sérðu niður.
 > Hvar sefurðu? -> s
 > Hver kveikir í þessum gluggum? -> u_ljos
 > Hvað syndir þarna á undan mér? -> l
+> Það má slökkva hjá Óla. [B4=10] {B4=20} -> o
+> Núll er þvottahúsið. [B4=20,hlutur:u_spjald,u_vakt] {B4=30} -> n
+> Hver sat yfir þeim? [B4=30] {B4=100,B5=10,kort:langa,reynsla+110} -> v
+> Hvernig er rúmið? [u_heim] -> heim
+> Hvernig er að vera vitavörður? [u_viti] -> uti
 > Bless. -> .
 :f
 Ein hæð. Fyrst settu þeir ljósin í röð eftir stafrófinu. Fólk vildi frekar fá að vera hjá nágrönnunum.
@@ -2555,6 +2964,29 @@ Korkur með peru í. Þú ýtir sjónum á undan þér. Ef þú stendur lengi al
 :u_aftur
 Fyrsta kvöldið sem ég sleppti því kom fólk vaðandi út á mitt eiði að vita hvort eitthvað hefði komið fyrir mig. Ég var bara að lesa.
 > Bless. -> .
+:o
+Þetta er nú meira ferðalagið með ein skilaboð. Þá vantar mig bara svar við þessu sem er á floti. Náðu í spjaldið undir stiganum. Lestu vaktbókina líka.
+> Erfið nótt? -> nott
+> Ég þarf að fara. -> .
+:nott
+Mikið að gera um fjöruna. Ég þarf að þvo af fjörutíu gluggum. Áður komu konurnar á laugardögum og gerðu hver hjá sér.
+> Bless. -> .
+:n
+Hjá þvottahúsinu. Þar var herbergi með bala og stól. Börnin voru böðuð áður en þau fóru heim.
+> Og ef enginn kom? -> ef
+> Ég þarf að fara. -> .
+:ef
+Þá var skipt um vatn og reynt að fá þau til að segja meira en mamma. Ein sagði Binna. Það var nafn á dúkku.
+> Bless. -> .
+:v
+Ég. Halla systir mín ætlaði að senda einhvern klukkan sex. Farðu með spjaldið til hennar á Ganginn. Segðu bara sex. Hún veit hvort það var um morgun eða kvöld.
+> Bless. -> .
+:heim
+Ég datt út úr því. Ég ætlaði að skorða mig með löppunum í stiganum.
+> Bless. -> .
+:uti
+Ég fékk skeyti um að gæta að umferð báta. Ég er að venja mig á að horfa út á sjó.
+> Bless. -> .
 @halla
 :byrja [!hitt_halla]
 Það er enginn heima í næstu dyrum. Þú getur alveg bankað, hún heyrir hingað.
@@ -2569,6 +3001,11 @@ Haltu við hjólið fyrir mig.
 > Hjól inni? -> hj
 > Hvar kemst ég út? -> ut
 > Áttu systkini? -> ma
+> Már bað að skila sex. [B5=10,hlutur:u_spjald] {B5=20} -> sex
+> Þú hélst að hann væri vitavörður? [B5=20] -> enn
+> Hvað segir spjaldið þér? [B5=20] {B5=30} -> sp
+> Hvað með afleysinguna? [u_heim] -> eft
+> Er hann sáttur? [u_viti] -> lj
 > Bless. -> .
 :hj
 Það eru rúmlega þrjú hundruð metrar héðan með súpuna. Á meðan við gengum með hana hét hún hlaup.
@@ -2587,6 +3024,26 @@ Við erum tvö á skrá.
 :sys
 Við erum tvö. Það er ég sem er tvískráð. Ég þurfti að fá atkvæði fyrir stigapallinn.
 > Bless. -> .
+:sex
+Að morgni. Ég var farin í leitir að kvöldi. Hann hefur þá verið þarna alla nóttina.
+> Hann er þar enn. -> enn
+> Ég þarf að fara. -> .
+:enn
+Nei, góði guð. Ég hélt hann hefði tekið við vitanum. Það kemur reikningur fyrir ljósi á hverjum mánuði.
+> Bless. -> .
+:sp
+Núll. Þarna er nafnið mitt, undir hans. Ég átti að leysa hann af sjálf. Talaðu við Veru gjaldkera. Hún er með afritin.
+> Hver er Vera? -> ve
+> Ég þarf að fara. -> .
+:ve
+Sú litla sem hann fór með út í vita. Hún bar stólinn sinn með sér til baka. Þú sérð hann hjá henni.
+> Bless. -> .
+:eft
+Ég fer í kvöld. Við vorum að rífast um hvort ég ætti að fá næturtaxtann frá því í nóvember.
+> Bless. -> .
+:lj
+Hann bað um að fá stólinn. Vera situr nú á peningakassanum og verður að standa upp fyrir hverjum einasta fimmkalli.
+> Bless. -> .
 @vera
 :byrja [!hitt_vera]
 Ég þarf að sjá báðar hliðar á peningum. Líka götin ef það eru göt.
@@ -2601,6 +3058,12 @@ Ekki halla þér á arminn. Hann er bara límdur.
 > Er þetta barnastóll? -> st
 > Hvernig gengur innheimtan? -> pen
 > Hvað manstu langt aftur? -> min
+> Halla bað um afritin. [B5=30] {B5=40} -> af
+> Barnagæsla, ein nótt. [B5=40] -> tit
+> Vera Másdóttir. Þú? [B5=40,u_sjodur] {B5=50} -> barn
+> Hvaða kostir eru í boði? [B5=50,hlutur:u_spjald] -> lok
+> Er búið að gera upp? [u_heim] -> heim
+> Hvar var lokað fyrir hitann? [u_viti] -> uti
 > Bless. -> .
 :st
 Ég náði ekki upp á borðið þegar ég tók við. Svo voru sagaðar undan því lappirnar.
@@ -2619,6 +3082,30 @@ Yst hjá þeim sem skulda mest. Það er hægt að standa á Bústaðaveginum og
 :mam
 Hún var með vasaljós á milli hnjánna undir pilsinu að stoppa í sokk á mér. Ég hef aldrei sagt Má frá því. Hann heldur að ég muni fyrst eftir honum.
 > Bless. -> .
+:af
+Þau eru í tölvunni á ganginum. Lestu síðustu greiðsluna upphátt fyrir mig á eftir. Ekki hlaupa yfir starfsheitið.
+> Bless. -> .
+:tit
+Ein nótt í þrjátíu og átta ár. Gáðu nú aftur á skjáinn hvort það standi fullt nafn barnsins.
+> Bless. -> .
+:barn
+Ég mátti velja mér föðurnafn. Hann frétti það þegar hann áritaði fyrsta launaseðilinn. Ég hef látið hann fá borgað fyrir að passa mig síðan.
+> Af hverju? -> afhv
+> Ég þarf að fara. -> .
+:afhv
+Hann kemur ekki heim fyrr en einhver leysir hann af. Vitavörður fær helgarfrí. En þá verð ég að taka af hitanum til að borga almennileg laun.
+> Bless. -> .
+:lok
+Halla tekur næstu vakt eða ég færi hann yfir á vitann. Þú mátt velja hvort erindið þú rekur á þessu spjaldi.
+> Halla leysir af. Sæktu Má. {-hlutur:u_spjald,+u_heim,B5=100,faerist:mar:langa,reynsla+180} -> heim
+> Skráðu vitavörð á spjaldið. {-hlutur:u_spjald,+u_viti,B5=100,reynsla+180,kr+80} -> uti
+> Ég þarf að fara. -> .
+:heim
+Já. Hann á inni frí til níræðis. Hann spurði hvort hann mætti taka það í tvennu.
+> Bless. -> .
+:uti
+Hjá mér. Mér þykir gott að hafa svalt á meðan ég tel. Ég er með launin þín fyrir sendiferðina í vettlingnum.
+> Bless. -> .
 @loa
 :byrja [!hitt_loa]
 Láttu mig sjá ilina. Nú, þú ert með þína eigin skó.
@@ -2634,6 +3121,10 @@ Láttu mig sjá ilina. Nú, þú ert með þína eigin skó.
 > Hver kaupir á jarðhæð? -> n0a
 > Hvað ertu að sauma? -> n1a
 > Hvar er Bogi? -> n2a
+> Viltu senda svar? [H20=0] {H20=10,+hlutur:u_skor,kort:laugardalsvollur} -> n3a
+> Hann biður þig að koma sjálfa. [H20=20,hlutur:u_reim] {-hlutur:u_reim,H20=30} -> n4a
+> Hver fer til hvers? [H20=30] -> n5a
+> Hvernig fór? [H20=100] -> n6a
 > Bless. -> .
 :n0a
 Þau á annarri. Ég bind í skóreim og þau draga upp.
@@ -2652,6 +3143,28 @@ Vasa innan í skó. Fyrir það sem ekki má týnast.
 :n2a
 Í Stúkunni. Hann var hér í láni einn vetur. Það var til að hjálpa okkur með ofnana.
 > Bless. -> .
+:n3a
+Farðu með vinstri skóinn til hans. Spyrðu hvort hann vilji enn þann hægri.
+> Hvað skrifaðirðu? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Já. Það tók mig viku að koma því fyrir. Ég hafði ýmislegt að segja á undan.
+> Bless. -> .
+:n4a
+Er þetta reimin hans? Hann reimaði alltaf yfir um ökklann. Hann er þá búinn að reyna að troða sér í hann.
+> Er hann of lítill? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Þetta er minn skór. Ég var að bjóða honum að koma hingað og hátta mig.
+> Bless. -> .
+:n5a
+Hann getur sofið hjá mér ef ég fæ hann af vellinum. Annars fer ég með hitt skóparið og sel þar.
+> Bjóddu honum heim. {H20=100,+u_bogi,faerist:bogi:langa,reynsla+80} -> n6a
+> Farðu í Stúkuna. {H20=100,+u_loa,faerist:loa:laugardalsvollur,reynsla+80} -> n6a
+> Ég þarf að fara. -> .
+:n6a
+Hann fór úr báðum við dyrnar. Ég þekkti hann varla. Ég hélt hann væri miklu hærri.
+> Bless. -> .
 @geiri
 :byrja [!hitt_geiri]
 Það má tala við mig. Ég heyri meira að segja ef þú talar illa um mig.
@@ -2666,6 +3179,11 @@ Geiri. Þetta græna er ég líka.
 > Til hvers er græna ólin? -> n0a
 > Hvað er að heyra? -> n1a
 > Hvernig fékkstu brynjuna? -> n2a
+> Hver á næsta bað? [H21=0] {H21=10,kort:mjodd} -> n3a
+> Tveir í bað. [H21=10,hlutur:u_bad] {H21=20} -> n4a
+> Gerum upp. [H21=20,hlutur:u_bad] -> n5a
+> Hvernig var? [u_dis] -> n6a
+> Hvað fékk Dís? [H21=100,!u_dis] -> n7a
 > Bless. -> .
 :n0a
 Til að draga mig upp úr baðinu. Ég sekk niður í milliloftið ef það er mikið í því.
@@ -2684,6 +3202,31 @@ Fís. Fís. Svo kemur stundum eitt lágt dís.
 :n2a
 Hún fylgdi píanóinu hérna frammi. Það er hægt að fá nótur með ef þú tekur hvort tveggja.
 > Bless. -> .
+:n3a
+Dís. Hún vill í útilaug. Sæktu baðmiðann í Mjódd. Hann gildir fyrir tvo.
+> Getur hún farið? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Ef hún fær far. Ég kemst með hana að útidyrunum en þá taka við sjö tröppur sem eru farnar.
+> Bless. -> .
+:n4a
+Ég get selt miðann fyrir áttatíu. Eða fengið menn með börur á hundrað og sextíu. Ég á fyrir handklæði.
+> Hvað vill hún? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Að ég fari með. Hún er aldrei búin að sjá mig í sundskýlu.
+> Bless. -> .
+:n5a
+Þeir taka bara peninga. Ég bauðst til að bera þá næst.
+> Ég borga farið fyrir ykkur bæði. [kr>=160] {kr-160,-hlutur:u_bad,H21=100,+u_dis,reynsla+130} -> n6a
+> Seldu miðann. {-hlutur:u_bad,kr+80,H21=100,reynsla+40} -> n7a
+> Ég þarf að fara. -> .
+:n6a
+Hún hló svo mikið að það varð að koma með kút. Ég hafði gleymt að fara úr sokkunum.
+> Bless. -> .
+:n7a
+Ég tók frá fyrir handklæðinu. Hún bað um að fá að velja litinn.
+> Bless. -> .
 @einar
 :byrja [!hitt_einar]
 Ekki fletta neinu hérna. Hann kemur á hlaupum og vill láta lesa fyrir sig.
@@ -2698,6 +3241,9 @@ Hann liggur á forsíðunni.
 > Hvað les hann? -> n0a
 > Má hafa hund hér? -> n1a
 > Bítur hann? -> n2a
+> Hvað vantar í spjaldskrána? [H22=0] {H22=10,kort:gerduberg} -> n3a
+> Æ á undan Ö. [H22=10,u_ae,hlutur:u_ae] {-hlutur:u_ae,H22=20} -> n4a
+> Skráðu hann á fornafnið. [H22=20] {H22=100,kr+45,reynsla+50} -> n5a
 > Bless. -> .
 :n0a
 Mest matreiðslubækur. Hann fer með trýnið eftir línunum.
@@ -2716,6 +3262,23 @@ Bækur eru leyfðar. Hann er í bandi.
 :n2a
 Bara í kiljur. Hann ræður ekki við harðspjöld.
 > Bless. -> .
+:n3a
+Gáðu í tölvuna í Gerðubergi. Fer Ægir á undan Öglu eða á eftir? Taktu spjaldið hans með úr skúffunni þar.
+> Hvaða Agla? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Það er tíkin á þriðju. Þau mega ekki lenda saman í skúffu.
+> Bless. -> .
+:n4a
+Þá verð ég að snúa við skúffunni. Hann er skráður á Hundsson.
+> Hvað heitir pabbi hans? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Hann heitir líka Ægir. Bölvað að hafa farið að halda þessu í ættinni.
+> Bless. -> .
+:n5a
+Já. Þá get ég haft Ævi Jóns Sigurðssonar á milli þeirra. Hún er í fimm bindum.
+> Bless. -> .
 @bogi
 :byrja [!hitt_bogi]
 Það er laust á milli mín og frúarinnar. Hún verður að vísu vör við það ef þú sest.
@@ -2731,6 +3294,10 @@ Sama verð þótt þú standir.
 > Af hverju snúa sætin öfugt? -> n0a
 > Hver er frúin? -> n1a
 > Kanntu á ofna? -> n2a
+> Lóa sendir vinstri skóinn. [H20=10,hlutur:u_skor] -> n3a
+> Hver var spurningin? [H20=20] -> n4a
+> Ertu fluttur? [u_bogi] -> n5a
+> Hvernig líður Lóu? [u_loa] -> n6a
 > Bless. -> .
 :n0a
 Þú sérð inn í eldhús hjá þrjátíu manns. Hvað viltu sjá á vellinum?
@@ -2749,6 +3316,26 @@ Mamma. Ég seldi henni sætið á meðan ég var í burtu.
 :n2a
 Ég kann að tappa af þeim. Svo þarf maður að sitja hjá meðan rennur á. Það getur verið ágætt.
 > Bless. -> .
+:n3a
+Lof mér að setjast. Þetta er nefnilega svar við svolitlu sem ég spurði hana að fyrir löngu.
+> Lestu það bara. {H20=20,-hlutur:u_skor,+hlutur:u_reim} -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Já. Það stendur já. Skilaðu henni reiminni og biddu hana að koma sjálfa. Ég þarf að fá að sjá hvernig hún gerir þetta.
+> Bless. -> .
+:n4a
+Hvort ég mætti fara úr hjá henni. Ég var búinn að vera þar í fjóra mánuði á stígvélunum.
+> Varstu að biðja hennar? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Ég var með hring í vasanum og allt. Hann fór í gegnum fóðrið. Ég er með hann hérna niðri í faldinum.
+> Bless. -> .
+:n5a
+Já. Ég er búinn að selja hjónarúmið sem stæði.
+> Bless. -> .
+:n6a
+Ég sé hana ekki fyrir mömmu. En ég finn að hún heldur í höndina á mér.
+> Bless. -> .
 @diana
 :byrja [!hitt_diana]
 Bak við línuna. Það er aukaspyrna.
@@ -2763,6 +3350,10 @@ Hvar varstu þegar ég flautaði?
 > Hvað tákna baunirnar? -> n0a
 > Ertu með réttindi? -> n1a
 > Hvar er línuvörðurinn? -> n2a
+> Hvar eru gestirnir? [H23=0] {H23=10,kort:mjodd} -> n3a
+> Þeir spila í Mjódd. [H23=10,u_leik,hlutur:u_flaut] {-hlutur:u_flaut,H23=20} -> n4a
+> Hvað með fjölda leikmanna? [H23=20] -> n4a
+> Hvernig dæmirðu? [H23=30] {H23=100,kr+60,reynsla+55} -> n5a
 > Bless. -> .
 :n0a
 Heimamenn. Gestirnir eru þessir brúnu blettir eftir kaffi.
@@ -2781,6 +3372,23 @@ Heimamenn. Gestirnir eru þessir brúnu blettir eftir kaffi.
 :n2a
 Hann er að færa línuna. Kartöflurnar eru komnar alveg upp að vítateig.
 > Bless. -> .
+:n3a
+Í Mjódd samkvæmt leikskýrslu. Lestu tilkynninguna á veggnum þar og náðu í flautuna mína úr afgreiðslunni.
+> Af hverju ertu flautulaus? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Ég lánaði hana manni sem var að bakka með hjólbörur. Hann gat ekki bæði flautað og sagt pípp.
+> Bless. -> .
+:n4a
+Það skýrir nú af hverju þeir eru komnir með sex mörk í útvarpinu. Hvað eru þeir með marga inni á?
+> Ellefu. Við líka. Að báðum liðum meðtöldum. {H23=30} -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Tveir heimaleikir. Þá vantar mig úrslit úr útileiknum okkar.
+> Bless. -> .
+:n5a
+Við töpum á fleiri mörkum skoruðum á útivelli. Þeir skoruðu eitt alveg út við dyr. Hér fór ekkert út fyrir.
+> Bless. -> .
 @kari
 :byrja [!hitt_kari]
 Þú mátt ekki taka þennan bekk. Það er verið að verma hann.
@@ -2795,6 +3403,11 @@ Fyrir sunddeildina. Sestu á endann.
 > Hvað eru margir í deildinni? -> n0a
 > Hver á vatnið? -> n1a
 > Hvað með rennibrautina? -> n2a
+> Vantar ykkur laug? [H24=0] {H24=10,kort:vesturbaejarlaug} -> n3a
+> Svanur á pottinn. [H24=20,hlutur:u_tappi] {H24=30,kort:laugardalslaug} -> n4a
+> Börnin eiga tímana. [H24=30,u_sund,hlutur:u_tappi] -> n5a
+> Hvað segir Svanur? [u_dalur] -> n6a
+> Hvernig fer potturinn vestur? [H24=40] -> n7a
 > Bless. -> .
 :n0a
 Átta syntir og sex sem ná niður. Ég er með þá seinni.
@@ -2813,6 +3426,31 @@ Laugin. Við eigum bekkina og rörið sem liggur hingað.
 :n2a
 Hún er komin í hendur Næturgesta. Þeir eru að reyna að leigja hana út sem hringstiga.
 > Bless. -> .
+:n3a
+Svanur í Vesturbæjarlaug tók tappann úr kennslupottinum okkar. Fáðu hann til að sýna þér áletrunina.
+> Hvernig kom hann austur? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Potturinn? Á hliðinni. Hann valt svo fallega að við misstum hann fram hjá okkur og niður að sjó.
+> Bless. -> .
+:n4a
+Lestu nú reglurnar undir rennibrautinni í Laugardalslaug. Þar stendur hver fær að kenna í honum.
+> Hver skrifaði þær? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Svanur. Þegar hann var hérna megin.
+> Bless. -> .
+:n5a
+Já. Á hvorum bakkanum á ég að láta þau hafa sundskýlurnar?
+> Hér. Taktu tappann. {-hlutur:u_tappi,H24=100,+u_dalur,reynsla+90} -> n6a
+> Ég fer með hann vestur. {H24=40} -> n7a
+> Ég þarf að fara. -> .
+:n6a
+Hann ætlar að kenna baksund vestan frá. Við fáum fyrirmælin í pósti.
+> Bless. -> .
+:n7a
+Ég sendi hann með tveimur sem hlaupa hraðar en ég.
+> Bless. -> .
 @svanur
 :byrja [!hitt_svanur]
 Skolaðu af þér. Sérstaklega það sem þú ætlar að hafa upp úr.
@@ -2827,6 +3465,11 @@ Já, ef þú talar ekki yfir vatninu.
 > Af hverju ekki yfir vatninu? -> n0a
 > Hvað er í bala hérna? -> n1a
 > Hvenær er minnst að gera? -> n2a
+> Kári spyr um tappa. [H24=10] -> n3a
+> Hvað viltu með pottinn? [H24=20] -> n4a
+> Hér er tappinn. Potturinn kemur á eftir. [H24=40,hlutur:u_tappi] {-hlutur:u_tappi,H24=100,+u_vestur,reynsla+90,kr+40} -> n5a
+> Fengu börnin tíma? [u_vestur] -> n6a
+> Enn í fýlu? [u_dalur] -> n7a
 > Bless. -> .
 :n0a
 Menn halda að það sé talað um þá í hinum pottinum.
@@ -2845,6 +3488,29 @@ Tveir eru af sturtuhenginu. Ég lét gifta mig með öðrum þeirra. Það var m
 :n2a
 Á sunnudögum meðan presturinn er í kafi. Hann er með lungun úr öllum kórnum.
 > Bless. -> .
+:n3a
+Á honum stendur VESTURBÆJARLAUG. Sjáðu. Ef þú lest öfugt stendur það alveg jafn skýrt í lófanum á mér.
+> Má ég sýna Kára? {H24=20,+hlutur:u_tappi} -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Já. Hann man kannski eftir að skila pottinum utan um tappann.
+> Bless. -> .
+:n4a
+Kenna börnum að fara á flot. Ég hef reynt að kenna þessum hérna en þau standa bara upp.
+> Hvað eru þau gömul? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Það elsta er komið á sjötugsaldur. Þetta er gamli bekkurinn minn.
+> Bless. -> .
+:n5a
+Þá verð ég að fara að segja þeim frá börnunum. Þeir eru búnir að merkja sér sæti með rassinum.
+> Bless. -> .
+:n6a
+Já. Gömlu mennirnir halda undir þau til skiptis. Það var svo erfitt að ná þeim upp úr.
+> Bless. -> .
+:n7a
+Ég sendi þeim mynd af mér á bakinu. Þeir mega snúa henni við og kenna bringusund líka.
+> Bless. -> .
 @midi
 :byrja [!hitt_midi]
 Bakfær tekur við farangri. Látið mig vita ef þér eruð í honum.
@@ -2859,6 +3525,10 @@ Yður hefur verið skilað áður.
 > Hver á jakkann? -> n0a
 > Hvað ertu með í vasanum? -> n1a
 > Hvað tekurðu mikið? -> n2a
+> Átt þú sjálfur farangur? [H25=0] {H25=10,kort:smaralind} -> n3a
+> Ég er með töskuna. [H25=10,u_task,hlutur:u_task] {H25=20,+u_bori} -> n4a
+> Gjörðu svo vel. [H25=20,u_bori,hlutur:u_task] {-hlutur:u_task,H25=100,kr+110,reynsla+65} -> n5a
+> Hvað með farið? [H25=100] -> n6a
 > Bless. -> .
 :n0a
 Bílstjórinn. Hann fór að athuga færðina.
@@ -2877,6 +3547,26 @@ Skiptimynt og eina litla hönd.
 :n2a
 Fjórar töskur. Eða einn mann með skoðanir á hvernig eigi að ganga frá fjórum töskum.
 > Bless. -> .
+:n3a
+Já. Ég óska eftir að fá mig afhentan. Ferðataska merkt MIÐI í Smáralind. Vinsamlega lesið disklinginn í óskilamunum áður en þér takið mig.
+> Hvað er í henni? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Varahlutir frá hálsi og niður. Ég hef aðeins ferðast með höfuðið á eigin ábyrgð.
+> Bless. -> .
+:n4a
+Hún var merkt handfarangur. Er það rétt að þér hafið borið hana alla leið?
+> Já. -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Þá skulda ég yður fargjald. Vinsamlega látið mig fá mig.
+> Bless. -> .
+:n5a
+Allt stemmir nema ég er með aukafót. Ég læt hann fylgja næsta manni sem ekur hér um á einum.
+> Bless. -> .
+:n6a
+Ég er hættur að húkka. Nú rétti ég út fótinn og það stoppar allt.
+> Bless. -> .
 @thura
 :byrja [!hitt_thura]
 Komdu inn … æ, ég gleymdi að taka spjaldið af. Við erum að borða.
@@ -2891,6 +3581,9 @@ Ekki telja okkur með húsunum.
 > Hvar er strokkurinn? -> n0a
 > Hvað sýnir þú? -> n1a
 > Hvað kostar inn? -> n2a
+> Viltu losna við gestina? [H26=0] {H26=10,kort:gerduberg} -> n3a
+> Þú ert skráð sem innanstokksmunur. [H26=10,u_safn,hlutur:u_nr] {H26=20} -> n4a
+> Ég tek þig að láni og læt þig búa hér. [H26=20,hlutur:u_nr] {-hlutur:u_nr,H26=100,reynsla+80,kr+50} -> n5a
 > Bless. -> .
 :n0a
 Í kirkjunni. Það búa sex í kórnum og þau þurftu eitthvað undir skeiðarnar.
@@ -2909,6 +3602,23 @@ Líf og störf kvenna við upphaf aldarinnar. Ég sýð kartöflur og skrúfa í
 :n2a
 Á meðan ég borða er það hálf kartafla. Þú færð hýðið með þér út.
 > Bless. -> .
+:n3a
+Finndu skrána okkar á disklingi í Gerðubergi. Taktu sýningarnúmerið hérna af gólfinu með. Það datt af mér í morgun.
+> Af þér? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Ég var að sýna rúmstæðið. Ég festi það á mig til að geta snúið mér.
+> Bless. -> .
+:n4a
+Þá dugar ekkert að taka húsið af skrá. Ég verð sýnd úti á hlaði í öllum veðrum.
+> Má lána þig út? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Já. Til heimilisnota í þrjátíu ár í senn.
+> Bless. -> .
+:n5a
+Þá er það frágengið. Mundu að framlengja. Ég nenni ekki á fætur níræð til að sýna hvernig maður fer fram úr.
+> Bless. -> .
 @leifur
 :byrja [!hitt_leifur]
 Þú stendur í blámanum. Vertu aðeins áfram.
@@ -2923,6 +3633,10 @@ Sjáðu á erminni.
 > Hvar er rauða rúðan? -> n0a
 > Hver tók bekkina? -> n1a
 > Hvað er undir klettinum? -> n2a
+> Vantar þig gler? [H27=0] {H27=10,kort:turninn_smara} -> n3a
+> Þetta er lesgler. [H27=10,u_gler,hlutur:u_gult] {H27=20} -> n4a
+> Settu það í gluggann. [H27=20,hlutur:u_gult] {-hlutur:u_gult,H27=100,kr+130,reynsla+60} -> n5a
+> Ég skila því í turninn. [H27=20] {H27=30} -> n6a
 > Bless. -> .
 :n0a
 Í glugga á móti. Hún fer yfir til okkar á kvöldin.
@@ -2941,6 +3655,26 @@ Liturinn. Glerið fer hvergi nema það komi menn.
 :n2a
 Fólk að bíða eftir að ég klári að líma. Það má enginn vera beint undir mér.
 > Bless. -> .
+:n3a
+Einn gulan tígul. Það slær gulu af tuttugustu hæð í Háhúsinu alveg hingað. Náðu í hann og lestu miðann sem fylgir.
+> Hvernig þekki ég hann? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Það er hár inni í glerinu. Úr fyrri prestinum.
+> Bless. -> .
+:n4a
+Já, hún lagði það yfir bókina sína. Allt varð gult nema svarti textinn. Hún sér hann bara þannig.
+> En kirkjan? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Við fáum gult á haustin þegar grasið fer.
+> Bless. -> .
+:n5a
+Ég set það svo lágt að hún geti komið með bókina.
+> Bless. -> .
+:n6a
+Leggðu það hjá Nínu. Hún er hætt að treysta gluggakistunni.
+> Bless. -> .
 @yrsa
 :byrja [!hitt_yrsa]
 Láttu bara standa upp úr. Ég sé á kilinum hvað þú ert að fela.
@@ -2955,6 +3689,9 @@ Við erum tvö hérna og ég er að hlusta.
 > Hver er í peysuerminni? -> n0a
 > Áttu eitthvað stutt? -> n1a
 > Hvað kostar kortið? -> n2a
+> Einhver vanskil? [H28=0] {H28=10,kort:nesstofa} -> n3a
+> Barnið er orðið afi. [H28=10,u_afi,hlutur:u_med] {H28=20} -> n4a
+> Hérna. [H28=20,hlutur:u_med] {-hlutur:u_med,H28=100,reynsla+95,kr+70} -> n5a
 > Bless. -> .
 :n0a
 Það er ég að prjóna á meðan ég les. Ég þarf að hafa hina höndina lausa.
@@ -2973,6 +3710,23 @@ Um hvar ég geymdi peninga. Hún er týnd. Ég auglýsti bara eftir höfundinum.
 :n2a
 Þú segir mér afmælisdaginn þinn og ég fæ að setja hann í dagbókina. Við höldum bara upp á þá sem lenda á miðvikudegi.
 > Bless. -> .
+:n3a
+Ein bók um meðgöngu í Nesstofu. Sæktu hana og lestu bréfið á borðinu. Það er líklega búið að ákveða nafn.
+> Hvað á barnið að heita? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Það var verið að bíða eftir því hvort það yrði með eyrun úr móðurættinni.
+> Bless. -> .
+:n4a
+Þá er kominn tími á næsta bindi. Þroski barnsins frá tveggja til fjögurra ára.
+> Viltu enn fá þetta? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Já, það er búið að skrifa í hana hvert einasta barn sem hefur fæðst í Nesi síðan. Ég þarf að færa inn tvö.
+> Bless. -> .
+:n5a
+Bæði með eyrun. Ég mátti sjá þau í gær. Þau lágu og héldust í þau hvort á öðru.
+> Bless. -> .
 @thor
 :byrja [!hitt_thor]
 Ekki líta upp með opinn munn. Það er að losna úr þakinu.
@@ -2988,6 +3742,9 @@ Ekki líta upp með opinn munn. Það er að losna úr þakinu.
 > Hvað færðu fyrir brotin? -> n0a
 > Hvar lærðirðu þetta? -> n1a
 > Hvað er undir bekknum? -> n2a
+> Vantar þig eitthvað sérstakt? [H29=0] {H29=10,kort:seltjarnarneskirkja} -> n3a
+> Annað augað fylgir. [H29=10,u_auga,hlutur:u_linsa] {H29=20} -> n4a
+> Taktu hvort tveggja. [H29=20,hlutur:u_linsa] {-hlutur:u_linsa,H29=100,kr+120,reynsla+75} -> n5a
 > Bless. -> .
 :n0a
 Fer eftir boganum. Ég get fengið heila ýsu fyrir botn úr flösku.
@@ -3005,6 +3762,23 @@ Fer eftir boganum. Ég get fengið heila ýsu fyrir botn úr flösku.
 > Bless. -> .
 :n2a
 Karamellur. Ég er að bíða eftir að þær leysist upp svo ég nái glerinu.
+> Bless. -> .
+:n3a
+Í byrginu á Valhúsahæð er kíkir. Mig vantar glerið sem snýr að auganu. Lestu fyrst á kassann.
+> Má taka það? -> n3b
+> Ég þarf að fara. -> .
+:n3b
+Það er hægt að skrúfa það úr með tveimur fingrum. Ég veit að þú varst að spyrja um annað.
+> Bless. -> .
+:n4a
+Já, þetta er gleraugað hans pabba. Hann faldi það í augnglerinu svo við bræður yrðum hræddir við að kíkja.
+> Virkaði það? -> n4b
+> Ég þarf að fara. -> .
+:n4b
+Ég horfði á hann blikka með hinu. Ég hélt hann sæi mig úr báðum áttum.
+> Bless. -> .
+:n5a
+Ég ætla að eiga augað. Það er gott að hafa það ofan á peningunum.
 > Bless. -> .
 @selma
 :byrja [!hitt_selma]
@@ -3094,6 +3868,8 @@ Hús. Ég byrja við sjóinn.
 > Af hverju ertu hér? -> n2a
 > Hvernig kemstu niður? -> n3a
 > Hvað lestu? -> n4a
+> Þú færð glerið aftur. [H27=30,hlutur:u_gult] {-hlutur:u_gult,H27=100,+u_lestur,reynsla+110} -> n5a
+> Hvað sagði hann svo? [u_lestur] -> n6a
 > Bless. -> .
 :n0a
 Ég sé þegar þau viðra sængurnar í Kópavogi. Ég veit á litnum hver hefur sofið hjá hverjum.
@@ -3126,6 +3902,17 @@ Framhaldssögu. Ég er komin á þann stað að maðurinn er að fara að segja 
 :n4b
 Ég veit það ekki. Ég er búin að vera á sömu línu síðan glerið fór.
 > Bless. -> .
+:n5a
+Bíddu. Ég þarf að lesa aðeins upp fyrir þetta. Hann er að taka af sér hattinn.
+> Jæja? -> n5b
+> Ég þarf að fara. -> .
+:n5b
+Hann er kominn að lesa af hitamælinum. Það er annar maður. Ég var búin að gleyma þessum.
+> Bless. -> .
+:n6a
+Hann sagði henni að það væri farið að frysta. Hún bað hann um að vera góður og taka inn köttinn.
+> Bless. -> .
+
 @vordur
 :byrja [hv_opid_ragnheidur]
 Þér hafið opnað hjálm Ragnheiðar Kolbeinsdóttur. Ég mun ekki framar ræða við yður.
@@ -3395,6 +4182,7 @@ Vörður les skýrsluna upp í hátalarann. Lúðvík er við hillurnar. Hann bi
 
 Bás númer fimm er nú læstur. Hér eru tvær gullstengur frá bankanum. Vinsamlegast kvittið á neðstu línunni.
 > Bless. -> .
+
 @ragnheidur
 :byrja [hv_satt,!hv2_r_lok]
 Vörður las upp samninginn fyrir okkur. Ég bað um að fá að sjá hann líka. Það var ein málsgrein á bak við undirskriftirnar sem hann hafði sleppt við upplesturinn.
@@ -3543,6 +4331,7 @@ Láttu hjálminn á mér vera. Bergþór sagði okkur að við myndum deyja á i
 > Ég opna hjálminn. {hjálmur:ragnheidur} -> .
 > Ég læt hann vera. -> byrja
 > Bless. -> .
+
 @herdis
 :byrja [fylgir_herdis,!hv2_h_borg]
 Hérna sá ég niður á höfn af skrifstofunni minni. Við vorum með tvær hæðir í húsinu þarna á horninu. Ég þarf að komast aðeins lengra út á götuna til að sjá hvort stiginn stendur enn.
@@ -3732,6 +4521,7 @@ Nei. Taktu lykilinn úr. Ég hætti við.
 > Ég opna hjálminn. {hjálmur:herdis} -> .
 > Ég tek lykilinn úr. -> byrja
 > Bless. -> .
+
 @ludvik
 :byrja [hv_satt,!hv2_l_lok]
 Ég bað Vörð að lesa nafnið mitt aftur. Hann las það tvisvar. Lúðvík Steinarsson, útgerðarmaður. Svo skrifaði ég undir á línuna sem hann benti mér á.
@@ -3882,6 +4672,7 @@ Nei, farðu frá mér með þetta. Ég get ekki bakkað lengra. Það er vegguri
 > Ég opna hjálminn. {hjálmur:ludvik} -> .
 > Ég legg lykilinn frá mér. -> byrja
 > Bless. -> .
+
 @hallmar
 :byrja [hv_satt,!hv_slokkt]
 Herdís spurði hvort ég vildi að hún væri hjá mér í nótt. Ég var svo lengi að koma upp orði að hún var farin fram þegar ég sagði já.
@@ -4305,6 +5096,7 @@ Viltu sitja hjá mér á eftir líka, sama hvað þú sérð?
 > Já. Ég opna hjálminn. [hlutur:u_hjalmlykill] {hjálmur:thorunn} -> .
 > Ég læt hann vera. -> byrja
 > Bless. -> .
+
 @hallgrimur
 :byrja
 Gott kvöld. Hallgrímur Ásmundsson heiti ég. Ég er formaður bankaráðsins. Gerðu svo vel að fá þér sæti hérna hjá mér.

@@ -61,5 +61,5 @@ impl Game {
     use super::*;
     #[test] fn talk_graph() { let d = dialogs(); assert!(d.len() >= 45); for (w, l) in &d { assert!(l.iter().any(|n| n.name == "byrja" && n.cond.is_empty()), "{w}: byrja"); for n in l { assert!(!n.pages.is_empty(), "{w}:{}", n.name); assert!(!n.ans.is_empty(), "{w}:{} has no way out", n.name); for a in &n.ans { assert!(!a.t.is_empty()); assert!(a.to == "." || l.iter().any(|m| m.name == a.to), "{w}:{} -> {}", n.name, a.to) } } } }
     #[test] fn items_named() { let d = dialogs(); let ok = |s: &str| for x in s.split(',') { if let Some(y) = x.trim().trim_start_matches(['+', '-', '!']).strip_prefix("hlutur:") { let a = y.split(['*', '>', '=', '<']).next().unwrap(); assert!(db().ix.contains_key(a), "item {a}") } }; for l in d.values() { for n in l { ok(n.cond); for a in &n.ans { ok(a.cond); ok(a.eff) } } } for t in reading() { ok(t.eff); assert!(!t.pages.is_empty(), "{}", t.id) } }
-    #[test] fn quests_ok() { let q = quests(); assert_eq!(q.len(), 23); for q in &q { assert!(q.st.last().unwrap().0 == 100) } assert_eq!(places().len(), 71) }
+    #[test] fn quests_ok() { let q = quests(); assert_eq!(q.len(), 44); for q in &q { assert!(q.st.last().unwrap().0 == 100) } assert_eq!(places().len(), 71) }
 }
