@@ -21,7 +21,7 @@ pub fn parts() -> Vec<Mb> {
 }
 fn cl(a: f32) -> f32 { a.clamp(0., 1.) }
 impl Game {
-    pub fn kub_open(&mut self, pg: Pg) { let k = &mut self.kub; if !k.up { k.t = 0. } k.up = true; if pg != k.pg { k.sel = 0; k.top = 0.; k.cat = 0; k.sub = None; k.read = None } k.pg = pg; if pg != Pg::Craft { k.bench = None } k.line = self.r.n(40) + 1; k.ask = false; let p = self.p.pos; if k.mc.len() < 1. || pg != Pg::Map { k.mc = p.xz() } self.mode = Mode::Menu; self.modet = 0.; self.p.v = O; self.snd(Snd::Kubbur, None, 0.6, 1.) }
+    pub fn kub_open(&mut self, pg: Pg) { let k = &mut self.kub; if !k.up { k.t = 0. } k.up = true; if pg != k.pg { k.sel = 0; k.top = 0.; k.cat = 0; k.sub = None; k.read = None } k.pg = pg; if pg != Pg::Craft { k.bench = None } k.line = self.r.n(40) + 1; k.ask = false; let p = self.p.pos; if k.mc.len() < 1. || pg != Pg::Map { k.mc = p.xz() } if pg == Pg::Perks { self.newpt = false } self.mode = Mode::Menu; self.modet = 0.; self.p.v = O; self.snd(Snd::Kubbur, None, 0.6, 1.) }
     pub fn kub_close(&mut self) { self.kub.up = false; self.shop = None; self.kub.bench = None; if self.mode == Mode::Menu { self.mode = Mode::Play } self.snd(Snd::Click, None, 0.5, 0.8) }
     fn press(&mut self, b: usize) { self.kub.btn[b] = 1.; let p = 0.92 + b as f32 * 0.02; self.snd(Snd::Key, None, 0.35, p) }
     fn tabs(&self) -> Vec<(Pg, &'static str)> { if self.kub.pg == Pg::Shop { vec![(Pg::Shop, "versla")] } else { TABS.to_vec() } }

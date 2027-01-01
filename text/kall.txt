@@ -283,3 +283,27 @@ hneyksli | Láttu hnífinn frá þér. Hann er enn heitur!
 hneyksli | Það er nafnið mitt á botninum. Snúðu við.
 hneyksli | Þetta ætlaðirðu að gefa okkur í gær?
 hneyksli | Skilaðu þessu. Ég á eftir að jarða hann.
+visa_kiddi | Kiddi vill komast í skjalasafnið sem frændi hans tók saman í Þjóðarbókhlöðunni. Hann vantar einhvern með sér.
+visa_ari | Ara vantar hluti í vélina sína. Hann ætlar að komast aftur til dagsins áður en sprengjan féll.
+visa_runa | Rúna hefur séð eitthvað á hreyfingu í næsta húsi á nóttunni. Hún vill fá einhvern til að vaka með sér.
+visa_vignir | Vignir borgar fyrir að fá sundhettu sótta í skáp númer átta í Sundhöllinni. Hann vill ekki segja af hverju.
+visa_adda | Adda heldur að maður sem hún elskaði hafi reynt að ná í hana daginn sem sprengjan féll. Hún vill vita í hvern hann hringdi.
+visa_jon | Jón Steinar kemst ekki hjálparlaust úr gömlu vélbrynjunni sinni. Annar fóturinn á henni er bilaður.
+visa_eydis | Spurðu Eydísi um kindurnar. Hún segist hafa verið með þrettán í gær og fjórtán í morgun en enginn trúir henni.
+visa_hulda | Hulda býr í Þjóðleikhúsinu. Hana vantar sveif til að láta stólinn sem hangir yfir sviðinu síga fyrir æfingu.
+visa_fjolnir | Heyrðu í Fjölni. Á hverju kvöldi nær hann rödd stelpu á talstöðinni einhvers staðar utan af ströndinni.
+visa_birta | Fólkið hennar Birtu missti mann við flakið hjá Hörpu. Nú þarf hún að fá eitthvað sótt upp úr flakinu.
+visa_hrafnhildur | Unnur mamma hennar Hrafnhildar kemst ekki lengur niður af sjöttu hæð. Hrafnhildur vill að hún fái að sjá fjöllin aftur.
+visa_finnur | Talaðu við Finn. Pabbi hans hefur verið fastur í biluðum vélmennabúk á sama verkstæðinu í nítján ár.
+visa_solvi | Sölvi kokkur leitar að uppskriftum frá sex manns sem lokuðust inni á Hótel Loftleiðum og lifðu veturinn af.
+visa_dis | Dís er með reikning frá bílstjóranum sem átti að keyra fjölskylduna hennar heim. Hún vill skoða bílinn hans.
+visa_loa | Lóa sem saumar skóna er bara með einn vinstri skó. Hún bíður enn eftir svari frá Boga á vellinum.
+visa_geiri | Geira vantar hjálp við að finna baðmiða sem týndist í Mjóddinni. Það eru tveir að bíða eftir honum.
+visa_einar | Einar þarf að finna hundinn sem hann er að ala upp í skrám bæjarins svo hundurinn fái að vera hér áfram.
+visa_diana | Spurðu Díönu um fótboltaliðið sem hún þjálfar. Mótherjarnir hafa aldrei mætt í leik.
+visa_kari | Þú gætir kannski hjálpað Kára. Hann er með sundfélag en hefur enga sundlaug til að æfa í.
+visa_midi | Hann Miði sem afgreiðir miðana er að leita að ferðatösku. Hann á hana sjálfur.
+visa_thura | Þúra sér um gamla bæinn á Árbæjarsafni. Hún er með gesti sem vilja ómögulega fara.
+visa_leifur | Kannski geturðu hjálpað Leifi. Hann vantar rautt gler í einn af kirkjugluggunum.
+visa_yrsa | Yrsa lánar út bækur og spólur. Það er ein spóla sem hún hefur aldrei fengið aftur.
+visa_thor | Þór kaupir lituð glerbrot. Nú er hann að leita að einu sérstöku broti.
