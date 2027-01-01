@@ -1,5 +1,5 @@
 """Songs for recorded instruments, each with its own beat, scale and players: songs.py NAME OUT
-natt (night), vals (settlements), tvisongur (ruins, sung in fifths as in Iceland of old), krain (shops and bars), undir (indoors), velar (machines)"""
+natt (night), vals (settlements), krain (shops and bars), gata (ruins on foot), bossa (the vault, offices)"""
 import sys,subprocess,re,numpy as np,soundfile as sf,mido
 name,out=sys.argv[1:3];R=np.random.default_rng(len(name)*7+3);SR=44100;ev=[];bad=[]
 PC=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11);Q={'':[0,4,7],'m':[0,3,7],'7':[0,4,7,10],'m7':[0,3,7,10],'maj7':[0,4,7,11],'m6':[0,3,7,9],'dim':[0,3,6,9],'sus':[0,5,7],'5':[0,7],'add9':[0,4,7,2]}
@@ -24,25 +24,21 @@ def fits(s,ch,per): # strong beats have to belong to the chord under them
     for t,d,p in tune(s)[0]:
         c=ch[int(t//per)%len(ch)].split('|');c=c[int(t%per//(per/len(c)))]
         if (t%per==0 or d>=2) and p%12 not in chord(c)[1]: bad.append((t,p,c))
-if name=='natt':
-    b=60/52;ins=dict(piano=(0,112,-.1),pad=(49,62,.1),cello=(42,92,.3),choir=(52,48,-.2));wet=100
-    A="E5:3 D5:1 | C5:4 | G4:2 C5:1 D5:1 | B4:4 | C5:2 B4:1 A4:1 | D5:3 F5:1 | E5:2 D5:1 B4:1 | A4:4";ca="Am Fmaj7 C Em Am Dm E7 Am".split()
-    B="A4:1 C5:1 F5:2 | G5:3 D5:1 | E5:2 B4:2 | C5:4 | D5:1 F5:1 A5:2 | A5:1 G5:1 E5:2 | B4:2 D5:2 | G#4:4";cb="F G Em Am Dm Fmaj7 E7 E7".split();fits(A,ca,4);fits(B,cb,4)
-    pv=[57,60,64]
-    for k,(m,c,q) in enumerate([(None,["Am","Am"],0),(A,ca,1),(B,cb,2),(A,ca,3),(None,["Am","Am"],4)]):
-        t0=[0,2,10,18,26][k]*4*b
+if name=='natt': # a lullaby in six, everything touched lightly
+    e=60/150;ins=dict(piano=(0,74,-.1),harp=(46,84,-.3),pad=(49,58,.1),cello=(42,80,.3),flute=(73,62,.25));wet=85
+    A="E5:2 D5:1 C5:3 | A4:2 C5:1 E5:3 | D5:2 C5:1 B4:2 G4:1 | C5:5 r:1 | C5:2 D5:1 E5:2 G5:1 | F5:3 D5:3 | C5:2 B4:1 D5:2 B4:1 | C5:5 r:1";ca="C Am G C Am Dm G7 C".split()
+    B="A4:2 B4:1 C5:3 | E5:2 D5:1 B4:3 | A4:2 C5:1 F5:3 | E5:5 r:1 | F5:2 E5:1 D5:2 F5:1 | E5:2 D5:1 C5:3 | Ab4:2 C5:1 F5:2 Eb5:1 | D5:5 r:1";cb="F Em F C Dm C/E Fm G7".split();fits(A,ca,6);fits(B,cb,6);pv=[55,60,64];t0=0
+    for k,(m,c) in enumerate([(0,["C","Am"]),(A,ca),(A,ca),(B,cb),(A,ca),(B,cb),(A,ca),(0,["F","Fm","C"])]):
         for i,x in enumerate(c):
-            r,ch=chord(x);t=t0+i*4*b;l=low(r,33);pv=near(ch,pv,52,70);f=[l+12+(7 if (r+7)%12 in ch else 6),pv[1],pv[2]]
-            n('piano',t,3.9*b,l+(0 if q else 12),.42);n('piano',t+b,2.9*b,f[0],.30)
-            n('piano',t+2*b,1.9*b,f[1],.27)
-            if q!=4: n('piano',t+3*b,b,f[2],.25)
-            if q>1:
-                for p in pv: n('pad',t,4.05*b,p,.36,0)
-            if q==3: n('choir',t,4.05*b,pv[2],.35,0);n('choir',t,4.05*b,pv[0],.3,0)
-        if m: sing('piano',m,t0,b,.50 if q!=2 else .56,lag=.02)
-        if q==2: sing('piano',m,t0,b,.30,-12)
-        if q==3: sing('cello',"r:2 A3:2 | A3:3 G3:1 | E3:4 | G3:2 E3:2 | A3:4 | F3:2 A3:2 | G#3:4 | A3:4",t0,b,.42)
-    n('piano',112*b,6,81,.3);n('piano',112*b+.1,6,76,.28)
+            r,ch=chord(x);t=t0+i*6*e;pv=near(ch,pv,52,68);l=low(r,40);end=k==7 and i==2
+            for z,p in enumerate([l,pv[0],pv[1],pv[2],pv[1],pv[0]]): n('harp',t+z*(e if not end else e*1.5),(6-z if z==0 else 2.5)*e*(1 if not end else 3),p,.34 if z==0 else .22+.03*(z==3))
+            if k>1:
+                for p in pv: n('pad',t,6.05*e,p,.32,0)
+        if k in(1,3,4,6): sing('piano',m,t0,e,.24 if k!=3 else .28,leg=1.15,lag=.015)
+        if k==2: sing('flute',m,t0,e,.34)
+        if k==5: sing('cello',m,t0,e,.40,-12)
+        if k==6: sing('flute',"r:3 G5:3 | r:3 C5:3 | r:3 D5:3 | G5:5 r:1 | r:3 C5:3 | A5:3 F5:3 | D5:3 F5:3 | E5:5 r:1",t0,e,.24)
+        t0+=len(c)*6*e
 if name=='vals':
     b=60/126;ins=dict(acc=(21,92,-.2),fiddle=(40,96,.3),guitar=(24,104,-.35),bass=(32,112,.05),clar=(71,84,.2),pizz=(45,70,.35));wet=48
     A="D5:2 B4:1 | G4:2 A4:1 | C5:1.5 B4:.5 A4:1 | B4:3 | E5:2 B4:1 | C5:1.5 B4:.5 A4:1 | F#4:2 A4:1 | D5:3 | D5:2 B4:1 | G4:2 B4:1 | E5:1.5 D5:.5 C5:1 | Eb5:2 C5:1 | D5:1 B4:1 G4:1 | A4:2 F#4:1 | G4:2.7 r:.3 | r:3"
@@ -61,26 +57,8 @@ if name=='vals':
         if k==3: sing('clar',B,t0,b,.52,leg=.94);sing('acc',B,t0,b,.32,-12)
         if k==4: sing('acc',A,t0,b,.58,leg=.93);sing('fiddle',H,t0,b,.44);sing('clar',A,t0,b,.34,-12)
         t0+=len(c)*3*b
-if name=='tvisongur':
-    b=60/60;ins=dict(men=(52,118,-.15),men2=(53,92,.2),cello=(42,92,.2),cb=(43,104,-.1),drum=(116,112,0),fiddle=(40,88,.3),low=(48,84,0));wet=110;pv=0
-    V="F3:2 G3:1 A3:1 | B3:2 A3:2 | G3:1 A3:1 B3:1 C4:1 | A3:3.6 r:.4 | A3:2 B3:1 C4:1 | D4:2 C4:1 B3:1 | A3:1 G3:1 A3:1 B3:1 | G3:3.6 r:.4 | C4:2 B3:1 A3:1 | B3:2 G3:2 | A3:1 G3:1 F3:1 G3:1 | A3:3.6 r:.4 | F3:1 G3:1 A3:1 B3:1 | C4:2 A3:2 | G3:2 E3:2 | F3:3.6 r:.4"
-    U=lambda p:p+(8 if p%12==11 else 7)
-    def verse(t0,v,second):
-        for t,d,p in tune(V)[0]:
-            for i,q,a in (('men',p,v),('men',U(p),v*.92))+((('men2',p+12,v*.5),) if second else ()): n(i,t0+t*b,d*b*1.0,q,a,.02)
-            if second: n('cello',t0+t*b,d*b,p-12 if p>52 else p,v*.7)
-    verse(2*b,.55,False);t1=(2+64+2)*b
-    for i,(r,c) in enumerate([(41,[53,60]),(41,[53,57]),(43,[55,59]),(45,[57,60]),(41,[53,60]),(38,[57,62]),(43,[55,62]),(36,[55,60])]): # a fiddle alone over held notes
-        n('cb',t1+i*4*b,4.05*b,r if r>39 else r,.5,0)
-        for p in c: n('low',t1+i*4*b,4.05*b,p,.34,0)
-    sing('fiddle',"C5:3 D5:1 | A4:3 r:1 | B4:1.5 C5:.5 D5:2 | C5:3 r:1 | F5:3 E5:1 | D5:2 A4:2 | B4:2 D5:2 | E5:3.5 r:.5",t1,b,.50);t2=t1+32*b
-    for i in range(16):
-        n('drum',t2+i*4*b,2,36,.55);n('drum',t2+i*4*b+2.5*b,1,40,.30)
-        if i>7: n('drum',t2+i*4*b+3*b,1,40,.36)
-        for p in (41,48) if i%4!=2 else (43,50): n('cb',t2+i*4*b,4.05*b,p,.42,0)
-    verse(t2,.66,True);n('cb',t2+64*b,5,41,.4);n('drum',t2+64*b,3,36,.5)
 if name=='krain':
-    b=60/80;ins=dict(vibe=(11,108,.2),bass=(32,122,0),gtr=(26,78,-.35),tpt=(59,76,.3),clar=(71,86,-.2),drum=(40,92,0));wet=52;pv=[58,62,65,69]
+    b=60/80;ins=dict(vibe=(11,108,.2),bass=(32,98,0),gtr=(24,58,-.35),tpt=(59,76,.3),clar=(71,86,-.2),drum=(40,50,0));wet=52;pv=[58,62,65,69]
     A1="F4:1 A4:.67 Bb4:.33 D5:2 | C5:1.67 Eb5:.33 A4:2 | F4:1 A4:.67 C5:.33 B4:1 G4:1 | Bb4:.67 G4:.33 Eb4:1 F4:2 | Ab4:1 Bb4:.67 D5:.33 F5:2 | G5:1 F5:.67 Eb5:.33 Gb5:1 Eb5:1 | D5:1.67 C5:.33 B4:1 D5:1 |"
     c1="Bbmaj7|G7 Cm7|F7 Dm7|G7 Cm7|F7 Bb7 Ebmaj7|Ebm6 Bbmaj7|G7".split();B="F#4:1 A4:.67 C5:.33 D5:2 | r:.67 C5:.33 A4:1 F#4:2 | F4:1 A4:.67 B4:.33 D5:2 | r:.67 B4:.33 G4:1 F4:2 | E4:1 G4:.67 Bb4:.33 C5:2 | r:.67 D5:.33 C5:1 Bb4:2 | A4:1 C5:.67 Eb5:.33 A5:2 | F5:3 r:1";cb="D7 D7 G7 G7 C7 C7 F7 F7".split()
     e1="C5:1 Eb5:1 A4:2";e2="C5:1 G4:.67 A4:.33 Bb4:2";fits(A1+e1,c1+["Cm7|F7"],4);fits(A1+e2,c1+["F7|Bb"],4);fits(B,cb,4);t0=0
@@ -90,67 +68,80 @@ if name=='krain':
             for z,y in enumerate(h):
                 if last and z: break
                 r,ch=chord(y);t=t0+i*4*b+z*2*b;pv=near(ch,pv if len(ch)>3 else pv[:3],53,71);pv=pv if len(pv)>3 else pv+[pv[0]+12]
-                l=low(r,34);nx=low((r+7)%12,36);n('bass',t,(.95 if not last else 5)*b,l,.72)
+                l=low(r,34);nx=low((r+7)%12,36);n('bass',t,(.98 if not last else 5)*b,l,.46)
                 if last:
                     for q,p in enumerate(pv): n('vibe',t+q*.09,5*b,p+12,.42);n('gtr',t+q*.03,5*b,p,.35)
                     continue
-                n('bass',t+b,.85*b,nx if R.random()<.6 else l+(4 if 4 in [(u-r)%12 for u in ch] else 3),.58)
+                n('bass',t+b,.85*b,nx if R.random()<.6 else l+(4 if 4 in [(u-r)%12 for u in ch] else 3),.36)
                 if R.random()<.3: n('bass',t+1.67*b,.3*b,nx-1 if nx>35 else nx,.42)
-                for q,p in enumerate(pv): n('gtr',t+b+q*.007,.35*b,p,.42);n('gtr',t+q*.007,.22*b,p,.25)
+                for q,p in enumerate(pv): n('gtr',t+(0 if z==0 else b)+q*.02,1.5*b,p,.24)
             if not last:
-                for q,v in ((0,.42),(1,.50),(1.67,.34),(2,.42),(3,.50),(3.67,.34)): n('drum',t0+(i*4+q)*b,.2,51 if k in(3,4) else 42 if q%2==1 else 51,v)
-                for q in (1,3): n('drum',t0+(i*4+q)*b,.2,38,.34)
-                n('drum',t0+i*4*b,.2,36,.30)
+                for q,v in ((1,.24),(1.67,.12),(3,.24),(3.67,.12)): n('drum',t0+(i*4+q)*b,.2,51 if k in(3,4) else 42 if q%2==1 else 51,v)
+                pass
+                pass
         if k in(1,2): sing('vibe',m,t0,b,.60,leg=1.1)
         if k==2: sing('clar',"r:3 D4:1 | Eb4:2 C4:2 | r:3 F4:1 | G4:2 A3:2 | F4:4 | G4:2 Gb4:2 | F4:2 F4:2 | Eb4:2 D4:2",t0,b,.34)
         if k==3: sing('tpt',B,t0,b,.60)
         if k==4: sing('clar',m,t0,b,.54);sing('vibe',"r:2.67 F5:.33 G5:1 | r:4 | r:2.67 D5:.33 F5:1 | r:4 | r:4 | r:4 | r:2.67 D5:.33 F5:1 | r:4",t0,b,.4)
         t0+=len(c)*4*b
-if name=='undir':
-    b=60/63;ins=dict(cb=(43,112,0),pizz=(45,88,.3),cel=(8,70,-.35),trem=(44,84,.1),clar=(71,92,-.1),piano=(0,92,-.2),timp=(47,96,.1),choir=(52,50,0));wet=115
-    M="E3:1.5 F3:.5 B3:2 | Bb3:1 A3:1 F3:2 | E3:3.5 r:.5 | r:4";N="B3:1.5 C4:.5 F4:2 | E4:1 D#4:1 B3:2 | C4:1 B3:1 A3:1 F3:1 | E3:3.5 r:.5"
-    for i in range(28):
-        t=i*4*b;r=[40,40,40,41,40,40,38,39][i%8]-(12 if i%8<3 else 0);n('cb',t,4.05*b,max(r,28),.50,0)
-        if i%4==0: n('timp',t,1,40,.34);n('timp',t+.35*b,1,40,.22)
-        if 3<i<26 and i%2==1:
-            for q,p in zip((0,.5,1.5,2.5),[(64,65,71,70),(76,71,77,64),(65,64,59,58)][i//2%3]): n('pizz',t+q*b,.2,p,.44 if i>11 else .34)
-        if i%4==2:
-            for q,p in enumerate([(88,89),(83,94),(95,88,89)][i//4%3]): n('cel',t+(1+q*.75)*b,2,p,.36)
-        if i%8 in(6,7) and i>7:
-            for p in (59,60,65): n('trem',t,4.05*b,p,.40+.1*(i%8==7),0)
-        if 11<i<24 and i%4==0: n('piano',t+2*b,5,28,.5);n('piano',t+2*b,5,29,.34)
-        if i>15:
-            for p in (52,59): n('choir',t,4.05*b,p,.4,0)
-    for k,(m,at,up) in enumerate([(M,2,0),(M,8,0),(N,12,0),(M,18,12),(N,22,0)]): sing('clar',m,at*4*b,b,.50,up)
-if name=='velar':
-    e=60/196;ins=dict(mar=(12,118,-.35),vibe=(11,84,.35),cel=(8,72,.15),pizz=(45,88,.25),bcl=(71,84,-.1),horn=(60,80,-.2),low=(48,70,0),mus=(10,74,-.25),drum=(116,80,0));wet=70;pv=[57,61,64]
-    pr="A A G/A G/A D/A D/A Fmaj7 G".split();L=["E5:7","C#5:4 A4:3","D5:7","B4:7","F#5:4 E5:3","D5:7","C5:4 E5:3","D5:7"];assert [*map(lambda s:tune(s)[1],L)]==[7]*8
-    for i in range(50):
-        t=i*7*e;x=pr[i%8] if i<48 else "A";r,ch=chord(x);pv=near(ch,pv,56,70);a,c,g=pv;end=i>=48;q=i//8
-        if end and i==49: break
-        P=[a,g,c,g,a,c+12,g]
-        for z,p in enumerate(P):
-            n('mar',t+z*e,.9*e,p,.66 if z in(0,2,4) else .46,.004)
-        if i>=4 and not end:
-            for z in (0,2,4): n('pizz',t+z*e,e,low(r,36)+(12 if z==2 else 0),.50 if z==0 else .36,.004)
-        if i>=8 and not end:
-            for z,p in zip((1,3,5,6),(c+12,a+12,g+12,c+12)): n('vibe',t+z*e,2*e,p,.42,.004)
-        if q in(2,3,5) :
-            for z in (0,3): n('mus',t+z*e+(e if i%2 else 0),2*e,[g,a][z>0]+24,.42,.004)
-        if q in(2,3,4,5) and not end: sing('bcl' if q==2 else 'horn' if q==3 else 'cel' if q==4 else 'horn',L[i%8],t,e,.50,-12 if q in(2,3,5) else 12)
-        if q in(3,5) and not end:
-            for p in pv: n('low',t,7.05*e,p,.36,0)
-            n('drum',t,.5,45,.45);n('drum',t+4*e,.5,52,.3)
-    for z,p in enumerate((45,57,64,69,73,81)): n('mar',48*7*e+7*e+z*.05,2,p,.5)
-    n('vibe',49*7*e,4,69,.4);n('vibe',49*7*e,4,76,.36)
-names=list(ins);chan=lambda i:9 if i=='drum' and ins[i][0]==40 else names.index(i)
+if name=='gata': # walking through the town: a song without words in a minor key that opens into major
+    b=60/88;ins=dict(guitar=(24,104,-.3),bass=(32,92,.05),clar=(71,88,.2),str=(48,74,0),fiddle=(40,84,.3),acc=(21,62,-.15));wet=75
+    A="B4:1.5 E5:.5 G5:2 | F#5:1 E5:1 D5:1.5 B4:.5 | C5:1.5 D5:.5 E5:1 C5:1 | B4:3.5 r:.5 | A4:1.5 B4:.5 C5:1 E5:1 | D5:1 B4:1 G4:2 | A4:1.5 B4:.5 C5:1 A4:1 | B4:3.5 r:.5"
+    ca="Em Bm C G Am G Am B7".split();A2=A.rsplit('|',2)[0]+"| F#4:1.5 G4:.5 A4:1 F#4:1 | E4:3.5 r:.5";c2=ca[:6]+["B7","Em"]
+    B="D5:1.5 G5:.5 B5:2 | A5:1 G5:1 F#5:1 D5:1 | E5:1.5 F#5:.5 G5:1 E5:1 | D5:3.5 r:.5 | C5:1.5 D5:.5 E5:1 G5:1 | F#5:1 E5:1 D#5:2 | E5:1.5 F#5:.5 G5:1 B5:1 | F#5:3.5 r:.5";cb="G D C G C B7 Em B7".split()
+    for m,c in((A,ca),(A2,c2),(B,cb)): fits(m,c,4)
+    pv=[55,59,64];t0=0
+    for k,(m,c) in enumerate([(0,["Em","Em"]),(A,ca),(A2,c2),(B,cb),(A2,c2),(B,cb),(A2,c2),(0,["C","Am","Em"])]):
+        for i,x in enumerate(c):
+            r,ch=chord(x);t=t0+i*4*b;pv=near(ch,pv,54,69);l=low(r,40);end=k==7 and i==2;n('bass',t,(2.8 if not end else 5)*b,l-12 if l>44 else l,.44)
+            if end:
+                for z,p in enumerate([l]+pv+[71,76]): n('guitar',t+z*.09,5,p,.42)
+                continue
+            n('bass',t+3*b,.9*b,low((r+7)%12,31),.30)
+            for z,p in enumerate([l,pv[0],pv[2],pv[1],low((r+7)%12,45),pv[0],pv[2],pv[1]]): n('guitar',t+z*b/2,(1.8 if z%4==0 else 1.2)*b,p,.50 if z==0 else .40 if z==4 else .30)
+            if k>1:
+                for p in pv: n('str',t,4.05*b,p,.30 if k<5 else .38,0)
+        if k in(1,2,4): sing('clar' if k<3 else 'fiddle',m,t0,b,.48)
+        if k==3: sing('fiddle',m,t0,b,.50)
+        if k==5: sing('fiddle',m,t0,b,.52);sing('clar',m,t0,b,.40,-12)
+        if k==6: sing('clar',m,t0,b,.48);sing('acc',m,t0,b,.30,-12)
+        t0+=len(c)*4*b
+if name=='bossa': # the kind of record an office would have had on
+    b=60/116;ins=dict(gtr=(24,84,-.3),bass=(32,92,0),flute=(73,84,.2),vibe=(11,84,.3),str=(48,62,0),tpt=(59,66,-.15),shk=(40,40,0));wet=55
+    A="C5:3 A4:1 | G4:1.5 E4:2.5 | F4:1 A4:1 C5:1.5 E5:.5 | D5:3.5 r:.5 | B4:1.5 D5:1.5 F5:1 | E5:2 C5:1 G4:1 | A4:1.5 C5:1.5 D5:1 | B4:3.5 r:.5"
+    ca="Fmaj7 Em7 Dm7 G7 G7 Cmaj7 Am7 G7".split();A2=A.rsplit('|',2)[0]+"| F4:1.5 A4:1.5 B4:1 | C5:3.5 r:.5";c2=ca[:6]+["Dm7|G7","Cmaj7"]
+    B="Eb5:3 D5:1 | C5:1.5 Ab4:2.5 | G4:1 Bb4:1 D5:1.5 Eb5:.5 | F5:3.5 r:.5 | E5:3 D5:1 | C5:1.5 A4:2.5 | F4:1 A4:1 C5:1.5 D5:.5 | B4:3.5 r:.5";cb="Fm7 Fm7 Ebmaj7 Bb7 Am7 Am7 Dm7 G7".split()
+    for m,c in((A,ca),(A2,c2),(B,cb)): fits(m,c,4)
+    pv=[55,59,62,64];t0=0
+    for k,(m,c) in enumerate([(0,["Dm7","G7","Cmaj7","Cmaj7"]),(A,ca),(A2,c2),(B,cb),(A2,c2),(A,ca),(B,cb),(A2,c2),(0,["Fmaj7","Cmaj7"])]):
+        for i,x in enumerate(c):
+            t=t0+i*4*b;end=k==8 and i==1;h=x.split('|')
+            for z,y in enumerate(h):
+                r,ch=chord(y);pv=near(ch,pv,52,70);u=t+z*2*b;l=low(r,36);n('bass',u,(1.4 if not end else 5)*b,l,.48)
+                if end:
+                    for q,p in enumerate(pv): n('gtr',u+q*.06,5,p,.36);n('vibe',u+.3+q*.1,5,p+12,.28)
+                    continue
+                if len(h)==1: n('bass',u+1.5*b,.45*b,low((r+7)%12,36),.32);n('bass',u+2*b,1.4*b,low((r+7)%12,36),.42);n('bass',u+3.5*b,.45*b,l,.3)
+                for q in ([0,1.5,3] if i%2==0 else [.5,2,3]) if len(h)==1 else [0,1.5]:
+                    for g,p in enumerate(pv): n('gtr',u+q*b+g*.006,.8*b,p,.34)
+                if k>2 and k!=5:
+                    for p in pv[1:]: n('str',u,4.05*b/len(h),p,.3,0)
+            if not end and k:
+                for q in range(8): n('shk',t+q*b/2,.1,82 if 0 else 42,.16 if q%4==0 else .09)
+        if k in(1,2): sing('flute',m,t0,b,.46,0)
+        if k in(3,6): sing('vibe' if k==3 else 'flute',m,t0,b,.46,leg=1.1)
+        if k==4: sing('flute',m,t0,b,.46);sing('vibe',"r:2 E5:1 C5:1 | r:4 | r:3 A4:1 | B4:2 r:2 | r:4 | r:2 G5:1 E5:1 | r:4 | G4:1 B4:1 E5:2",t0,b,.30)
+        if k==5: sing('tpt',m,t0,b,.46)
+        if k==7: sing('flute',m,t0,b,.46);sing('vibe',m,t0,b,.34,-12)
+        t0+=len(c)*4*b
+names=list(ins);chan=lambda i:9 if i in('drum','shk') else names.index(i)
 end=max(t+d for _,t,d,_,_ in ev)+3.5;m=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();m.tracks.append(tr);q=[];cc=lambda c,a,v:mido.Message('control_change',channel=c,control=a,value=int(v))
 for i in names:
-    c=chan(i);g,vol,pan=ins[i];q+=[(0,0,mido.Message('program_change',channel=c,program=g)),(0,0,cc(c,7,vol)),(0,0,cc(c,10,64+60*pan)),(0,0,cc(c,91,wet if i not in('bass','drum') else wet*.5))]
-    if i in('pad','choir','low','trem','cello','fiddle','horn','clar','bcl','men','men2','tpt','acc','cb'): # those that hold a note come in from nothing and ease off
+    c=chan(i);g,vol,pan=ins[i];q+=[(0,0,mido.Message('program_change',channel=c,program=g)),(0,0,cc(c,7,vol)),(0,0,cc(c,10,64+60*pan)),(0,0,cc(c,91,wet if i not in('bass','drum','shk') else wet*.5))]
+    if i in('pad','choir','low','trem','str','flute','cello','fiddle','horn','clar','bcl','men','men2','tpt','acc','cb'): # those that hold a note come in from nothing and ease off
         tt=np.arange(0,end,.03);w=np.ones(len(tt));far=-9
         for t,d in sorted({(round(t,2),round(d,2)) for k,t,d,p,v in ev if k==i}):
-            bed=i in('pad','choir','low','trem','cb');new=t-far>1.;rise=(3. if bed else .9) if new else .35;lo=(.05 if bed else .25) if new else .75
+            bed=i in('pad','choir','low','trem','cb','str');new=t-far>1.;rise=(3. if bed else .9) if new else .35;lo=(.05 if bed else .25) if new else .75
             if new or d>.9 and not bed: k=(tt>=t-.03)&(tt<t+rise);w[k]=np.minimum(w[k],lo+(1-lo)*np.sin(np.clip((tt[k]-t)/rise,0,1)*np.pi/2)**2)
             if d>.9 and not bed: k=(tt>t+d*.7)&(tt<=t+d);w[k]*=1-.35*(tt[k]-t-d*.7)/(d*.3)
             far=max(far,t+d)

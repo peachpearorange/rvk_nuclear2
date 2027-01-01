@@ -20,7 +20,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk, crafting, Kubbur, everything on screen |
 | `intro.rs` `weather.rs` `audio.rs` `save.rs` | title and film, weather, all sound and music, saving |
 | `dagbok.rs` `web/dagbok.js` | the play log: lines noted with `gl::note`, sent only if the player has said yes; N writes a comment with a picture and `see()`. Kept by `tools/dagbok_server.sh` on the server, read with `tools/dagbok.py`. `tp x y z heading pitch` goes to a line of it. Off with `?manual`, on with `?dagbok` |
-| `tools/song/` `web/music/` | music made ahead of time for recorded instruments (FluidR3 soundfont): `SOFT=.62 play.py mine.json recorded OUT 60 0` is `reid.mp3`; `fight.py 1 OUT` is `bardagi.mp3` (from `OUT_game.wav`, with 0.2 s before and after the lap); `songs.py NAME OUT`: six more.  Needs fluidsynth, numpy, scipy, soundfile, mido |
+| `tools/song/` `web/music/` | music made ahead of time for recorded instruments (FluidR3 soundfont): `SOFT=.62 play.py mine.json recorded OUT 60 0` is `reid.mp3`; `fight.py 1 OUT` is `bardagi.mp3` (from `OUT_game.wav`, with 0.2 s before and after the lap); `songs.py vals OUT` is `vals.mp3` (settlements); its other songs wait for a yes. What the player likes: a clear, warm tune over soft playing, not mood alone.  Needs fluidsynth, numpy, scipy, soundfile, mido |
 | `world.rs` `game.rs` | streaming, the frame, test commands (`cmd`) |
 
 - x east, y up, z south, metres; `map::ll(lat, lon)`. The camera looks along +z and x points left. Heading h (0 = north) is yaw = PI − h.
