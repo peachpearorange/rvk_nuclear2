@@ -33,8 +33,9 @@ export const log = {
   comment() {
     if (log.open || !G) return; const c = document.createElement('canvas'), w = Math.min(1280, G.cv.width), h = Math.round(w * G.cv.height / G.cv.width); c.width = w; c.height = h;
     G.X.frame(.0005, G.cv.width, G.cv.height); c.getContext('2d').drawImage(G.cv, 0, 0, w, h); const pic = c.toDataURL('image/jpeg', .72); log.tap = []; window.cmd('stada'); const st = log.tap.join('\n'); log.tap = null;
-    G.X.blur(); log.open = log.paused = true; const [back, p] = panel(); el('div', 'font-size:28px;color:#7dff9a', tx('ath'), p); const a = el('textarea', 'box-sizing:border-box;width:100%;height:150px;margin:12px 0;padding:10px;background:#060a0b;color:#fff;border:1px solid #5f7a80;border-radius:6px;font:600 22px "Barlow Condensed",sans-serif;resize:none;outline:none', '', p); a.placeholder = tx('vis'); a.maxLength = 4000;
-    el('div', 'font-size:18px;color:#8fa5ab', tx('med'), p); const foot = el('div', 'font-size:18px;color:#8fa5ab;margin-top:6px', tx('lykl'), p); a.focus();
+    G.X.blur(); log.open = log.paused = true; const back = el('div', 'position:fixed;left:0;right:0;bottom:0;z-index:9;box-sizing:border-box;padding:14px max(24px,12vw) 12px;background:#000c;color:#fff;font:600 24px/1.3 "Barlow Condensed",sans-serif', '', document.body), a = el('textarea', 'display:block;box-sizing:border-box;width:100%;max-height:60vh;padding:0;background:none;color:inherit;border:0;font:inherit;resize:none;outline:none;overflow-y:auto', '', back); a.rows = 1; a.placeholder = tx('vis'); a.maxLength = 4000;
+    const fit = () => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 'px' }; a.oninput = fit; fit();
+    const foot = el('div', 'font-size:16px;color:#9fb0b5;margin-top:6px', tx('med') + ' ' + tx('lykl'), back); a.focus();
     const shut = () => { back.remove(); log.open = log.paused = false; G.X.blur(); G.lock() };
     a.onkeydown = e => {
       e.stopPropagation(); if (e.key == 'Escape') { e.preventDefault(); shut() } if (e.key != 'Enter' || e.shiftKey || e.isComposing) return; e.preventDefault(); const t = a.value.trim(); if (!t) return shut();
