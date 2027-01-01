@@ -108,9 +108,14 @@ void main(){
   for(int i=0;i<12;i++){vec4 p=F[24+i*2];if(p.w<=0.)break;vec3 l=p.xyz-vP;float d2=dot(l,l);if(d2>p.w*p.w)continue;float d=sqrt(d2);l/=d;float at=1.-d2/(p.w*p.w);at*=at/(.35+d2);vec3 lc=F[25+i*2].rgb*at;float nl=dot(N,l);nl=sss>0.?clamp((nl+.25)/1.25,0.,1.):max(nl,0.);c+=(dif*nl+(m==42?vec3(0):ggx(N,V,l,rough,f0)))*lc;}
   if(F[9].w>0.&&m!=42){vec3 l=F[9].xyz-vP;float d2=dot(l,l);float d=sqrt(d2);l/=d;float ca=dot(-l,F[10].xyz);float sp=sst(.90,.985,ca)*(.72+.28*sst(.93,.99,ca))+.05*sst(.6,.95,ca);sp*=F[9].w*2.6/(1.+d2*.028);vec3 lc=vec3(1.,.93,.80)*sp;float nl=max(dot(N,l),0.);c+=(dif*nl+ggx(N,V,l,rough,f0)*.7)*lc*mix(ao,1.,.3);}
 #ifdef SKIN
-  if(uO.y>1.5){ // those who shine: light from within, strongest in the veins and where the flesh is thin
-    float k=uO.y-2.;vec3 q=vL*13.;float a=ft(q.xy+q.zz*.7),b=ft(q.zy*1.3+q.xx*.6+9.);float ve=1.-sst(.0,.085,abs(a-b)),pa=sst(.40,.72,ft(vL.xy*6.+vL.z*5.));float th=.45+.55*pow(1.-max(dot(N,V),0.),1.5);
-    bool sk=m==20||m==44||m==51;vec3 g=m==46?vec3(.9,1.,.45)*2.6:sk?vec3(.30,1.,.20)*(.16*th+.9*ve*(.35+pa)+.30*pa):vec3(.25,.9,.18)*.045*(1.+pa);emi+=g*k;if(sk)c*=vec3(.62,.80,.52);}
+  if(uO.y>1.5){ // those who shine, from pale and starved (bl 0) to swollen (bl 1): light through thin skin with the veins dark against it; then burnt skin lit from the chest; then bright sacs on dark skin
+    float e=uO.y-2.,bl=floor(e/10.)*.1,k=e-bl*100.;bool sk=m==20||m==44||m==51;vec3 q=vL*11.+.35*vec3(vn(vL.yz*19.),vn(vL.xz*17.+4.),vn(vL.xy*19.+8.));
+    if(sk){float a=vn(q.xy+q.zz*.8),b=vn(q.zy*.9+q.xx*.7+9.),a2=vn(q.xz*2.3+q.yy*1.7+3.),ve=max(1.-sst(.0,.07,abs(a-b)),.7*(1.-sst(.0,.06,abs(a2-.5)))),pa=sst(.30,.75,vn(vL.xy*9.+vL.zz*7.)*.6+vn(vL.yz*23.+5.)*.4);
+      float lu=dot(vC.rgb,vec3(.3333)),co=m==44?.75:exp(-pow(length((vL-vec3(0.,1.27,.04))*vec3(1.1,1.5,1.)),2.)*9.),f4=sst(.10,.45,bl)*(1.-sst(.60,.95,bl)),hi=sst(.55,.95,bl);bool sac=m==20&&vC.b<.25&&vC.r>.8;float fb=vn(vec2(vL.x*95.+vL.z*70.,vL.y*mix(19.,70.,sst(.5,.9,bl))))*.6+vn(vL.xy*64.+vL.zz*57.)*.4,cr=sst(.25,.62,fb);float lc=dot(c,vec3(.3,.55,.15));c=mix(c,lc*vec3(1.06,1.,.80),.8)*(.40+.85*cr);pa*=.45+.75*cr;
+      vec3 g0=vec3(.56,.66,.20)*(.30+.55*pa)*(1.-.88*ve)*(.55+.6*co),g1=vec3(.14,1.,.20)*(pa*pa*pa*(.15+2.6*co)+.03)*(1.-.5*ve),g2=vec3(.05,.34,.24)*(.25+.5*pa)+vec3(.75,1.,.10)*sst(.62,.85,pa)*(.25+.6*co);
+      vec3 g=mix(mix(g0,g1,f4),g2,hi)*sst(.04,.5,lu);c*=mix(mix(vec3(.95,.92,.62)*(1.-.62*ve),vec3(.22,.21,.14),f4),vec3(.10,.23,.21),hi)*sst(.0,.35,lu);
+      if(sac){float r=pow(max(dot(N,V),0.),1.6),sp=vn(vL.xy*130.+vL.zz*90.);c*=.30;g=mix(vec3(.10,.42,.05),vec3(.95,1.,.30)*1.7,r)*(.55+.6*sp)*(.5+.8*vn(vL.xy*16.+vL.zz*13.));}emi+=g*k*1.15;}
+    else if(m==46){c*=.5;emi+=vec3(.75,1.,.25)*k*mix(.10,2.2,sst(.15,.5,bl));}}
 #endif
   c+=emi;
   if(uO.y>0.&&uO.y<1.5)c=mix(c,vec3(.35,1.,.5)*(.25+pow(1.-abs(dot(N,V)),2.)*1.2),uO.y*.55);

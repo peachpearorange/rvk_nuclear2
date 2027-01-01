@@ -15,6 +15,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
 | `bank.rs` `vault.rs` | the vault under the central bank: lift house, rooms, lift, story flags, where the machines may go (`Nav`); the machines who live there (`Vit`). `?do=salur` starts inside |
 | `dreki.rs` | the five reactor-driven scrap tanks (words in `text/drekar.txt`): street network, gun, atomic shells, things run over (`World::press`) and houses shot at (`World::bite`). `dreki allir`, then `dreki naer N 50`, `dreki til N 12`, `dreki hus`, `dreki skot` |
+| `lysa.rs` | the irradiated who shine (`Sp::Lysa`, "Geislamaður"): one body from starved to swollen, glow (in `lit.frag`), radiation, burst. They sleep in some `nests`. `spawn lysa N DIST SWOLLEN`, `lysa N POSE DIST SWOLLEN` (indoors), `saera 90` (hurt the nearest), `lysur`, `lysutal` |
 | `phys.rs` | boxes, walking, rays |
 | `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
 | `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk (in `text/kall.txt`, `kallad_ID`: an urgent person waves and calls, `Game::hail_step`; `visa_ID`: a neighbour points to them), crafting, Kubbur, everything on screen |
