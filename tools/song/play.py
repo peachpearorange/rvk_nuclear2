@@ -1,13 +1,15 @@
-"""One arrangement, two orchestras: play.py TUNE.json built|recorded OUT [BPM] [CALM 0-2]: 1 thins the guitar and softens everything, 2 also leaves out the horn and most of the strings"""
-import json,sys,subprocess,numpy as np,soundfile as sf
+"""One arrangement, two orchestras: play.py TUNE.json built|recorded OUT [BPM] [CALM 0-2]: 1 thins the guitar and softens everything, 2 also leaves out the horn and most of the strings.
+SOFT=0.7 keeps the guitar and makes all others that much quieter; they fade in, phrase by phrase"""
+import json,sys,os,subprocess,numpy as np,soundfile as sf
 from tunes import chord
-tune=json.load(open(sys.argv[1]));how=sys.argv[2];out=sys.argv[3];R=np.random.default_rng(11);bpm=float(sys.argv[4]) if len(sys.argv)>4 else tune['bpm'];calm=int(sys.argv[5]) if len(sys.argv)>5 else 0;E=60/bpm/3;ev=[]
+tune=json.load(open(sys.argv[1]));how=sys.argv[2];out=sys.argv[3];R=np.random.default_rng(11);bpm=float(sys.argv[4]) if len(sys.argv)>4 else tune['bpm'];calm=int(sys.argv[5]) if len(sys.argv)>5 else 0;soft=float(os.environ.get('SOFT',0));E=60/bpm/3;ev=[]
 def at(e): # time of an eighth note: the pulse breathes, and slows at the end of each section and at the close
     k=e/12;s=0.
     for end in (10,18,26,34): s+=.22*min(max((k-(end-.6))/.6,0),1)
     return e*E+s+.9*max(0,(k-34.5)/1.5)**2+.25
 def add(i,e,d,p,v,j=.008):
     if calm: v*=.82 if i!='whistle' else .9
+    if soft and i!='guitar': v*=soft**.5;j*=.5
     if calm>1 and (i=='horn' or i=='pad' and sec(e)<2): return
     t=at(e)+R.normal()*j;ev.append((i,max(t,0),max(at(e+d)-at(e),.08),int(p),float(np.clip(v*(1+R.normal()*.05),.05,1))))
 def voice(pcs,root,lo=52,hi=69): # four notes under the fingers, near each other
@@ -71,6 +73,19 @@ else:
     SR=44100;pr=dict(guitar=24,bass=32,whistle=79,cello=42,violins=48,pad=49,horn=60);m=mido.MidiFile(ticks_per_beat=480);tr=mido.MidiTrack();m.tracks.append(tr);q=[]
     for c,(i,p) in enumerate(pr.items()): q+=[(0,0,mido.Message('program_change',channel=c,program=p)),(0,0,mido.Message('control_change',channel=c,control=10,value=int(64+PAN[i]*60))),(0,0,mido.Message('control_change',channel=c,control=7,value=dict(guitar=108,bass=100,whistle=84,cello=104,violins=100,pad=74,horn=78)[i])),(0,0,mido.Message('control_change',channel=c,control=91,value=75 if i in('violins','pad','horn') else 45))]
     for i,t,d,p,v in ev: c=list(pr).index(i);vv=int(min(127,30+v*120));q+=[(t,2,mido.Message('note_on',channel=c,note=p,velocity=vv)),(t+d,1,mido.Message('note_off',channel=c,note=p))]
+    if soft: # the players come in from nothing, and every long note swells a little; the strings of a new section take two bars
+        for i in pr:
+            if i in('guitar','bass'): continue
+            c=list(pr).index(i);N=sorted({(round(t,2),d) for k,t,d,p,v in ev if k==i});tt=np.arange(0,end,.03);g=np.ones(len(tt));far=-99.
+            for t,d in N:
+                new=t-far>1.2;long=t-far>6;rise=5. if long and i in('pad','violins') else 2.2 if new else .7;lo=.03 if new else .62
+                if new or d>1.1 and i!='pad': k=(tt>=t-.03)&(tt<t+rise);x=np.clip((tt[k]-t)/rise,0,1);g[k]=np.minimum(g[k],lo+(1-lo)*np.sin(x*np.pi/2)**2)
+                if d>1.1 and i!='pad': k=(tt>t+d*.72)&(tt<=t+d);g[k]*=1-.4*(tt[k]-t-d*.72)/(d*.28)
+                far=max(far,t+d)
+            g*=soft**.5;old=-1
+            for a,b in zip(tt,g):
+                w=int(127*b**.5)
+                if w!=old: q.append((a,0,mido.Message('control_change',channel=c,control=11,value=w)));old=w
     q.sort(key=lambda x:(x[0],x[1]));l=0
     for t,_,g in q: k=int(t*960);g.time=k-l;l=k;tr.append(g)
     tr.append(mido.MetaMessage('end_of_track',time=3000));m.save(out+'.mid');subprocess.run(['fluidsynth','-ni','-g','0.5','-r','44100','-o','synth.reverb.room-size=0.62','-o','synth.reverb.level=0.5','-F',out+'_raw.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',out+'.mid'],capture_output=True);from inst import master;x,_=sf.read(out+'_raw.wav');x=master(x.T[:,:int(end*SR)])

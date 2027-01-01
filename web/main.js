@@ -69,6 +69,8 @@ const env = {
   g_draw: (m, n, o) => vao && gl.drawElements(m, n, gl.UNSIGNED_INT, o), g_draw_inst: (m, n, o, c) => !vao && m >= 0 ? 0 : m < 0 ? gl.drawArraysInstanced(-m, 0, n, c) : gl.drawElementsInstanced(m, n, gl.UNSIGNED_INT, o, c), g_draw_arr: (m, f, n) => gl.drawArrays(m, f, n),
   g_on: c => gl.enable(c), g_off: c => gl.disable(c), g_blend: (s, d) => gl.blendFuncSeparate(s, d, gl.ONE, gl.ONE_MINUS_SRC_ALPHA), g_depth: (f, w) => { gl.depthFunc(f); gl.depthMask(!!w) }, g_cull: m => gl.cullFace(m), g_view: (x, y, w, h) => gl.viewport(x, y, w, h), g_clear: (m, r, g, b, a) => { gl.clearColor(r, g, b, a); gl.clear(m) }, g_color: m => gl.colorMask(!!m, !!m, !!m, !!m), g_poff: (a, b) => gl.polygonOffset(a, b), g_scis: (x, y, w, h) => gl.scissor(x, y, w, h),
   a_buf: (id, p, n, rate, ch) => { const d = f32().slice(p >> 2, (p >> 2) + n), o = { d, rate, ch }; AC ? env.a_mk(id, o) : pend[id] = o },
+  // music made ahead of time (tools/song): fetched once the game has made all its other sounds
+  a_song: async (id, k) => { try { const r = await fetch(['./music/reid.mp3'][k]); if (!r.ok) throw r.status; const d = await r.arrayBuffer(); while (!AC) await new Promise(f => setTimeout(f, 200)); bufs[id] = await AC.decodeAudioData(d) } catch (e) { console.warn('song', k, e) } },
   a_mk: (id, { d, rate, ch }) => { const n = d.length / ch | 0, b = AC.createBuffer(ch, n, rate); for (let c = 0; c < ch; c++) { const o = b.getChannelData(c); for (let i = 0; i < n; i++) o[i] = Math.max(-1, Math.min(1, num(d[i * ch + c]))) } bufs[id] = b },
   a_play: (id, g, rate, x, y, z, pos, loop, lp, bs) => {
     if (!AC || !bufs[id] || AC.state != 'running') return 0; if (!loop && bs != 2) { if (shots > 40) return 0; shots++ }
