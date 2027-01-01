@@ -60,7 +60,8 @@ pub fn big(m: &Map, g: &mut Gfx, sz: &Sizes, c: usize, taken: &[(V2, f32)]) -> (
     // slabs and beams where houses came down
     for j in 0..16 { for i in 0..16 { let p = cc + v2((i as f32 + s.r.f()) * 4. - BC / 2., (j as f32 + s.r.f()) * 4. - BC / 2.); let rb = m.rubble_at(p.x, p.y); if rb < 0.22 || !s.r.p((rb * 0.42).min(0.5)) { continue } if m.bld_at(p).is_some_and(|b| !m.b[b].flat) || !s.clear(p, 0.9) { continue } let k = *s.r.pick(&[P::CHUNK1, P::CHUNK2, P::SLAB, P::SLAB2, P::REBAR, P::PLANKS, P::BRICKS, P::CHUNK1]); let a = s.r.f() * TAU; if matches!(k, P::REBAR | P::PLANKS | P::BRICKS) { s.lie(k, p, a, Use::Deco); } else { let t = v2(s.r.s(0.45), s.r.s(0.45)); let z = s.r.r(0.7, 1.4); let i = s.put(k, p, a, t, z, Use::Deco); s.f.th[i].t.o.y -= 0.12 } } }
     for &(bi, sg) in barcell(m, c).iter() { let br = &m.bars[bi as usize]; let (p0, p1) = (br.p[sg as usize], br.p[sg as usize + 1]); fence(&mut s, &mut b, br.k, br.h, p0, p1, pw) }
-    (s.f, b)
+    let seed = c as u32 * 31 + 17; let s = std::cell::RefCell::new(s); crate::skuta::strew(m, cc, BC / 2., seed, |q| s.borrow().clear(q, 0.35), |k, q, a, t, u| { let mut s = s.borrow_mut(); let i = s.put(k, q, a, t, 1., u); s.f.th[i].t.o.y += if t.y > 1. { 0.06 } else { 0.02 }; });
+    (s.into_inner().f, b)
 }
 fn barcell(m: &Map, c: usize) -> Vec<(u16, u16)> { static mut G: Option<Vec<Vec<(u16, u16)>>> = None; unsafe { if G.is_none() { let mut g = vec![vec![]; NX * NZ]; for (i, b) in m.bars.iter().enumerate() { for k in 0..b.p.len() - 1 { if let Some(c) = cell((b.p[k] + b.p[k + 1]) / 2.) { g[c].push((i as u16, k as u16)) } } } G = Some(g) } G.as_ref().unwrap()[c].clone() } }
 fn fence(s: &mut S, b: &mut Mb, k: u8, h: f32, p0: V2, p1: V2, pw: f32) {

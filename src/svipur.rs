@@ -3,10 +3,10 @@ use crate::{camp::Camp, fit::*, game::*, item::*, map::*, mesh::{mat::*, *}, m::
 const KEY: u64 = 8 << 20;
 /// the note, where, how much room it needs and how it is built
 type Sc = (&'static str, f64, f64, f32, fn(&mut Set));
-const ALL: [Sc; 13] = [
+const ALL: [Sc; 14] = [
     ("vi_1", 64.1441, -21.9290, 5.0, heli), ("vi_2", 64.1534, -21.9440, 3.6, fish), ("vi_3", 64.1392, -21.9205, 5.0, school), ("vi_4", 64.1425, -21.9155, 3.0, watch), ("vi_6", 64.1385, -21.9020, 6.0, grave),
     ("vi_7", 64.1365, -21.9330, 4.4, ambulance), ("vi_8", 64.1487, -21.9405, 3.4, stall), ("vi_9", 64.1462, -21.9235, 3.0, radio), ("vi_10", 64.1448, -21.9195, 2.4, chess), ("vi_11", 64.1515, -21.9490, 3.2, wash),
-    ("vi_12", 64.1408, -21.9110, 1.8, aron), ("vi_13", 64.1440, -21.9430, 3.0, guard), ("vi_14", 64.1411, -21.9335, 3.4, dentist) ];
+    ("vi_12", 64.1408, -21.9110, 1.8, aron), ("vi_13", 64.1440, -21.9430, 3.0, guard), ("vi_14", 64.1411, -21.9335, 3.4, dentist), ("vi_15", 64.1439, -21.9159, 2.4, post) ];
 struct Set<'a> { b: Mb, f: Fit, t: T, m: &'a Map, sz: &'a Sizes, note: Use, r: Rng }
 impl Set<'_> {
     fn g(&self, x: f32, z: f32) -> f32 { let p = self.t.p(v3(x, 0., z)); self.m.height(p.x, p.z) - self.t.o.y }
@@ -46,6 +46,8 @@ fn aron(s: &mut Set) { s.put(P::LAMPA, 0., 0., 0., Use::Deco); let y = s.g(0., 0
 fn guard(s: &mut Set) { s.bx(v3(-1.8, 0.5, 0.), v3(0.2, 1., 0.2), 0xb0a8a0, WOOD); let y = s.g(-1.8, 0.); s.b.with(T::ypr(v3(-1.8, y + 1.0, 0.12), 0., 0., 0.95), |b| for i in 0..8 { b.m(if i % 2 == 0 { 0xa83428 } else { 0xb8b6ac }, WOOD); b.cb(v3(0.25 + i as f32 * 0.42, 0., 0.), v3(0.42, 0.09, 0.05)) }); s.put(P::ARMCHAIR, -2.4, -1.1, 0.4, Use::Seat); s.put(P::BARRELSTOVE, -1.2, -1.5, 0., Use::Deco); s.put(P::SAFE, -3.1, -0.3, 1.2, Use::Deco); s.item("kaffikanna", -1.2, 0.87, -1.4, 0.); s.put(P::BOXES, -3.0, -1.9, 0.4, Use::Loot(Lk::Box, 0)); s.paper(-3.1, 0.74, -0.3, 0.2) }
 fn dentist(s: &mut Set) { let y = s.g(0., 0.); s.b.with(T::new(v3(0., y, 0.), 0.3), |b| { b.m(0x9aa4a2, METAL); b.lathe(O, &[(0.34, 0.), (0.34, 0.05), (0.10, 0.09), (0.09, 0.42)], 16); b.m(0x3a6a62, LEATHER); b.rbox(v3(0., 0.52, 0.05), v3(0.56, 0.13, 0.62), 0.05); b.with(T::ypr(v3(0., 0.56, -0.26), 0., -0.55, 0.), |b| { b.rbox(v3(0., 0.36, 0.), v3(0.52, 0.76, 0.12), 0.05); b.rbox(v3(0., 0.86, 0.02), v3(0.28, 0.2, 0.11), 0.05) }); b.with(T::ypr(v3(0., 0.50, 0.36), 0., 0.5, 0.), |b| b.rbox(v3(0., -0.02, 0.32), v3(0.46, 0.10, 0.68), 0.04)); for x in [-0.34, 0.34] { b.m(0x2e3230, LEATHER); b.rbox(v3(x, 0.76, 0.), v3(0.09, 0.06, 0.46), 0.02); b.m(0x9aa4a2, METAL); b.cyl(v3(x, 0.52, -0.1), v3(x, 0.74, -0.1), 0.02, 0.02, 7) } b.m(0xa8b0ac, METAL); b.tube(&[(v3(0.6, 0., -0.4), 0.035), (v3(0.6, 1.6, -0.4), 0.03), (v3(0.45, 1.95, -0.2), 0.025), (v3(0.1, 1.9, 0.1), 0.025)], 8, true); b.with(T::ypr(v3(0.1, 1.84, 0.1), 0., 0.3, 0.), |b| b.lathe(O, &[(0.05, 0.1), (0.17, 0.04), (0.18, 0.), (0., 0.03)], 16)) });
     s.f.cols.push(Obb::new(s.t * T::at(v3(0., y + 0.4, 0.1)), v3(0.35, 0.4, 0.6), METAL)); s.f.th.push(Thing::new(P::CHAIR as u16, s.t * T::new(v3(1.3, y, 0.6), -1.9), Use::Seat, 1.)); s.put(P::COFFEE, -1.0, 0.1, PI / 2., Use::Deco); s.item("tong", -1.0, 0.43, 0.3, 0.7); s.item("brennivin", -1.05, 0.43, -0.2, 0.); s.put(P::BENCH, 0.5, 3.2, PI, Use::Seat); let y = s.g(-1., 0.1); for i in 0..9 { s.b.m(0xc0b8a0, PLASTIC); s.b.ball(v3(-1.0 + (i % 3) as f32 * 0.03, y + 0.43, 0.02 + (i / 3) as f32 * 0.03), v3(0.008, 0.009, 0.007), 6, 0., 0.) } s.paper(-0.9, 0.43, 0.48, 0.4) }
+/// where the one who carried the post charged the scooter
+fn post(s: &mut Set) { s.put(P::GENERATOR, 0.9, -0.6, 0.2, Use::Deco); s.put(P::SKUTA, -0.3, 0.2, 0.9, Use::Skuta(u16::MAX)); s.put(P::CRATE, -1.3, -0.8, 0.2, Use::Loot(Lk::Mail, 0)); let h = s.sz.0[P::CRATE as usize].1.y; s.item("rafhlada", -1.45, h, -0.75, 0.3); s.item("rafhlada", -1.38, h, -0.9, 1.2); s.paper(-1.12, h + 0.005, -0.78, 0.3) }
 /// where each of them stands, and the ways down that stand by themselves: chosen once, before the streets are furnished
 pub fn places(m: &Map, camps: &[Camp]) -> (Vec<Option<T>>, Vec<Option<T>>, Vec<(V2, f32)>) {
     let mut set: Vec<(V2, f32)> = vec![]; let mut find = |c: V2, r: f32, near: f32, porch: bool| -> Option<T> {

@@ -1,6 +1,6 @@
 //! Furnishing: what stands in each room, on the tables and behind the doors.
 use crate::{bld::*, gfx::*, item::*, m::*, map::*, props::P, phys::*};
-#[derive(Clone, Copy, PartialEq, Debug)] pub enum Use { Deco, Loot(Lk, u8), Door { lock: u8, w: f32, h: f32, ext: bool }, Bed, Seat, Work(u8), Fire, Term(u8), Item(u16, u16), Note(u16), Water, Talk(u16), Radio, Piano, Lift(u8), Hatch(u8), Rofi(u8) }
+#[derive(Clone, Copy, PartialEq, Debug)] pub enum Use { Deco, Loot(Lk, u8), Door { lock: u8, w: f32, h: f32, ext: bool }, Bed, Seat, Work(u8), Fire, Term(u8), Item(u16, u16), Note(u16), Water, Talk(u16), Radio, Piano, Lift(u8), Hatch(u8), Rofi(u8), /** a scooter: which of the player's, or u16::MAX for one on the pavement */ Skuta(u16) }
 #[derive(Clone, Copy, Debug)] pub struct Thing { pub m: u16, pub t: T, pub u: Use, pub id: u64, pub sky: f32, pub tint: [f32; 3], pub st: u8 } // st: 0 as made, 1 open/used, 2 gone
 impl Thing { pub fn new(m: u16, t: T, u: Use, sky: f32) -> Thing { let k = |v: f32| (v * 20.).round() as i32 as u64 & 0xfffff; Thing { m, t, u, id: k(t.o.x) | k(t.o.y) << 20 | k(t.o.z) << 40 | (m as u64 & 15) << 60, sky, tint: [1.; 3], st: 0 } } pub fn inst(&self) -> Inst { Inst::new(&self.t, self.tint, self.sky) } }
 #[derive(Default)] pub struct Fit { pub th: Vec<Thing>, pub cols: Vec<Obb>, pub lights: Vec<Light>, pub nests: Vec<(V3, u8, f32)> } // nests: position, kind, radius (sleeping vermin and squatters)

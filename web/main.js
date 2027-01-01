@@ -81,7 +81,7 @@ const env = {
     if (!AC || !bufs[id] || AC.state != 'running') return 0; if (!loop && bs != 2) { if (shots > 40) return 0; shots++ }
     const v = { id, gain: num(g), rate: Math.max(.1, num(rate, 1)), pos: pos ? [num(x), num(y), num(z)] : null, loop: !!loop, lp, bs }; v.i = voices.add(v); start(v); return v.i
   },
-  a_set: (i, g, rate, x, y, z, lp) => { const v = voices.get(i); if (!v || v.stop) return; v.gain = num(g); v.lp = lp; v.gl.to(v.gain, .15); if (v.ka) { const k = bright(lp); v.ka.to(k, .2); v.kb.to(1 - k, .2) } },
+  a_set: (i, g, rate, x, y, z, lp) => { const v = voices.get(i); if (!v || v.stop) return; v.gain = num(g); v.lp = lp; v.gl.to(v.gain, .15); if (v.s.playbackRate && Math.abs(num(rate, 1) - v.rate) > .004) { v.rate = Math.max(.1, num(rate, 1)); v.s.playbackRate.setTargetAtTime(v.rate, now(), .08) } if (v.ka) { const k = bright(lp); v.ka.to(k, .2); v.kb.to(1 - k, .2) } },
   a_stop: (i, fade) => { const v = voices.get(i); if (!v || v.stop) return; v.stop = 1; v.gl.to(0, fade + .02); v.s.stop(now() + fade + .06) },
   a_ear: (x, y, z, fx, fy, fz) => { if (!AC || !Number.isFinite(x + y + z + fx + fy + fz)) return; const l = AC.listener; if (l.positionX) { l.positionX.value = x; l.positionY.value = y; l.positionZ.value = z; l.forwardX.value = fx; l.forwardY.value = fy; l.forwardZ.value = fz } else { l.setPosition(x, y, z); l.setOrientation(fx, fy, fz, 0, 1, 0) } },
   a_bus: (b, g) => { BG[b] = g; if (AC && bus[b]) bus[b].v.to(g, .15) }, a_verb: w => { if (AC) verb.wet.to(w, .4) },

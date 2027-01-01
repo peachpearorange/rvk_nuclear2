@@ -50,12 +50,12 @@ impl Game {
     /// the place under the cross on the map, if you have been there
     fn trek_to(&self) -> Option<V2> { let c = self.kub.mc; self.q.places.iter().min_by(|a, b| a.p.dist(c).total_cmp(&b.p.dist(c))).filter(|p| p.p.dist(c) < self.kub.mz * 0.06 + 20. && self.q.has(&format!("kom_{}", p.id))).map(|p| p.p) }
     /// walk or ride to a place you know: the screen is black, the hours go by, and those who follow you come along
-    fn trek_go(&mut self, to: V2) {
+    pub fn trek_go(&mut self, to: V2) {
         let me = self.p.pos.xz(); let d = me.dist(to); let ride = self.p.ride; let near = |m: &Mob| !m.dead() && (m.st == St::Fight && m.near < 60. || m.near < 22. && m.st != St::Sleep && self.enemy(m, Fac::You, YOU)); let no = if self.mobs.iter().any(near) { "ferdast_ovinir" } else if self.p.inside > 0.5 { "ferdast_inni" } else if d < 60. { "ferdast_hingad" } else { "" };
         self.kub_close(); if no != "" { self.say(tx(no)); return }
         // out on a street or open ground in front of it
         let m = &self.w.map; let mut at = to; let mut best = 1e9; for i in 0..240 { let a = i as f32 * 2.399; let q = to + v2(a.cos(), a.sin()) * (9. + i as f32 * 0.4); if m.water(q.x, q.y).is_some() || m.bld_at(q).is_some_and(|b| !m.b[b].flat) { continue } let road = m.near_road(q, 5).is_some_and(|r| r.0.dist(q) < r.2); let s = 4. + i as f32 * 0.4 + if road { 0. } else { 14. }; if s < best { best = s; at = q } }
-        let h = d * 1.3 / if ride.is_some() { 9000. } else { 4200. }; self.advance(h); self.sky.step(h * 40., self.t); let hp = self.p.hp; self.needs(h, false); self.p.hp = self.p.hp.max(hp.min(10.)); self.p.pos = at.y(self.w.map.stand(at.x, at.y) + 0.05); self.p.v = O; self.p.vy = 0.; let f = to - at; if f.len() > 0.5 { self.p.yaw = f.x.atan2(f.y) } self.p.pitch = 0.; for m in &mut self.mobs { if m.fol && !m.dead() && m.near < 80. || Some(m.id) == ride { m.pos = self.p.pos; m.path.clear() } }
+        /* a scooter goes as far as its charge, the rest is pushed */ let way = d * 1.3; let h = if ride == Some(crate::skuta::SKUT) { let on = self.skut_spend(way); on / 16000. + (way - on) / 4200. } else { way / if ride.is_some() { 9000. } else { 4200. } }; self.advance(h); self.sky.step(h * 40., self.t); let hp = self.p.hp; self.needs(h, false); self.p.hp = self.p.hp.max(hp.min(10.)); self.p.pos = at.y(self.w.map.stand(at.x, at.y) + 0.05); self.p.v = O; self.p.vy = 0.; let f = to - at; if f.len() > 0.5 { self.p.yaw = f.x.atan2(f.y) } self.p.pitch = 0.; for m in &mut self.mobs { if m.fol && !m.dead() && m.near < 80. || Some(m.id) == ride { m.pos = self.p.pos; m.path.clear() } }
         self.pin = None; self.trek = Some((at, to, 0.)); self.fadev = 1.; self.popt = self.t; self.snd(Snd::Cloth, None, 0.5, 0.8)
     }
     /// wait in the dark until the streets are there, then find room to stand

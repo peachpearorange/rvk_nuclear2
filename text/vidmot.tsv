@@ -200,6 +200,15 @@ radd24	Þú tókst kjöt í fyrsta sinn. Ég færði það undir mat.
 radd25	Þú stóðst af þér banahögg. Dánartími strikaður út.
 radd26	Kjarnasprengja. Haltu þig bak við steyptan vegg þar til vælið þagnar.
 radd27	Þú ert of nálægt skriðdrekanum. Geislunin kemur frá opnum kjarnaofni hans.
+radd28	Þetta er fyrsta ferðin þín á hjólinu. Ein rafhlaða dugar í um kílómetra.
+radd29	Hleðslan er búin. Þú getur enn látið hjólið renna niður brekkur.
+radd30	Þú skildir hjólið eftir við aflgjafa. Það hleðst á meðan þú ert í burtu.
+radd31	Kjarnasellan er komin í hjólið. Þú þarft ekki lengur að hugsa um að hlaða það.
+skuta	Rafhlaupahjól
+skuta_a	Stíga á
+skuta_hl	Hlaða
+skuta_i	í hleðslu
+skuta_tom	hleðslan búin
 hledsla1	W, A, S og D færa þig áfram, til vinstri, aftur á bak og til hægri, í þeirri röð.
 hledsla2	Haltu Shift niðri til að spretta úr spori. Slasaður fótur setur strik í reikninginn.
 hledsla3	„Ef þú ert að flýta þér niður á Hlemm skaltu ekki segja það fyrr en hún er búin að vigta.“ Dís
