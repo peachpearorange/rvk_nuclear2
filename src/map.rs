@@ -20,7 +20,7 @@ pub fn armour(x: f32, z: f32) -> bool { x > -190. && x < 2190. && z < -640. && z
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)] #[repr(u8)]
 pub enum Kind { #[default] House, Apart, Garage, Commercial, Retail, Service, Office, School, Uni, Roof, Hangar, Hotel, Church, Hospital, Public, Industrial, Shed, Construction, Kinder, Museum, Theatre, Sports }
 #[derive(Clone, Debug, Default)]
-pub struct Bld { pub fac: Option<(u32, u8)>, pub r: Vec<V2>, pub kind: Kind, pub lev: u8, pub h: f32, pub col: [u8; 3], pub roof: u8, pub year: u16, pub name: String, pub adr: String, pub id: u64, pub c: V2, pub rad: f32, pub y0: f32, pub ylow: f32, pub dmg: f32, pub dir: V2, pub seed: u32, pub area: f32, pub land: u8, pub flat: bool, pub burnt: bool, pub keep: bool, pub semi: bool, pub shop: Vec<u32>, pub ang: f32 }
+pub struct Bld { pub fac: Option<(u32, u8)>, pub r: Vec<V2>, pub kind: Kind, pub lev: u8, pub h: f32, pub col: [u8; 3], pub roof: u8, pub year: u16, pub name: String, pub adr: String, pub id: u64, pub c: V2, pub rad: f32, pub y0: f32, pub ylow: f32, pub dmg: f32, pub dir: V2, pub seed: u32, pub area: f32, pub land: u8, pub flat: bool, pub burnt: bool, pub keep: bool, pub semi: bool, pub shop: Vec<u32>, pub ang: f32, /* what shells have taken out since: where, how wide */ pub hits: Vec<(V3, f32)> }
 pub struct Road { pub k: u8, pub w: f32, pub fl: u8, pub lanes: u8, pub name: String, pub p: Vec<V2> }
 pub struct Area { pub k: u8, pub name: String, pub p: Vec<V2> }
 pub struct Bar { pub k: u8, pub h: f32, pub p: Vec<V2> }

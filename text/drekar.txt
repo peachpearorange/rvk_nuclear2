@@ -1,0 +1,115 @@
+0 | nafn | Sæfari
+0 | malad | MAÐUR FYRIR BORÐ
+0 | gata | Við vorum tólf þegar við létum úr höfn.
+0 | gata | Ég fæ aldrei nema ellefu þegar ég tel.
+0 | gata | Ég taldi mig með.
+0 | gata | Síðast sá ég hann aftur á skuti.
+0 | gata | Hann var í gulum stakk og með svarta húfu.
+0 | gata | Í vestanátt rekur allt hingað inn.
+0 | gata | Ég tek aðra ferð meðfram garðinum.
+0 | gata | Það þarf að lýsa betur upp undir bryggjunum.
+0 | sja | Er þetta hann þarna á milli bílanna?
+0 | sja | Ég sá handlegg. Rétt fyrir framan stefnið.
+0 | sja | Haltu hendinni uppi svo ég sjái þig.
+0 | sja | Þarna er eitthvað gult á hreyfingu.
+0 | sja | Ég skýt upp ljósi. Haltu í hringinn.
+0 | skot | Nú sé ég alveg inn í húsin.
+0 | skot | Það var bara stakkurinn. Hann er tómur.
+0 | skot | Ég sé ekkert fyrir reyknum lengur.
+0 | skot | Ég set kross á kortið þar sem ég sá hann.
+0 | hittur | Það er barið í byrðinginn.
+0 | hittur | Ég heyri í þér stjórnborðsmegin.
+0 | hittur | Berðu aftur í síðuna. Ég þarf að finna þig.
+0 | daudi | Nú þagnar vélin. Þá heyri ég kannski í honum.
+1 | nafn | Guli vagninn
+1 | malad | BÖRN Í FORGANGI
+1 | gata | Hlemmur. Hér tökum við bara börn.
+1 | gata | Þrjú í hverju sæti. Þau minnstu í miðjunni.
+1 | gata | Foreldrarnir koma með næsta vagni.
+1 | gata | Það átti að opna byrgið klukkan sex.
+1 | gata | Ég má ekki hleypa þeim út fyrr en dyrnar opnast.
+1 | gata | Það er enn lokað. Við förum aftur upp í Hlíðar.
+1 | gata | Ég verð að halda á þeim hita.
+1 | gata | Það er orðið hljótt hérna aftur í.
+1 | sja | Er einhver með barn þarna á horninu?
+1 | sja | Þú þarna. Er búið að opna byrgið?
+1 | sja | Farðu frá dyrunum. Það er orðið fullt.
+1 | sja | Ég þarf að komast þarna í gegn með börnin.
+1 | sja | Frá vagninum. Ég get ekki beðið lengur.
+1 | skot | Sitjið í sætunum. Þetta er búið.
+1 | skot | Það fór rúða aftur í. Færið ykkur framar.
+1 | skot | Nú er pláss til að beygja.
+1 | skot | Við reynum aftur við byrgið.
+1 | hittur | Öll niður á gólf.
+1 | hittur | Það kemst ekkert í gegnum plöturnar.
+1 | hittur | Hættið að skjóta. Ég er með börn í vagninum.
+1 | daudi | Ég sauð báðar hurðirnar fastar. Þið verðið að fara út um gluggann hjá mér.
+2 | nafn | Hefillinn
+2 | malad | HALDIÐ AKBRAUT AUÐRI
+2 | gata | Það þarf að halda einni akrein opinni vestur.
+2 | gata | Sjúkrabíllinn er á leiðinni að austan.
+2 | gata | Þeir kölluðu frá Selfossi klukkan fjögur.
+2 | gata | Það er kona í bílnum sem þarf að komast í aðgerð.
+2 | gata | Miklabrautin er fær að Kringlunni.
+2 | gata | Það hrynur úr þessum gafli um leið og ég er farinn.
+2 | gata | Ég ýti þessu öllu upp á miðeyjuna.
+2 | gata | Þeir þurfa þrjá metra. Ég gef þeim fjóra.
+2 | sja | Upp á gangstétt. Haltu þig þar.
+2 | sja | Það er enn umferð á lokaða kaflanum.
+2 | sja | Ég þarf alla breiddina þarna við hornið.
+2 | sja | Farðu út fyrir kantsteininn. Ég tek allt hitt.
+2 | sja | Sjúkrabíllinn má hvergi þurfa að hægja á sér.
+2 | skot | Þarna fór kantsteinninn líka.
+2 | skot | Ég þarf að fylla upp í þetta áður en þeir koma.
+2 | skot | Aðra ferð með tönnina niðri.
+2 | skot | Fært vestur. Ein akrein.
+2 | hittur | Það glamrar í tönninni.
+2 | hittur | Nú er aftur komið járn út um alla götu.
+2 | hittur | Ég stöðva ekki hér. Þeir eru alveg að koma.
+2 | daudi | Ég kemst ekki út í kant. Segið þeim að taka vinstri akreinina.
+3 | nafn | Sóti
+3 | malad | SMITAÐ SORP
+3 | gata | Það var settur rauður kross á hvert hús þar sem veikin kom upp.
+3 | gata | Það er búið að mála yfir suma krossana.
+3 | gata | Ég man húsnúmerin í Vogunum.
+3 | gata | Þeir sögðu að það dygði að taka rúmfötin.
+3 | gata | Svo veiktust báðir mennirnir sem báru þau út.
+3 | gata | Nú tek ég allt innbúið.
+3 | gata | Ef það bærist enn eitthvað inni þarf að brenna húsið líka.
+3 | gata | Hitinn þarf að ná alveg niður í kjallara.
+3 | sja | Úr hvaða húsi komstu?
+3 | sja | Stansaðu. Láttu mig sjá á þér hálsinn.
+3 | sja | Þarna er komin kúla undir kjálkann.
+3 | sja | Það var búið að loka þessu húsi.
+3 | sja | Nú er smitið komið yfir götuna.
+3 | skot | Það logar á báðum hæðum.
+3 | skot | Kjallaragluggarnir eru enn heilir.
+3 | skot | Það má enginn fara í öskuna.
+3 | skot | Ég strika þetta hús út.
+3 | hittur | Þið verðið að halda ykkur innandyra.
+3 | hittur | Ég opna ekki. Ég er með smitað sorp í bílnum.
+3 | hittur | Það er búið að sjóða fyrir allar lúgur.
+3 | daudi | Ég finn kúlu undir kjálkanum á mér. Hún var ekki þarna í morgun.
+4 | nafn | Hringjarinn
+4 | malad | EITT SLAG Á MANN
+4 | gata | Presturinn las upp nöfnin. Ég sá um klukkuna.
+4 | gata | Ég er enn með listann úr Fossvogskirkju.
+4 | gata | Ég er kominn niður á miðja þriðju síðu.
+4 | gata | Ég bíð með næsta nafn þar til klukkan þagnar.
+4 | gata | Þau sem aldrei fundust fá líka sitt slag.
+4 | gata | Það vantar nöfnin á fólkinu í blokkunum í Breiðholti.
+4 | gata | Ég hef bara númerin á íbúðunum.
+4 | gata | Það er búið að jarða alla hérna megin við lækinn.
+4 | sja | Ég var búinn að hringja fyrir þig.
+4 | sja | Þitt nafn var lesið upp í gær.
+4 | sja | Það stendur hér að þú liggir í Fossvogi.
+4 | sja | Hver hleypti þér upp úr gröfinni?
+4 | sja | Ég sé þig. Ég strika engin nöfn út.
+4 | skot | Nú er komin mold yfir.
+4 | skot | Ég hringi ekki tvisvar fyrir sama mann.
+4 | skot | Þetta var skotið. Nú kemur klukkan.
+4 | skot | Ég held áfram við næsta nafn.
+4 | hittur | Þetta fór í klukkuna. Það slag telst ekki.
+4 | hittur | Það má ekki hringja á milli nafna.
+4 | hittur | Látið klukkuna vera. Ég sé um hana.
+4 | daudi | Það eru sex blöð eftir. Ég sé ekki lengur til að lesa.

@@ -14,6 +14,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `props.rs` `item.rs` `itemmod.rs` `cloth.rs` | models of things, items, weapon parts, clothes and armour |
 | `face.rs` `chara.rs` `beast.rs` | faces from sliders, body and poses, animals, monsters and robots |
 | `bank.rs` `vault.rs` | the vault under the central bank: lift house, rooms, lift, story flags, where the machines may go (`Nav`); the machines who live there (`Vit`). `?do=salur` starts inside |
+| `dreki.rs` | the five reactor-driven scrap tanks (words in `text/drekar.txt`): street network, gun, atomic shells, things run over (`World::press`) and houses shot at (`World::bite`). `dreki allir`, then `dreki naer N 50`, `dreki til N 12`, `dreki hus`, `dreki skot` |
 | `phys.rs` | boxes, walking, rays |
 | `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
 | `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk, crafting, Kubbur, everything on screen |

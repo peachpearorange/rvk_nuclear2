@@ -82,6 +82,11 @@ bryn_bardagi | Það er gat á mér. Á mér sjálfum!
 bryn_bardagi | Hægri fótur á leið aftur á bak!
 bryn_bardagi | Sæktu smið áður en ég kólna í þessu!
 bryn_bardagi | Skrifið skotin á mig. Ég geri upp í kvöld.
+ibui_dag | Heyrirðu beltin skrölta og svo vælið? Drífðu þig af götunni. Ég missti bróður minn þarna.
+ibui_dag | Stattu bak við steyptan vegg. Sá við sundlaugina bjargaði mér.
+ibui_dag | Ég hljóp inn í sundið hjá bakaranum. Þeir elta mann ekkert, þessir bílstjórar.
+ibui_dag | Ég tæmdi heilt magasín í hliðina á honum. Ekki einu sinni rispa.
+ibui_dag | Þeir skutu meira að segja á húsið hennar mömmu. Það hafði staðið autt í tvö ár.
 ibui_dag | Hún bar í nótt. Þau fyrir austan vita hvaða.
 ibui_dag | Það er búið að setja upp kaffi á fjórða vagni.
 ibui_dag | Ef þú mætir honum segðu að ég hafi leitað.

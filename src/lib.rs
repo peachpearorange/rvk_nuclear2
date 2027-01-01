@@ -1,7 +1,7 @@
 #![allow(non_snake_case)]
 //! RVK Nuclear. A single-threaded game that runs in a browser; see CLAUDE.md for a map of the code.
 #![allow(clippy::too_many_arguments, clippy::needless_range_loop, clippy::type_complexity, clippy::missing_safety_doc, dead_code)]
-pub mod m; #[macro_use] pub mod gl; pub mod mesh; pub mod gfx; pub mod map; pub mod phys; pub mod bld; pub mod land; pub mod props; pub mod item; pub mod itemmod; pub mod cloth; pub mod chara; pub mod beast; pub mod vault; pub mod bank; pub mod fit; pub mod street; pub mod face; pub mod weather; pub mod world; pub mod player; pub mod mob; pub mod fx; pub mod combat; pub mod audio; pub mod quest; pub mod camp; pub mod craft; pub mod menu; pub mod ui; pub mod intro; pub mod save; pub mod text; pub mod game;
+pub mod m; #[macro_use] pub mod gl; pub mod mesh; pub mod gfx; pub mod map; pub mod phys; pub mod bld; pub mod land; pub mod props; pub mod item; pub mod itemmod; pub mod cloth; pub mod chara; pub mod beast; pub mod vault; pub mod bank; mod dreki; pub mod fit; pub mod street; pub mod face; pub mod weather; pub mod world; pub mod player; pub mod mob; pub mod fx; pub mod combat; pub mod audio; pub mod quest; pub mod camp; pub mod craft; pub mod menu; pub mod ui; pub mod intro; pub mod save; pub mod text; pub mod game;
 use game::Game;
 static mut G: Option<Box<Game>> = None; static mut DATA: [Vec<u8>; 3] = [vec![], vec![], vec![]]; static mut KEYB: [u8; 64] = [0; 64];
 fn g() -> Option<&'static mut Game> { unsafe { G.as_deref_mut() } }
