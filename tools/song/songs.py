@@ -85,7 +85,7 @@ if name=='krain':
         if k==4: sing('clar',m,t0,b,.54);sing('vibe',"r:2.67 F5:.33 G5:1 | r:4 | r:2.67 D5:.33 F5:1 | r:4 | r:4 | r:4 | r:2.67 D5:.33 F5:1 | r:4",t0,b,.4)
         t0+=len(c)*4*b
 if name=='gata': # walking through the town: a song without words in a minor key that opens into major
-    b=60/88;ins=dict(guitar=(24,104,-.3),bass=(32,92,.05),clar=(71,88,.2),str=(48,74,0),fiddle=(40,84,.3),acc=(21,62,-.15));wet=75
+    b=60/88;ins=dict(guitar=(24,104,-.3),bass=(32,92,.05),clar=(71,70,.2),str=(48,74,0),fiddle=(40,84,.3),acc=(21,62,-.15));wet=75
     A="B4:1.5 E5:.5 G5:2 | F#5:1 E5:1 D5:1.5 B4:.5 | C5:1.5 D5:.5 E5:1 C5:1 | B4:3.5 r:.5 | A4:1.5 B4:.5 C5:1 E5:1 | D5:1 B4:1 G4:2 | A4:1.5 B4:.5 C5:1 A4:1 | B4:3.5 r:.5"
     ca="Em Bm C G Am G Am B7".split();A2=A.rsplit('|',2)[0]+"| F#4:1.5 G4:.5 A4:1 F#4:1 | E4:3.5 r:.5";c2=ca[:6]+["B7","Em"]
     B="D5:1.5 G5:.5 B5:2 | A5:1 G5:1 F#5:1 D5:1 | E5:1.5 F#5:.5 G5:1 E5:1 | D5:3.5 r:.5 | C5:1.5 D5:.5 E5:1 G5:1 | F#5:1 E5:1 D#5:2 | E5:1.5 F#5:.5 G5:1 B5:1 | F#5:3.5 r:.5";cb="G D C G C B7 Em B7".split()
@@ -101,10 +101,10 @@ if name=='gata': # walking through the town: a song without words in a minor key
             for z,p in enumerate([l,pv[0],pv[2],pv[1],low((r+7)%12,45),pv[0],pv[2],pv[1]]): n('guitar',t+z*b/2,(1.8 if z%4==0 else 1.2)*b,p,.50 if z==0 else .40 if z==4 else .30)
             if k>1:
                 for p in pv: n('str',t,4.05*b,p,.30 if k<5 else .38,0)
-        if k in(1,2,4): sing('clar' if k<3 else 'fiddle',m,t0,b,.48)
+        if k in(1,2,4): sing('clar' if k<3 else 'fiddle',m,t0,b,.26 if k<3 else .48)
         if k==3: sing('fiddle',m,t0,b,.50)
-        if k==5: sing('fiddle',m,t0,b,.52);sing('clar',m,t0,b,.40,-12)
-        if k==6: sing('clar',m,t0,b,.48);sing('acc',m,t0,b,.30,-12)
+        if k==5: sing('fiddle',m,t0,b,.52);sing('clar',m,t0,b,.24,-12)
+        if k==6: sing('clar',m,t0,b,.28);sing('acc',m,t0,b,.30,-12)
         t0+=len(c)*4*b
 if name=='bossa': # the kind of record an office would have had on
     b=60/116;ins=dict(gtr=(24,84,-.3),bass=(32,92,0),flute=(73,84,.2),vibe=(11,84,.3),str=(48,62,0),tpt=(59,66,-.15),shk=(40,40,0));wet=55
