@@ -114,6 +114,20 @@ rammar	Rammar á sekúndu
 staekka_letur	Stækka letur
 tonlist	Tónlist
 lyklar	Lyklar
+dagb_titill	Má leikurinn senda gögn um spilunina?
+dagb_texti	Gögnin hjálpa okkur að bæta leikinn og sýna hvert þú ferð í leiknum, hvað þú gerir þar, hversu hratt leikurinn keyrir og hve stór skjárinn er. Við geymum gögnin í mest 180 daga á netþjóni í Þýskalandi og vistum hvorki nafn þitt né IP-tölu. Leikurinn virkar eins þótt þú segir nei. Þú getur breytt þessu síðar undir „Stillingar“ í Kubbi.
+dagb_spurn	Hér geturðu spurt um gögnin eða beðið um að þeim verði eytt:
+dagb_ja	Já, leyfa
+dagb_nei	Nei
+dagb_ath	Athugasemd um leikinn
+dagb_vis	Skrifaðu athugasemd hér…
+dagb_med	Með athugasemdinni fylgja skjámynd og upplýsingar um hvar þú ert í leiknum og hvað er að gerast.
+dagb_lykl	Enter sendir · Shift+Enter byrjar nýja línu · Esc hættir við
+dagb_takk	Athugasemdin er vistuð. Hún gæti verið send aðeins síðar.
+dagb_stilling	Senda spilunargögn
+dagb_a	Já
+dagb_af	Nei
+dagb_n	Skrifa athugasemd
 hledur	Hleð inn…
 bod1	Kubbur til þjónustu. Takið í bæði handföng.
 bod2	Það má styðja undir mig með hnénu.

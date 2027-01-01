@@ -8,7 +8,7 @@ macro_rules! js { ($(fn $n:ident($($a:ident: $t:ty),*) $(-> $r:ty)?;)*) => {
 js! {
     fn js_log(p: *const u8, n: usize); fn js_now() -> f64; fn js_wall() -> f64;
     fn js_store(k: *const u8, kn: usize, p: *const u8, n: usize); fn js_load(k: *const u8, kn: usize, p: *mut u8, cap: usize) -> i32;
-    fn js_ui(what: i32, a: i32);
+    fn js_ui(what: i32, a: i32); fn js_note(p: *const u8, n: usize) -> i32;
     fn js_glyph(font: i32, ch: u32, px: i32, out: *mut u8, met: *mut f32) -> i32;
     fn g_prog(v: *const u8, vn: usize, f: *const u8, fn_: usize) -> i32; fn g_ready(p: i32) -> i32; fn g_use(p: i32); fn g_uloc(p: i32, n: *const u8, l: usize) -> i32;
     fn g_u1i(l: i32, v: i32); fn g_u1f(l: i32, v: f32); fn g_u4f(l: i32, a: f32, b: f32, c: f32, d: f32); fn g_u4fv(l: i32, p: *const f32, n: usize); fn g_um4(l: i32, p: *const f32);
@@ -22,6 +22,8 @@ js! {
 }
 pub fn log(s: &str) { unsafe { js_log(s.as_ptr(), s.len()) } #[cfg(not(target_arch = "wasm32"))] println!("{s}"); }
 #[macro_export] macro_rules! log { ($($a:tt)*) => { $crate::gl::log(&format!($($a)*)) } }
+/// a line for the play log (web/dagbok.js); it is dropped unless the player has said yes. Tells whether it is kept
+pub fn note(s: &str) -> bool { unsafe { js_note(s.as_ptr(), s.len()) != 0 } }
 pub fn now() -> f64 { unsafe { js_now() } }
 pub fn store(k: &str, v: &str) { unsafe { js_store(k.as_ptr(), k.len(), v.as_ptr(), v.len()) } }
 pub fn load(k: &str) -> Option<String> {

@@ -1,4 +1,5 @@
 // Thin bridge between the browser and the game (Rust, WebAssembly). No game logic here.
+import { log as D } from './dagbok.js';
 const cv = document.getElementById('c'), load = document.getElementById('load'), Q = new URLSearchParams(location.search);
 const gl = cv.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: Q.has('shot') });
 const say = t => { load.firstElementChild.textContent = t };
@@ -44,10 +45,10 @@ function audio() {
 }
 let pend = {}, cap = 120; const BG = {};
 const env = {
-  js_log: (p, n) => console.log(str(p, n)), js_now: () => performance.now(), js_wall: () => Date.now(),
+  js_log: (p, n) => { const s = str(p, n); if (D.tap) D.tap.push(s); else console.log(s) }, js_note: (p, n) => { if (D.on && n) D.note(str(p, n)); return +D.on }, js_now: () => performance.now(), js_wall: () => Date.now(),
   js_store: (k, kn, p, n) => { try { localStorage.setItem('rvk.' + str(k, kn), str(p, n)) } catch { } },
   js_load: (k, kn, p, cap) => { let s = null; try { s = localStorage.getItem('rvk.' + str(k, kn)) } catch { } if (s === null) return -1; const b = te.encode(s); if (b.length > cap) return -2; u8().set(b, p); return b.length },
-  js_ui: (w, a) => { if (w == 0) say(`Hleð borgina … ${a}%`); if (w == 1) load.remove(); if (w == 2 && document.pointerLockElement) document.exitPointerLock(); if (w == 3) lock(); if (w == 4) cap = a },
+  js_ui: (w, a) => { if (w == 0) say(`Hleð borgina … ${a}%`); if (w == 1) { load.remove(); setTimeout(() => D.ask(), 300) } if (w == 5) D.set(!D.on); if (w == 2 && document.pointerLockElement) document.exitPointerLock(); if (w == 3) lock(); if (w == 4) cap = a },
   js_glyph: (font, ch, px, out, met) => {
     const c = String.fromCodePoint(ch), s = px * 2; if (gc.width < s) { gc.width = gc.height = s } g2.font = FONTS[font].replace('$', px); g2.clearRect(0, 0, s, s); g2.fillStyle = '#fff'; g2.textBaseline = 'alphabetic';
     const m = g2.measureText(c), l = Math.ceil(m.actualBoundingBoxLeft) + 1, a = Math.ceil(m.actualBoundingBoxAscent) + 1, w = Math.min(s, l + Math.ceil(m.actualBoundingBoxRight) + 1), h = Math.min(s, a + Math.ceil(m.actualBoundingBoxDescent) + 1);
@@ -84,10 +85,10 @@ const grab = () => { if (document.pointerLockElement == cv || performance.now() 
 const lock = () => { const d = document; if (d.fullscreenElement || Q.has('win') || !d.documentElement.requestFullscreen) return grab(); d.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { navigator.keyboard?.lock?.().catch(() => { }); grab() }).catch(grab) };
 const go = () => {
   // a click that only fetches the screen and the mouse does nothing in the game
-  addEventListener('mousedown', e => { audio(); AC.resume(); const had = document.pointerLockElement == cv || !cv.requestPointerLock; lock(); if (had) X.mouse(e.button, 1) }); addEventListener('mouseup', e => X.mouse(e.button, 0)); addEventListener('mousemove', e => { if (document.pointerLockElement == cv) X.motion(e.movementX, e.movementY) });
-  addEventListener('wheel', e => { X.wheel(Math.sign(e.deltaY)); e.preventDefault() }, { passive: false }); addEventListener('contextmenu', e => e.preventDefault());
-  const K = {}; const key = (e, d) => { if (e.repeat) { e.preventDefault(); return } if (/^F(5|11|12)$/.test(e.code)) return; e.preventDefault(); const b = te.encode(e.code); u8().set(b, X.scratch()); X.key(b.length, d) };
-  addEventListener('keydown', e => { audio(); key(e, 1) }); addEventListener('keyup', e => key(e, 0)); addEventListener('blur', () => X.blur()); document.addEventListener('pointerlockchange', () => X.locked(document.pointerLockElement == cv ? 1 : 0)); document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume() })
+  addEventListener('mousedown', e => { if (D.open) return; audio(); AC.resume(); const had = document.pointerLockElement == cv || !cv.requestPointerLock; lock(); if (had) X.mouse(e.button, 1) }); addEventListener('mouseup', e => X.mouse(e.button, 0)); addEventListener('mousemove', e => { if (document.pointerLockElement == cv) X.motion(e.movementX, e.movementY) });
+  addEventListener('wheel', e => { if (D.open) return; X.wheel(Math.sign(e.deltaY)); e.preventDefault() }, { passive: false }); addEventListener('contextmenu', e => e.preventDefault());
+  const K = {}; const key = (e, d) => { if (e.repeat) { e.preventDefault(); return } if (/^F(5|11|12)$/.test(e.code)) return; e.preventDefault(); const b = te.encode(e.code); u8().set(b, X.scratch()); X.key(b.length, d) }; D.go({ X, cv, lock: () => { audio(); AC.resume(); lock() } });
+  addEventListener('keydown', e => { if (D.open) return; audio(); if (e.code == 'KeyN' && !e.repeat && !e.ctrlKey && !e.metaKey) { e.preventDefault(); return D.comment() } key(e, 1) }); addEventListener('keyup', e => { if (!D.open) key(e, 0) }); addEventListener('blur', () => X.blur()); document.addEventListener('pointerlockchange', () => X.locked(document.pointerLockElement == cv ? 1 : 0)); document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume() })
 };
 const saved = () => { try { return (localStorage.getItem('rvk.stillingar') || '').split(' ') } catch { return [] } };
 const size = () => { const s = +(Q.get('scale') || 1), w = Math.max(320, innerWidth * devicePixelRatio * s | 0), h = Math.max(200, innerHeight * devicePixelRatio * s | 0); if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h } };
@@ -99,6 +100,6 @@ const get = async (u, gz) => { const r = await fetch(u); if (!r.ok) throw u + ' 
     data.slice(0, 3).forEach((d, i) => { const p = X.alloc(d.length); u8().set(d, p); X.data(i, p, d.length) });
     window.cmd = s => { const b = te.encode(s); const p = X.alloc(b.length); u8().set(b, p); X.cmd(p, b.length) };
     size(); X.init(cv.width, cv.height, +(Q.get('q') ?? saved()[3] ?? 2)); if (Q.has('do')) cmd(Q.get('do'));
-    go(); let last = performance.now(); let hz = 8; const F = t => { requestAnimationFrame(F); const d = t - was; was = t; if (d > 1 && d < 40) hz += (d - hz) * .02; /* a screen quicker than the cap gets every second or third picture, evenly */ const n = cap ? Math.max(1, Math.round(1000 / hz / cap)) : 1; if (++tick % n) return; size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t }; let was = 0, tick = 0; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
+    go(); let last = performance.now(); let hz = 8; const F = t => { requestAnimationFrame(F); const d = t - was; was = t; if (d > 1 && d < 40) hz += (d - hz) * .02; /* a screen quicker than the cap gets every second or third picture, evenly */ const n = cap ? Math.max(1, Math.round(1000 / hz / cap)) : 1; if (++tick % n) return; if (D.paused) { last = t; return } size(); X.frame(Math.min(.1, Math.max(.0005, (t - last) / 1000)), cv.width, cv.height); last = t }; let was = 0, tick = 0; window.step = (dt, n = 1) => { size(); for (let i = 0; i < n; i++) X.frame(dt, cv.width, cv.height) }; if (Q.has('manual')) window.ready = 1; else requestAnimationFrame(F)
   } catch (e) { console.error(e, e?.stack); say('Eitthvað brotnaði við hleðslu: ' + e) }
 })();
