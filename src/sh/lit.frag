@@ -63,7 +63,7 @@ void main(){
   if(m<32){
     vec2 uv=vUV/SC[m];vec4 A=texture(tA,vec3(uv,m)),nt=texture(tN,vec3(uv,m));
     if(m>=28&&m<=30){alpha=A.a;alb=mix(alb,vec3(dot(alb,vec3(.3,.59,.11)))*vec3(.98,1.02,.90),m==29?.42:.22);rough=.75;sss=.6;if(alpha<.42)discard;}else rough=A.a;
-    if(peb){vec2 q=vUV/.5;vec4 P=texture(tA,vec3(q,6));P.rgb*=.40/max(textureLod(tA,vec3(q,6),5.).rgb,.05);nt=texture(tN,vec3(q,6));A.rgb=mix(vec3(.50),P.rgb*1.3,.7);rough=.9;}
+    if(peb){vec2 q=vUV/.21;vec4 P=texture(tA,vec3(q,6));P.rgb*=.40/max(textureLod(tA,vec3(q,6),5.).rgb,.05);nt=texture(tN,vec3(q,6));A.rgb=mix(vec3(.50),P.rgb*1.3,.5);rough=.9;}
     alb*=A.rgb*A.rgb*4.;if(m<2||m==27)alb*=.80;if(m==7)alb=mix(vec3(dot(alb,vec3(.3,.6,.1))),alb,.62);ao=nt.a;metal=m==9?.35:m==8?.12:0.;
     // tangent frame from derivatives
     vec2 d1=dFdx(vUV),d2=dFdy(vUV);vec3 q1=cross(dpy,N),q2=cross(N,dpx);vec3 T=q1*d1.x+q2*d2.x,Bt=q1*d1.y+q2*d2.y;float iv=inversesqrt(max(max(dot(T,T),dot(Bt,Bt)),1e-20));mat3 TB=mat3(T*iv,Bt*iv,N);

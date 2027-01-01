@@ -174,7 +174,7 @@ let y = base - deep * 0.44; let mut l = std::collections::HashMap::new(); for j 
         for v in &mut self.power { *v += 0.14 }
         for i in 0..self.b.len() { let c = self.b[i].c; let p = self.power_at(c); let e = 24.; let gr = v2(self.power_at(c + v2(e, 0.)) - self.power_at(c - v2(e, 0.)), self.power_at(c + v2(0., e)) - self.power_at(c - v2(0., e))); let dir = ((self.bomb(c).c - c).norm() + gr.norm() * 0.6).norm(); let b = &mut self.b[i]; let r = Rng::new(b.seed); 
             let tough = match b.kind { Kind::Garage | Kind::Shed => -0.1, Kind::Hangar | Kind::Industrial | Kind::Roof => -0.12, Kind::Church | Kind::Hospital | Kind::Public | Kind::Uni => 0.1, _ => 0. } + if b.year > 1935 { 0.04 } else if b.year > 0 { -0.05 } else { 0. };
-            let q = r.f() + r.f() - 1.; b.dmg = (p - tough + q * 0.34).clamp(0.05, 1.); if r.p(0.07) { b.dmg = (b.dmg + 0.35).min(1.) } b.dir = dir; b.flat = b.dmg > 0.93 && p > 0.62; b.burnt = r.p(0.10 + p * 0.38); }
+            let q = r.f() + r.f() - 1.; b.dmg = (p - tough + q * 0.34).clamp(0.05, 1.); if r.p(0.07) { b.dmg = (b.dmg + 0.35).min(1.) } if p < 0.62 { b.dmg = b.dmg.min(0.62) } b.dir = dir; b.flat = b.dmg > 0.93 && p > 0.62; b.burnt = r.p(0.10 + p * 0.38); }
         // floor level: the upper side of a sloping plot decides
         for i in 0..self.b.len() { let b = &self.b[i]; let mut ys = vec![]; for k in 0..b.r.len() { let (p, q) = (b.r[k], b.r[(k + 1) % b.r.len()]); let n = (p.dist(q) / 4.).ceil() as i32; for t in 0..n { let s = p.lerp(q, t as f32 / n as f32); ys.push(self.bil(s.x, s.y)) } } ys.sort_by(f32::total_cmp); let y0 = ys[(ys.len() * 7 / 10).min(ys.len() - 1)] + 0.22; let yl = ys[0]; let b = &mut self.b[i]; let y0 = if b.semi && !b.flat && b.land == 0 { y0 + 0.86 } else { y0 }; b.y0 = y0; b.ylow = yl }
     }
@@ -225,6 +225,11 @@ let y = base - deep * 0.44; let mut l = std::collections::HashMap::new(); for j 
 #[cfg(test)] mod test {
     use super::*; use crate::bld;
     /// no house may have a hole in its lowest floor: the ground is cut away there and one would see into nothing
+    /// behind every inner door there is a place to stand
+    #[test] fn doors_lead_somewhere() {
+        let m = Map::load(&unz("city"), &unz("ground"), &unz("far")); let (mut n, mut bad) = (0, vec![]); for i in (0..m.b.len()).step_by(7) { if !m.b[i].cut() || m.b[i].land != 0 { continue } let pl = bld::plan(&m, i);
+            for w in pl.walls.iter().filter(|w| w.k == bld::Pk::Int) { for o in w.ops.iter().filter(|o| o.t == bld::Ot::Door) { n += 1; for s in [-1., 1.] { let q = w.p((o.u0 + o.u1) / 2., 0.) + w.n * (s * 0.62); let l = pl.local(q.xz()); if !poly_in(&pl.poly, l) || !pl.rooms.iter().any(|r| r.st == w.st && l.x > r.a.x && l.x < r.b.x && l.y > r.a.y && l.y < r.b.y) || pl.walls.iter().any(|v| { let d = (q - v.o).dot(v.n); let u = (q - v.o).dot(v.du); d.abs() < 0.22 && v.st == w.st && u > -0.1 && u < v.us[v.us.len() - 1] + 0.1 && !v.ops.iter().any(|o| matches!(o.t, bld::Ot::Door | bld::Ot::Arch) && u > o.u0 && u < o.u1) }) { bad.push(format!("{i} {} {} st {} {:.0} {:.0}", m.b[i].name, m.b[i].adr, w.st, q.x, q.z)); break } } } } }
+        println!("doors {n}, blocked {}: {:?}", bad.len(), &bad[..bad.len().min(12)]); assert!(bad.len() * 200 < n, "{} of {n}", bad.len()) }
     #[test] fn no_holes() {
         let m = Map::load(&unz("city"), &unz("ground"), &unz("far")); let mut bad = vec![]; let mut n = 0;
         for (i, b) in m.b.iter().enumerate() { if !b.cut() || b.land == 0 && i % 29 != 0 { continue } n += 1; let pl = bld::plan(&m, i);

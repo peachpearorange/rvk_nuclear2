@@ -3,7 +3,7 @@ use crate::{gfx::*, m::*};
 #[derive(Clone, Copy, Debug)] pub struct W { pub cloud: f32, pub fog: f32, pub rain: f32, pub snow: f32, pub wind: f32, pub rad: f32 }
 const fn w(cloud: f32, fog: f32, rain: f32, snow: f32, wind: f32, rad: f32) -> W { W { cloud, fog, rain, snow, wind, rad } }
 /// heiðskírt, skýjað með köflum, alskýjað, súld, rigning, þoka, hvassviðri, slydda, geislabylur
-pub const SKIES: [(W, f32); 9] = [(w(0.12, 0.00012, 0., 0., 2., 0.), 5.), (w(0.45, 0.00014, 0., 0., 4., 0.), 6.), (w(0.86, 0.00028, 0., 0., 4., 0.), 5.), (w(0.95, 0.0011, 0.25, 0., 3., 0.), 2.5), (w(1., 0.0008, 0.8, 0., 7., 0.), 2.), (w(0.9, 0.0085, 0.02, 0., 0.7, 0.), 1.2), (w(0.7, 0.0004, 0., 0., 15., 0.), 1.5), (w(1., 0.0016, 0.35, 0.6, 9., 0.), 0.7), (w(0.97, 0.0026, 0.1, 0., 13., 1.), 0.5)];
+pub const SKIES: [(W, f32); 9] = [(w(0.26, 0.00012, 0., 0., 2., 0.), 3.), (w(0.50, 0.00014, 0., 0., 4., 0.), 8.), (w(0.86, 0.00028, 0., 0., 4., 0.), 5.), (w(0.95, 0.0011, 0.25, 0., 3., 0.), 2.5), (w(1., 0.0008, 0.8, 0., 7., 0.), 2.), (w(0.9, 0.0085, 0.02, 0., 0.7, 0.), 1.2), (w(0.7, 0.0004, 0., 0., 15., 0.), 1.5), (w(1., 0.0016, 0.35, 0.6, 9., 0.), 0.7), (w(0.97, 0.0026, 0.1, 0., 13., 1.), 0.5)];
 pub struct Weather { pub cur: W, pub next: usize, pub left: f32, pub wet: f32, pub lay: f32, pub cloudpos: V2, pub dir: f32, pub gust: f32, pub flash: f32, pub r: Rng, pub fixed: bool }
 impl Weather {
     pub fn new(seed: u32) -> Weather { Weather { cur: SKIES[1].0, next: 1, left: 300., wet: 0., lay: 0., cloudpos: v2(0., 0.), dir: 0.8, gust: 0., flash: 0., r: Rng::new(seed), fixed: false } }
@@ -21,8 +21,8 @@ impl Weather {
         let lat = 64.14f32.to_radians(); let n = 229. + day; let dec = (23.44f32.to_radians()) * ((n - 81.) / 365.25 * TAU).sin(); let ha = (hour - 13.5) / 24. * TAU;
         let body = |dec: f32, ha: f32| { let y = lat.sin() * dec.sin() + lat.cos() * dec.cos() * ha.cos(); let x = -dec.cos() * ha.sin(); let s = lat.sin() * dec.cos() * ha.cos() - lat.cos() * dec.sin(); v3(x, y, s).norm() };
         let sun = body(dec, ha); let moon = body(-dec * 0.6 + 0.15, ha - 2.6 - day * 0.21); let c = self.cur.cloud; let el = sun.y; let day_ = sstep(-0.10, 0.12, el); let low = sstep(0.32, 0.02, el);
-        let clear = sstep(0.93, 0.35, c); let up = sstep(-0.035, 0.05, el); let sunk = v3(1., lerp(0.955, 0.56, low), lerp(0.88, 0.26, low)) * (3.3 * up * lerp(1., 0.62, low) * clear);
-        let zc = v3(0.125, 0.27, 0.62) * lerp(0.72, 0.42, low); let hc = v3(0.52, 0.72, 0.98).lerp(v3(0.98, 0.62, 0.42), low * 0.75) * lerp(0.72, 0.48, low); let g = lerp(0.54, 0.34, sat(self.cur.rain)); let zo = v3(0.66, 0.76, 0.90) * (g * 1.5); let ho = v3(0.80, 0.90, 1.0) * (g * 1.45); let k = sstep(0.25, 0.92, c);
+        let clear = sstep(0.93, 0.35, c); let up = sstep(-0.035, 0.05, el); let sunk = v3(1., lerp(0.955, 0.56, low), lerp(0.88, 0.26, low)) * (3.05 * up * lerp(1., 0.62, low) * clear);
+        let zc = v3(0.105, 0.23, 0.52) * lerp(0.72, 0.42, low); let hc = v3(0.43, 0.60, 0.85).lerp(v3(0.98, 0.62, 0.42), low * 0.75) * lerp(0.72, 0.48, low); let g = lerp(0.54, 0.34, sat(self.cur.rain)); let zo = v3(0.66, 0.76, 0.90) * (g * 1.5); let ho = v3(0.80, 0.90, 1.0) * (g * 1.45); let k = sstep(0.25, 0.92, c);
         let nz = v3(0.0075, 0.0125, 0.027); let nh = v3(0.013, 0.021, 0.036); let mut zen = nz.lerp(zc.lerp(zo, k), day_); let mut hor = nh.lerp(hc.lerp(ho, k), day_);
         if self.cur.rad > 0.01 { let q = v3(0.62, 0.86, 0.38); let r = self.cur.rad; zen = zen.lerp(zen.mul(q) * 1.15, r); hor = hor.lerp(hor.mul(q) * 1.2, r) } if self.flash > 0. { let f = v3(0.8, 1., 0.6) * (self.flash * 1.6); zen += f; hor += f }
         let mk = sstep(-0.02, 0.12, moon.y) * (1. - day_) * clear; let gnd = (hor + sunk * (0.10 * el.max(0.))).mul(v3(0.24, 0.24, 0.225));

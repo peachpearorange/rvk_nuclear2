@@ -19,7 +19,7 @@ Long lines are normal here. Everything the player reads is Icelandic and lives i
 | `player.rs` `mob.rs` `combat.rs` `fx.rs` | the player, everyone else, fighting, particles and marks |
 | `quest.rs` `craft.rs` `menu.rs` `ui.rs` | quests and talk, crafting, Kubbur, everything on screen |
 | `intro.rs` `weather.rs` `audio.rs` `save.rs` | title and film, weather, all sound and music, saving |
-| `dagbok.rs` `web/dagbok.js` | the play log: lines noted with `gl::note`, sent only if the player has said yes; N writes a comment with a picture and `see()`. Kept by `tools/dagbok_server.sh` on the server, read with `tools/dagbok.py`. Off with `?manual`, on with `?dagbok` |
+| `dagbok.rs` `web/dagbok.js` | the play log: lines noted with `gl::note`, sent only if the player has said yes; N writes a comment with a picture and `see()`. Kept by `tools/dagbok_server.sh` on the server, read with `tools/dagbok.py`. `tp x y z heading pitch` goes to a line of it. Off with `?manual`, on with `?dagbok` |
 | `world.rs` `game.rs` | streaming, the frame, test commands (`cmd`) |
 
 - x east, y up, z south, metres; `map::ll(lat, lon)`. The camera looks along +z and x points left. Heading h (0 = north) is yaw = PI − h.
